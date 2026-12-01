@@ -25,18 +25,18 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "presentation" / "DSC5003-presentation.pptx"
 
-# Dark terminal palette
-BG = RGBColor(0x0B, 0x12, 0x20)      # deep navy-black
-PANEL = RGBColor(0x11, 0x1A, 0x2D)   # card / title bar
-PANEL2 = RGBColor(0x0F, 0x17, 0x2A)  # zebra row
-CYAN = RGBColor(0x22, 0xD3, 0xEE)    # accent
-CYAN_DIM = RGBColor(0x16, 0x4E, 0x63)  # header row
-GREEN = RGBColor(0x34, 0xD3, 0x99)   # secondary accent
-AMBER = RGBColor(0xFB, 0xBF, 0x24)   # warning/highlight
-TEXT = RGBColor(0xC9, 0xD6, 0xE8)    # body text
-DIM = RGBColor(0x7D, 0x8B, 0xA3)     # muted text
+# Bright tech palette
+BG = RGBColor(0xF6, 0xF9, 0xFC)      # light blue-gray
+PANEL = RGBColor(0xFF, 0xFF, 0xFF)   # card
+PANEL2 = RGBColor(0xEE, 0xF4, 0xFB)  # zebra row
+CYAN = RGBColor(0x08, 0x91, 0xB2)    # accent cyan
+CYAN_DIM = RGBColor(0x25, 0x63, 0xEB)  # vivid blue (title bar / table header)
+GREEN = RGBColor(0x05, 0x96, 0x69)   # secondary accent
+AMBER = RGBColor(0xD9, 0x77, 0x06)   # warning/highlight
+TEXT = RGBColor(0x0F, 0x17, 0x2A)    # body text
+DIM = RGBColor(0x64, 0x74, 0x8B)     # muted text
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-RED = RGBColor(0xF8, 0x71, 0x71)
+RED = RGBColor(0xEF, 0x44, 0x44)
 
 MONO = "Consolas"      # terminal font; falls back to Menlo on macOS
 SANS = "Segoe UI"      # not used for body in terminal mode
@@ -82,7 +82,7 @@ def add_picture(slide, path, max_w, max_h, x=None, y=None):
     if y is None:
         y = (7.5 - h) / 2
     picture = slide.shapes.add_picture(str(path), Inches(x), Inches(y), Inches(w), Inches(h))
-    picture.line.color.rgb = RGBColor(0x1E, 0x29, 0x3B)
+    picture.line.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
     picture.line.width = Pt(1)
     return x, y, w, h
 
@@ -90,8 +90,8 @@ def add_picture(slide, path, max_w, max_h, x=None, y=None):
 def terminal_bar(slide, prs, title, presenter, path_label, page_no):
     bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, prs.slide_width, Inches(1.02))
     bar.fill.solid()
-    bar.fill.fore_color.rgb = PANEL
-    bar.line.color.rgb = RGBColor(0x16, 0x4E, 0x63)
+    bar.fill.fore_color.rgb = CYAN_DIM
+    bar.line.color.rgb = RGBColor(0x1D, 0x4E, 0xD8)
     bar.line.width = Pt(0.75)
     for i, color in enumerate([RED, AMBER, GREEN]):
         dot = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(0.42 + 0.32 * i), Inches(0.39), Inches(0.2), Inches(0.2))
@@ -113,7 +113,7 @@ def terminal_bar(slide, prs, title, presenter, path_label, page_no):
     prun.text = path_label
     prun.font.size = Pt(11)
     prun.font.name = MONO
-    prun.font.color.rgb = CYAN
+    prun.font.color.rgb = RGBColor(0xBF, 0xDB, 0xFE)
     if presenter:
         pbox = slide.shapes.add_textbox(Inches(10.05), Inches(0.62), Inches(3.1), Inches(0.35))
         ppara = pbox.text_frame.paragraphs[0]
@@ -122,7 +122,7 @@ def terminal_bar(slide, prs, title, presenter, path_label, page_no):
         prun.text = "presenter: " + presenter
         prun.font.size = Pt(10.5)
         prun.font.name = MONO
-        prun.font.color.rgb = DIM
+        prun.font.color.rgb = RGBColor(0xDB, 0xEA, 0xFE)
 
 
 def add_footer(slide, page_no, total):
@@ -193,7 +193,7 @@ def add_table(slide, rows, x, y, w, col_widths, size=12.5, header_fill=CYAN_DIM)
                     run.font.size = Pt(size)
                     run.font.name = MONO
                     run.font.bold = (i == 0)
-                    run.font.color.rgb = CYAN if i == 0 else TEXT
+                    run.font.color.rgb = WHITE if i == 0 else TEXT
             cell.fill.solid()
             cell.fill.fore_color.rgb = header_fill if i == 0 else (PANEL2 if i % 2 else PANEL)
             cell.margin_top = Pt(4)
@@ -237,10 +237,10 @@ def main():
     wrun.font.size = Pt(140)
     wrun.font.name = MONO
     wrun.font.bold = True
-    wrun.font.color.rgb = RGBColor(0x12, 0x2A, 0x3A)
+    wrun.font.color.rgb = RGBColor(0xDB, 0xEA, 0xFE)
     rule = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.85), Inches(1.0), Inches(0.09), Inches(2.15))
     rule.fill.solid()
-    rule.fill.fore_color.rgb = CYAN
+    rule.fill.fore_color.rgb = CYAN_DIM
     rule.line.fill.background()
     tbox = slide.shapes.add_textbox(Inches(1.15), Inches(0.95), Inches(10.9), Inches(2.3))
     frame = tbox.text_frame
@@ -251,7 +251,7 @@ def main():
     r1.font.size = Pt(37)
     r1.font.bold = True
     r1.font.name = MONO
-    r1.font.color.rgb = CYAN
+    r1.font.color.rgb = CYAN_DIM
     p2 = frame.add_paragraph()
     r2 = p2.add_run()
     r2.text = "A Design Space Exploration \u2014 Focused Replication"

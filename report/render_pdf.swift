@@ -35,16 +35,16 @@ final class Renderer {
     var overflowWarnings: [String] = []
     var contentWidth: CGFloat { width - 2 * margin }
 
-    let navy = CGColor(red: 0.043, green: 0.071, blue: 0.125, alpha: 1)      // #0B1220
-    let navySoft = CGColor(red: 0.067, green: 0.102, blue: 0.176, alpha: 1)  // #111A2D
-    let ink = CGColor(red: 0.078, green: 0.118, blue: 0.188, alpha: 1)       // #141E30
-    let cyan = CGColor(red: 0.0, green: 0.69, blue: 0.83, alpha: 1)          // #00B0D4
-    let cyanDim = CGColor(red: 0.0, green: 0.69, blue: 0.83, alpha: 0.18)
-    let green = CGColor(red: 0.20, green: 0.78, blue: 0.45, alpha: 1)        // #34C773
+    let navy = CGColor(red: 0.145, green: 0.369, blue: 0.922, alpha: 1)      // #2563EB vivid blue
+    let navySoft = CGColor(red: 0.937, green: 0.965, blue: 1.0, alpha: 1)    // #EFF6FF code panel
+    let ink = CGColor(red: 0.059, green: 0.090, blue: 0.165, alpha: 1)       // #0F172A
+    let cyan = CGColor(red: 0.031, green: 0.569, blue: 0.698, alpha: 1)      // #0891B2
+    let cyanDim = CGColor(red: 0.031, green: 0.569, blue: 0.698, alpha: 0.16)
+    let green = CGColor(red: 0.020, green: 0.588, blue: 0.412, alpha: 1)     // #059669
     let amber = CGColor(red: 0.93, green: 0.60, blue: 0.14, alpha: 1)        // #ED991F
-    let slate = CGColor(red: 0.42, green: 0.47, blue: 0.56, alpha: 1)        // #6B7890
-    let rowAlt = CGColor(red: 0.945, green: 0.962, blue: 0.976, alpha: 1)    // #F1F5F9
-    let terminalText = CGColor(red: 0.53, green: 0.90, blue: 0.66, alpha: 1) // #87E6A8
+    let slate = CGColor(red: 0.278, green: 0.333, blue: 0.412, alpha: 1)     // #475569
+    let rowAlt = CGColor(red: 0.949, green: 0.969, blue: 0.992, alpha: 1)    // #F2F7FD
+    let terminalText = CGColor(red: 0.016, green: 0.471, blue: 0.341, alpha: 1) // #047857
     let white = CGColor(gray: 1, alpha: 1)
 
     init(output: URL, root: URL, status: String, totalPages: Int?) {
@@ -119,7 +119,7 @@ final class Renderer {
         // Header: mono label + cyan rule
         _ = draw("DSC-5003 :: TRACK 2 :: RESEARCH PAPER REPLICATION", x: margin, top: 24,
                  width: contentWidth, size: 7.6, bold: true, mono: true, color: cyan)
-        context.setStrokeColor(CGColor(red: 0.0, green: 0.69, blue: 0.83, alpha: 0.45))
+        context.setStrokeColor(CGColor(red: 0.031, green: 0.569, blue: 0.698, alpha: 0.60))
         context.setLineWidth(0.9)
         context.move(to: CGPoint(x: margin, y: height - 46))
         context.addLine(to: CGPoint(x: width - margin, y: height - 46))
@@ -275,7 +275,7 @@ final class Renderer {
                 _ = draw(text, x: margin + 6, top: y, width: contentWidth - 20, size: 12.6,
                          bold: true, mono: true, color: navy)
                 y += h + 1
-                context.setStrokeColor(CGColor(red: 0.0, green: 0.69, blue: 0.83, alpha: 0.35))
+                context.setStrokeColor(CGColor(red: 0.031, green: 0.569, blue: 0.698, alpha: 0.55))
                 context.setLineWidth(0.8)
                 context.move(to: CGPoint(x: margin + 6, y: height - y))
                 context.addLine(to: CGPoint(x: width - margin, y: height - y))

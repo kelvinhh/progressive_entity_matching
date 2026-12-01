@@ -75,6 +75,7 @@ Correctness checks cover duplicate candidate removal, budget limits, tie handlin
 | `references/` | Reference inventory; local paper PDFs and authors' archive are Git ignored |
 | `results/` | First curated benchmark results, provenance, and reference verification |
 | `report/` | Technical report PDF, Markdown/HTML, portrait figures, evidence registry, and completion checks |
+| `presentation/` | 15-slide deck with speaker notes, its build script, and the per-member presentation script |
 | `outputs/` | Generated runs, Git ignored |
 
 ## Setup and Reproduction
@@ -268,7 +269,12 @@ The [technical report PDF](report/DSC5003-report.pdf) is available with
 [Markdown](report/DSC5003-report.md), [HTML](report/DSC5003-report.html), and
 [rebuild instructions](report/README.md). Its technical content is complete for
 this focused replication. Team information is filled in; the contribution
-wording, the video link, and human review remain pending.
+wording, the video link, and human review remain pending. Group member names
+and student numbers appear on the report's first page.
+
+A [15-slide presentation deck](presentation/DSC5003-presentation.pptx) with
+speaker notes, its [build script](presentation/build_ppt.py), and the
+[per-member script](presentation/script.md) are in `presentation/`.
 
 ## Attribution
 

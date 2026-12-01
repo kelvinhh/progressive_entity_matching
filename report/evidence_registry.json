@@ -90,7 +90,7 @@
     },
     "E12": {
       "files": {
-        "report/team_metadata.json": "ee37efdb32820dffe4e02ed88059db7e9c436289f4e2e533ed340c15543044de"
+        "report/team_metadata.json": "734fe6e004b8d475c8c539eb0320c00fc8e911d23bde6bbb555fe112172c6cd7"
       },
       "machine_status": "opened_or_checked_in_workspace",
       "human_review": "pending"
@@ -137,7 +137,15 @@
   },
   "claims": [
     {
-      "block": 3,
+      "block": 2,
+      "evidence_ids": [
+        "E12"
+      ],
+      "content_sha256": "fe746994c0a43871488232b70108fd9c690847ce7f2ba40b126769fbde1d3987",
+      "human_review": "pending"
+    },
+    {
+      "block": 4,
       "evidence_ids": [
         "E1",
         "E9"
@@ -146,7 +154,7 @@
       "human_review": "pending"
     },
     {
-      "block": 4,
+      "block": 5,
       "evidence_ids": [
         "E3",
         "E4",
@@ -157,7 +165,7 @@
       "human_review": "pending"
     },
     {
-      "block": 5,
+      "block": 6,
       "evidence_ids": [
         "E3",
         "E4",
@@ -169,7 +177,7 @@
       "human_review": "pending"
     },
     {
-      "block": 8,
+      "block": 9,
       "evidence_ids": [
         "E2",
         "E12"
@@ -178,15 +186,15 @@
       "human_review": "pending"
     },
     {
-      "block": 9,
+      "block": 10,
       "evidence_ids": [
         "E12"
       ],
-      "content_sha256": "9527770d2493eb332b3989cd8078eef035efe699101e56fb81c22e11ac45cd43",
+      "content_sha256": "8aa9d125671d984b51a386f69948deccdf8de73de483e7b3bd5cf081366f1a5c",
       "human_review": "pending"
     },
     {
-      "block": 10,
+      "block": 11,
       "evidence_ids": [
         "E12"
       ],
@@ -194,7 +202,7 @@
       "human_review": "pending"
     },
     {
-      "block": 11,
+      "block": 12,
       "evidence_ids": [
         "E9",
         "E12",
@@ -204,7 +212,7 @@
       "human_review": "pending"
     },
     {
-      "block": 13,
+      "block": 14,
       "evidence_ids": [
         "E1"
       ],
@@ -212,7 +220,7 @@
       "human_review": "pending"
     },
     {
-      "block": 14,
+      "block": 15,
       "evidence_ids": [
         "E1",
         "E9",
@@ -222,7 +230,7 @@
       "human_review": "pending"
     },
     {
-      "block": 15,
+      "block": 16,
       "evidence_ids": [
         "E9"
       ],
@@ -230,7 +238,7 @@
       "human_review": "pending"
     },
     {
-      "block": 17,
+      "block": 18,
       "evidence_ids": [
         "E9"
       ],
@@ -238,7 +246,7 @@
       "human_review": "pending"
     },
     {
-      "block": 18,
+      "block": 19,
       "evidence_ids": [
         "E9",
         "E7",
@@ -248,7 +256,7 @@
       "human_review": "pending"
     },
     {
-      "block": 20,
+      "block": 21,
       "evidence_ids": [
         "E9",
         "E14"
@@ -257,7 +265,7 @@
       "human_review": "pending"
     },
     {
-      "block": 21,
+      "block": 22,
       "evidence_ids": [
         "E9"
       ],
@@ -265,7 +273,7 @@
       "human_review": "pending"
     },
     {
-      "block": 22,
+      "block": 23,
       "evidence_ids": [
         "E9"
       ],
@@ -273,20 +281,11 @@
       "human_review": "pending"
     },
     {
-      "block": 23,
+      "block": 24,
       "evidence_ids": [
         "E9"
       ],
       "content_sha256": "365db61e9ef5055da7967a74d1494c29733a647c9235e608336e097b5fea171f",
-      "human_review": "pending"
-    },
-    {
-      "block": 25,
-      "evidence_ids": [
-        "E1",
-        "E9"
-      ],
-      "content_sha256": "a2c70f2ca508caf43645569093dd79e1203648e8e97b44a253c7bfdc2a12a9fb",
       "human_review": "pending"
     },
     {
@@ -295,11 +294,20 @@
         "E1",
         "E9"
       ],
-      "content_sha256": "e3643303b347821934d500aa2e81367f4b73a9ad40a81fed1d8f7494dd451297",
+      "content_sha256": "a2c70f2ca508caf43645569093dd79e1203648e8e97b44a253c7bfdc2a12a9fb",
       "human_review": "pending"
     },
     {
       "block": 27,
+      "evidence_ids": [
+        "E1",
+        "E9"
+      ],
+      "content_sha256": "e3643303b347821934d500aa2e81367f4b73a9ad40a81fed1d8f7494dd451297",
+      "human_review": "pending"
+    },
+    {
+      "block": 28,
       "evidence_ids": [
         "E1",
         "E7",
@@ -309,7 +317,7 @@
       "human_review": "pending"
     },
     {
-      "block": 29,
+      "block": 30,
       "evidence_ids": [
         "E8",
         "E9"
@@ -318,7 +326,7 @@
       "human_review": "pending"
     },
     {
-      "block": 30,
+      "block": 31,
       "evidence_ids": [
         "E1",
         "E9"
@@ -327,7 +335,7 @@
       "human_review": "pending"
     },
     {
-      "block": 31,
+      "block": 32,
       "evidence_ids": [
         "E9",
         "E7"
@@ -336,7 +344,7 @@
       "human_review": "pending"
     },
     {
-      "block": 32,
+      "block": 33,
       "evidence_ids": [
         "E9",
         "E7"
@@ -345,7 +353,7 @@
       "human_review": "pending"
     },
     {
-      "block": 33,
+      "block": 34,
       "evidence_ids": [
         "E7",
         "E14"
@@ -354,7 +362,7 @@
       "human_review": "pending"
     },
     {
-      "block": 34,
+      "block": 35,
       "evidence_ids": [
         "E17"
       ],
@@ -362,7 +370,7 @@
       "human_review": "pending"
     },
     {
-      "block": 35,
+      "block": 36,
       "evidence_ids": [
         "E17",
         "E14"
@@ -371,7 +379,7 @@
       "human_review": "pending"
     },
     {
-      "block": 37,
+      "block": 38,
       "evidence_ids": [
         "E14"
       ],
@@ -379,7 +387,7 @@
       "human_review": "pending"
     },
     {
-      "block": 38,
+      "block": 39,
       "evidence_ids": [
         "E14",
         "E1"
@@ -388,7 +396,7 @@
       "human_review": "pending"
     },
     {
-      "block": 39,
+      "block": 40,
       "evidence_ids": [
         "E3",
         "E4",
@@ -398,7 +406,7 @@
       "human_review": "pending"
     },
     {
-      "block": 40,
+      "block": 41,
       "evidence_ids": [
         "E5",
         "E6"
@@ -407,7 +415,7 @@
       "human_review": "pending"
     },
     {
-      "block": 41,
+      "block": 42,
       "evidence_ids": [
         "E5",
         "E6"
@@ -416,7 +424,7 @@
       "human_review": "pending"
     },
     {
-      "block": 42,
+      "block": 43,
       "evidence_ids": [
         "E6",
         "E10",
@@ -426,7 +434,7 @@
       "human_review": "pending"
     },
     {
-      "block": 45,
+      "block": 46,
       "evidence_ids": [
         "E3"
       ],
@@ -434,7 +442,7 @@
       "human_review": "pending"
     },
     {
-      "block": 46,
+      "block": 47,
       "evidence_ids": [
         "E3"
       ],
@@ -442,7 +450,7 @@
       "human_review": "pending"
     },
     {
-      "block": 47,
+      "block": 48,
       "evidence_ids": [
         "E3"
       ],
@@ -450,7 +458,7 @@
       "human_review": "pending"
     },
     {
-      "block": 48,
+      "block": 49,
       "evidence_ids": [
         "E3",
         "E16"
@@ -459,7 +467,7 @@
       "human_review": "pending"
     },
     {
-      "block": 49,
+      "block": 50,
       "evidence_ids": [
         "E3"
       ],
@@ -467,7 +475,7 @@
       "human_review": "pending"
     },
     {
-      "block": 51,
+      "block": 52,
       "evidence_ids": [
         "E3",
         "E10"
@@ -476,7 +484,7 @@
       "human_review": "pending"
     },
     {
-      "block": 54,
+      "block": 55,
       "evidence_ids": [
         "E4"
       ],
@@ -484,7 +492,7 @@
       "human_review": "pending"
     },
     {
-      "block": 55,
+      "block": 56,
       "evidence_ids": [
         "E4"
       ],
@@ -492,7 +500,7 @@
       "human_review": "pending"
     },
     {
-      "block": 56,
+      "block": 57,
       "evidence_ids": [
         "E4"
       ],
@@ -500,7 +508,7 @@
       "human_review": "pending"
     },
     {
-      "block": 58,
+      "block": 59,
       "evidence_ids": [
         "E4",
         "E10"
@@ -509,7 +517,7 @@
       "human_review": "pending"
     },
     {
-      "block": 61,
+      "block": 62,
       "evidence_ids": [
         "E4",
         "E10"
@@ -518,7 +526,7 @@
       "human_review": "pending"
     },
     {
-      "block": 64,
+      "block": 65,
       "evidence_ids": [
         "E5"
       ],
@@ -526,7 +534,7 @@
       "human_review": "pending"
     },
     {
-      "block": 65,
+      "block": 66,
       "evidence_ids": [
         "E5",
         "E6"
@@ -535,7 +543,7 @@
       "human_review": "pending"
     },
     {
-      "block": 66,
+      "block": 67,
       "evidence_ids": [
         "E5"
       ],
@@ -543,7 +551,7 @@
       "human_review": "pending"
     },
     {
-      "block": 68,
+      "block": 69,
       "evidence_ids": [
         "E5",
         "E6",
@@ -553,7 +561,7 @@
       "human_review": "pending"
     },
     {
-      "block": 71,
+      "block": 72,
       "evidence_ids": [
         "E1",
         "E9"
@@ -562,7 +570,7 @@
       "human_review": "pending"
     },
     {
-      "block": 72,
+      "block": 73,
       "evidence_ids": [
         "E1",
         "E3",
@@ -574,7 +582,7 @@
       "human_review": "pending"
     },
     {
-      "block": 73,
+      "block": 74,
       "evidence_ids": [
         "E3",
         "E4",
@@ -586,7 +594,7 @@
       "human_review": "pending"
     },
     {
-      "block": 74,
+      "block": 75,
       "evidence_ids": [
         "E14",
         "E15"
@@ -595,7 +603,7 @@
       "human_review": "pending"
     },
     {
-      "block": 76,
+      "block": 77,
       "evidence_ids": [
         "E3",
         "E4",
@@ -605,7 +613,7 @@
       "human_review": "pending"
     },
     {
-      "block": 77,
+      "block": 78,
       "evidence_ids": [
         "E1",
         "E7",
@@ -615,7 +623,7 @@
       "human_review": "pending"
     },
     {
-      "block": 78,
+      "block": 79,
       "evidence_ids": [
         "E4",
         "E6",
@@ -626,7 +634,7 @@
       "human_review": "pending"
     },
     {
-      "block": 80,
+      "block": 81,
       "evidence_ids": [
         "E8"
       ],
@@ -634,7 +642,7 @@
       "human_review": "pending"
     },
     {
-      "block": 81,
+      "block": 82,
       "evidence_ids": [
         "E11",
         "E15"
@@ -643,7 +651,7 @@
       "human_review": "pending"
     },
     {
-      "block": 82,
+      "block": 83,
       "evidence_ids": [
         "E9"
       ],
@@ -651,7 +659,7 @@
       "human_review": "pending"
     },
     {
-      "block": 83,
+      "block": 84,
       "evidence_ids": [
         "E9",
         "E12"
@@ -660,7 +668,7 @@
       "human_review": "pending"
     },
     {
-      "block": 84,
+      "block": 85,
       "evidence_ids": [
         "E15"
       ],
@@ -668,7 +676,7 @@
       "human_review": "pending"
     },
     {
-      "block": 85,
+      "block": 86,
       "evidence_ids": [
         "E12"
       ],
@@ -676,7 +684,7 @@
       "human_review": "pending"
     },
     {
-      "block": 86,
+      "block": 87,
       "evidence_ids": [
         "E15"
       ],
@@ -684,7 +692,7 @@
       "human_review": "pending"
     },
     {
-      "block": 88,
+      "block": 89,
       "evidence_ids": [
         "E1"
       ],
@@ -692,7 +700,7 @@
       "human_review": "pending"
     },
     {
-      "block": 89,
+      "block": 90,
       "evidence_ids": [
         "E14"
       ],
@@ -700,7 +708,7 @@
       "human_review": "pending"
     },
     {
-      "block": 90,
+      "block": 91,
       "evidence_ids": [
         "E14"
       ],
@@ -708,7 +716,7 @@
       "human_review": "pending"
     },
     {
-      "block": 91,
+      "block": 92,
       "evidence_ids": [
         "E2"
       ],
@@ -716,7 +724,7 @@
       "human_review": "pending"
     },
     {
-      "block": 92,
+      "block": 93,
       "evidence_ids": [
         "E13"
       ],
@@ -724,7 +732,7 @@
       "human_review": "pending"
     },
     {
-      "block": 94,
+      "block": 95,
       "evidence_ids": [
         "E2",
         "E12",

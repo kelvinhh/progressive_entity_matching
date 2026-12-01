@@ -12,6 +12,42 @@
       "text": "DSC-5003 · Track 2 · Technical report · 1 December 2026"
     },
     {
+      "type": "table",
+      "rows": [
+        [
+          "Group member",
+          "Student number"
+        ],
+        [
+          "Pan Haonian",
+          "60029039"
+        ],
+        [
+          "WANG Yashi",
+          "60926887"
+        ],
+        [
+          "LIN Zhijian",
+          "60506371"
+        ],
+        [
+          "Tao Shen",
+          "60797526"
+        ],
+        [
+          "Yihui Li",
+          "60451042"
+        ]
+      ],
+      "widths": [
+        1.8,
+        1.4
+      ],
+      "evidence": [
+        "E12"
+      ]
+    },
+    {
       "type": "heading",
       "text": "Abstract"
     },
@@ -89,30 +125,37 @@
       "rows": [
         [
           "Name",
+          "Student number",
           "Undergraduate major"
         ],
         [
           "Pan Haonian",
+          "60029039",
           "Data Science"
         ],
         [
           "WANG Yashi",
+          "60926887",
           "Data Science"
         ],
         [
           "LIN Zhijian",
+          "60506371",
           "Data Science"
         ],
         [
           "Tao Shen",
+          "60797526",
           "Data Science"
         ],
         [
           "Yihui Li",
+          "60451042",
           "Data Science"
         ]
       ],
       "widths": [
+        1,
         1,
         1.5
       ],

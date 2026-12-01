@@ -81,9 +81,9 @@ def main():
     if not metadata["human_review_complete"]: missing.append("Human review of scientific claims and authorship")
     if not 4 <= len(metadata["members"]) <= 8:
         missing.append("Confirm 4–8 group members with names and undergraduate majors")
-    if any(not m.get("name", "").strip() or not m.get("undergraduate_major", "").strip()
+    if any(not m.get("name", "").strip() or not m.get("undergraduate_major", "").strip() or not m.get("student_id", "").strip()
            for m in metadata["members"]):
-        missing.append("Complete every member name and undergraduate major")
+        missing.append("Complete every member name, student number, and undergraduate major")
     members = {m.get("name", "").strip() for m in metadata["members"]}
     credited = {c.get("name", "").strip() for c in metadata["contributions"]
                 if c.get("actual_contribution", "").strip()}

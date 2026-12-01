@@ -2,6 +2,14 @@
 
 DSC-5003 · Track 2 · Technical report · 1 December 2026
 
+| Group member | Student number |
+| --- | --- |
+| Pan Haonian | 60029039 |
+| WANG Yashi | 60926887 |
+| LIN Zhijian | 60506371 |
+| Tao Shen | 60797526 |
+| Yihui Li | 60451042 |
+
 ## Abstract
 
 This project independently implements a controlled subset of Progressive Entity Matching: A Design Space Exploration [1]. We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.
@@ -21,13 +29,13 @@ The evaluation covers two count-aligned linkage benchmarks and a documented Cora
 
 The course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions [4]. The tables below list the five group members and their roles.
 
-| Name | Undergraduate major |
-| --- | --- |
-| Pan Haonian | Data Science |
-| WANG Yashi | Data Science |
-| LIN Zhijian | Data Science |
-| Tao Shen | Data Science |
-| Yihui Li | Data Science |
+| Name | Student number | Undergraduate major |
+| --- | --- | --- |
+| Pan Haonian | 60029039 | Data Science |
+| WANG Yashi | 60926887 | Data Science |
+| LIN Zhijian | 60506371 | Data Science |
+| Tao Shen | 60797526 | Data Science |
+| Yihui Li | 60451042 | Data Science |
 
 | Member | Actual contribution |
 | --- | --- |

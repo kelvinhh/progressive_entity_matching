@@ -62,6 +62,10 @@ def main():
     add("subtitle", "DSC-5003 · Track 2 · Technical report · 1 December 2026")
     if not team["members"] or not team["contributions"]:
         note("TECHNICAL DRAFT — Group identities, actual individual contributions, and human review remain to be completed.", "E12", "E15")
+    if team["members"]:
+        first_page_rows = [["Group member", "Student number"]]
+        first_page_rows += [[m["name"], m.get("student_id") or "Not supplied"] for m in team["members"]]
+        table(first_page_rows, [1.8, 1.4], "E12")
     h("Abstract")
     p("This project independently implements a controlled subset of Progressive Entity Matching: A Design Space Exploration [1]. We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.", "E1", "E9")
     p("The evaluation covers two count-aligned linkage benchmarks and a documented Cora deduplication variant. A fixed baseline produces 120 metric rows; the complete 42-setting sensitivity grid produces 1,680 rows. Resource measurements comprise 75 fresh-process trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora's top-10 candidate recall is only 16.09%, limiting every scheduler. These findings support a bounded replication of scheduling behavior, not an exact reproduction of the full paper's numerical results.", "E3", "E4", "E5", "E14")
@@ -70,9 +74,9 @@ def main():
     page()
     h("1. Group information and contributions")
     p("The course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions [4]. The tables below list the five group members and their roles.", "E2", "E12")
-    member_rows = [["Name", "Undergraduate major"]]
-    member_rows += [[m["name"], m["undergraduate_major"]] for m in team["members"]] or [["Not supplied", "Not supplied"]]
-    table(member_rows, [1, 1.5], "E12")
+    member_rows = [["Name", "Student number", "Undergraduate major"]]
+    member_rows += [[m["name"], m.get("student_id") or "Not supplied", m["undergraduate_major"]] for m in team["members"]] or [["Not supplied", "Not supplied", "Not supplied"]]
+    table(member_rows, [1, 1, 1.5], "E12")
     contribution_rows = [["Member", "Actual contribution"]]
     contribution_rows += [[m["name"], m["actual_contribution"]] for m in team["contributions"]] or [["Not supplied", "Must be confirmed by the team; automated work is not evidence of an individual's contribution."]]
     table(contribution_rows, [1, 2.5], "E12")

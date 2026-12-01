@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-01T01:30:15.222804+00:00",
+  "checked_at_utc": "2026-12-01T14:08:20.948685+00:00",
   "technical_checks_passed": true,
-  "pdf_pages": 15,
-  "pdf_text_and_table_cells_checked": 327,
-  "pdf_sha256": "81ad79e99c769290fa211297b839c87697b3bba63b48fc9ee922296f89c2aec7",
-  "report_json_sha256": "7444ae6bed812086691dff1302e2b3bef7076719770a3e5ca0306ee457a3a95f",
+  "pdf_pages": 16,
+  "pdf_text_and_table_cells_checked": 343,
+  "pdf_sha256": "882da7314e73ee4bcbea65de94e713beef58b79adc42afb4f088f98a3294d7ae",
+  "report_json_sha256": "a8b69394755b900f13152c1778694347505110f0e18b80f29b491d3c81f3fee8",
   "layout_overflow_warnings": [],
   "evidence_hashes_match": true,
   "full_grid_rows_reproduced": 1680,
@@ -15,19 +15,12 @@
   "repository_url_checked_via_authenticated_api": true,
   "latest_local_changes_uploaded": null,
   "administrative_information_pending": [
-    "Group members' names and undergraduate majors",
-    "Actual individual contribution statement",
     "Submission deadline and any later course instructions",
     "Human review of scientific claims and authorship",
-    "Confirm 4\u20138 group members with names and undergraduate majors",
-    "Working video demonstration link (course requirement, previously excluded from implementation scope)",
-    "Confirm required XXXX-report.pdf filename / project code"
+    "Working video demonstration link (record the 5\u20138 minute screencast following docs/video_script.md, upload it, and add the public link)"
   ],
-  "excluded_by_user": [
-    "Video production",
-    "Video link insertion",
-    "Submission"
-  ],
+  "excluded_by_user": [],
+  "submission_not_performed": true,
   "submission_ready": false,
   "limitations": [
     "The execution host failed external DNS resolution; cold downloads and online dependency resolution are not claimed.",

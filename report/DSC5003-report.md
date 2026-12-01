@@ -1,8 +1,6 @@
 # Progressive Entity Matching: A Focused Replication
 
-DSC-5003 · Track 2 · Technical report · 22 November 2026
-
-TECHNICAL DRAFT — Group identities, actual individual contributions, and human review remain to be completed. Video production and submission are excluded from the current task.
+DSC-5003 · Track 2 · Technical report · 1 December 2026
 
 ## Abstract
 
@@ -21,15 +19,23 @@ The evaluation covers two count-aligned linkage benchmarks and a documented Cora
 
 ## 1. Group information and contributions
 
-The supplied course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions [4]. Those details were not supplied for this repository and have not been invented. The table below is deliberately incomplete.
+The course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions [4]. The tables below list the five group members and their roles.
 
 | Name | Undergraduate major |
 | --- | --- |
-| Not supplied | Not supplied |
+| Pan Haonian | Data Science |
+| WANG Yashi | Data Science |
+| LIN Zhijian | Data Science |
+| Tao Shen | Data Science |
+| Yihui Li | Data Science |
 
 | Member | Actual contribution |
 | --- | --- |
-| Not supplied | Must be confirmed by the team; automated work is not evidence of an individual's contribution. |
+| Pan Haonian | Core pipeline implementation: CSV loading and normalization, sparse character n-gram TF-IDF cosine candidate generation and weighting, and the corresponding correctness tests. |
+| WANG Yashi | Core algorithm implementation: EC, BFS, DFS, and Hybrid scheduling strategies, evaluation metrics and recall curves, and the scheduling/evaluation test suite. |
+| LIN Zhijian | Benchmark data acquisition and preparation: checksum-pinned dataset conversion scripts and configurations, plus reference verification and the executable component audit against the pinned pyJedAI library. |
+| Tao Shen | Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures. |
+| Yihui Li | Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation. |
 
 ChatGPT/Codex assisted implementation, testing, experimental execution, figure generation, and report drafting in this workspace. Research-writing procedures from Scientific Agent Skills were consulted [5]. Human authors must review the work, verify claims, confirm the contribution statement, and adapt any AI-use disclosure to the course's actual requirements. No course-specific AI policy has been supplied.
 
@@ -257,7 +263,9 @@ The repository README gives the fixed-baseline, plotting, and report rebuild com
 
 Project repository: https://github.com/kelvinhh/progressive_entity_matching
 
-The repository URL was reachable through the GitHub branch API at the recorded remote revision. Upload status is not determined by the local report builder; check the repository and pull request before sharing deliverables. Video production, video-link insertion, and submission were intentionally excluded.
+Video demonstration link pending: the 5–8 minute screencast script is at docs/video_script.md. After recording and uploading, set video_url in report/team_metadata.json and rebuild this report.
+
+The repository URL was reachable through the GitHub branch API at the recorded remote revision. Upload status is not determined by the local report builder; check the repository before sharing deliverables.
 
 ## 10. References
 
@@ -275,9 +283,9 @@ The repository URL was reachable through the GitHub branch API at the recorded r
 
 | Field | Status / action |
 | --- | --- |
-| Group names and undergraduate majors | Not supplied. Fill report/team_metadata.json. |
-| Individual contributions | Not supplied. Enter actual roles; do not infer credit from automated work. |
-| Project code / final filename | Project code not supplied; current filename is DSC5003-report.pdf. |
+| Group names and undergraduate majors | Filled: 5 members — Pan Haonian, WANG Yashi, LIN Zhijian, Tao Shen, Yihui Li |
+| Individual contributions | Filled: 5 entries; confirm the draft wording in report/team_metadata.json. |
+| Project code / final filename | Project code DSC5003; filename DSC5003-report.pdf. |
 | Deadline / updated course instructions | Not supplied; supplied project slides are tentative. |
-| Video and submission | Excluded by the current instruction; no video link or submission is claimed. |
+| Video and submission | Pending: record the 5–8 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild. |
 | Human scientific review | Pending. Machine checks do not replace author review. |

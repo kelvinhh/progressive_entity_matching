@@ -59,8 +59,9 @@ def main():
         page()
 
     add("title", "Progressive Entity Matching:\nA Focused Replication")
-    add("subtitle", "DSC-5003 · Track 2 · Technical report · 22 November 2026")
-    note("TECHNICAL DRAFT — Group identities, actual individual contributions, and human review remain to be completed. Video production and submission are excluded from the current task.", "E12", "E15")
+    add("subtitle", "DSC-5003 · Track 2 · Technical report · 1 December 2026")
+    if not team["members"] or not team["contributions"]:
+        note("TECHNICAL DRAFT — Group identities, actual individual contributions, and human review remain to be completed.", "E12", "E15")
     h("Abstract")
     p("This project independently implements a controlled subset of Progressive Entity Matching: A Design Space Exploration [1]. We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.", "E1", "E9")
     p("The evaluation covers two count-aligned linkage benchmarks and a documented Cora deduplication variant. A fixed baseline produces 120 metric rows; the complete 42-setting sensitivity grid produces 1,680 rows. Resource measurements comprise 75 fresh-process trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora's top-10 candidate recall is only 16.09%, limiting every scheduler. These findings support a bounded replication of scheduling behavior, not an exact reproduction of the full paper's numerical results.", "E3", "E4", "E5", "E14")
@@ -68,7 +69,7 @@ def main():
 
     page()
     h("1. Group information and contributions")
-    p("The supplied course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions [4]. Those details were not supplied for this repository and have not been invented. The table below is deliberately incomplete.", "E2", "E12")
+    p("The course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions [4]. The tables below list the five group members and their roles.", "E2", "E12")
     member_rows = [["Name", "Undergraduate major"]]
     member_rows += [[m["name"], m["undergraduate_major"]] for m in team["members"]] or [["Not supplied", "Not supplied"]]
     table(member_rows, [1, 1.5], "E12")
@@ -178,7 +179,11 @@ def main():
     code("python3 scripts/prepare_benchmarks.py --download\nPYTHONPATH=src python3 -m unittest discover -s tests -v\npython3 scripts/verify_reference.py\npython3 scripts/run_sweep.py\npython3 scripts/benchmark_resources.py\npython3 scripts/verify_reproduction.py --full", "E9")
     p("The repository README gives the fixed-baseline, plotting, and report rebuild commands. Configurations and result CSVs are versioned; raw datasets, virtual environments, and transient runs are excluded. Each report table is generated from saved CSVs, and report/evidence_registry.json binds report blocks to evidence files and hashes. Human verification is explicitly pending rather than represented as completed.", "E9", "E12")
     add("paragraph", "Project repository: " + team["repository_url"], evidence=["E15"], url=team["repository_url"])
-    note("The repository URL was reachable through the GitHub branch API at the recorded remote revision. Upload status is not determined by the local report builder; check the repository and pull request before sharing deliverables. Video production, video-link insertion, and submission were intentionally excluded.", "E15")
+    if team.get("video_url"):
+        add("paragraph", "Video demonstration: " + team["video_url"], evidence=["E12"], url=team["video_url"])
+    else:
+        note("Video demonstration link pending: the 5–8 minute screencast script is at docs/video_script.md. After recording and uploading, set video_url in report/team_metadata.json and rebuild this report.", "E12")
+    note("The repository URL was reachable through the GitHub branch API at the recorded remote revision. Upload status is not determined by the local report builder; check the repository before sharing deliverables.", "E15")
 
     h("10. References")
     references = [
@@ -192,10 +197,14 @@ def main():
         add("paragraph", text, evidence=[evidence], url=url)
 
     h("Appendix. Administrative completion fields")
-    table([["Field", "Status / action"], ["Group names and undergraduate majors", "Not supplied. Fill report/team_metadata.json."], ["Individual contributions", "Not supplied. Enter actual roles; do not infer credit from automated work."], ["Project code / final filename", "Project code not supplied; current filename is DSC5003-report.pdf."], ["Deadline / updated course instructions", "Not supplied; supplied project slides are tentative."], ["Video and submission", "Excluded by the current instruction; no video link or submission is claimed."], ["Human scientific review", "Pending. Machine checks do not replace author review."]], [1.3, 2.7], "E2", "E12", "E15")
+    member_status = f"Filled: {len(team['members'])} members — " + ", ".join(m["name"] for m in team["members"]) if team["members"] else "Not supplied. Fill report/team_metadata.json."
+    contribution_status = "Filled: " + str(len(team["contributions"])) + " entries; confirm the draft wording in report/team_metadata.json." if team["contributions"] else "Not supplied. Enter actual roles; do not infer credit from automated work."
+    video_status = "Link included in §9." if team.get("video_url") else "Pending: record the 5–8 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild."
+    table([["Field", "Status / action"], ["Group names and undergraduate majors", member_status], ["Individual contributions", contribution_status], ["Project code / final filename", "Project code " + (team.get("project_code") or "DSC5003") + "; filename DSC5003-report.pdf."], ["Deadline / updated course instructions", team.get("submission_deadline") or "Not supplied; supplied project slides are tentative."], ["Video and submission", video_status], ["Human scientific review", "Pending. Machine checks do not replace author review."]], [1.3, 2.7], "E2", "E12", "E15")
 
+    status = "Team details filled · human review pending" if team["members"] and team["contributions"] else "Technical draft · team details and human review pending"
     document = {"title": "Progressive Entity Matching: A Focused Replication",
-                "subtitle": "DSC-5003 Track 2", "status": "Technical draft · team details and human review pending",
+                "subtitle": "DSC-5003 Track 2", "status": status,
                 "blocks": blocks}
     (HERE / "report.json").write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n")
     markdown, html_blocks = [], []

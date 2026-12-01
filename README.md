@@ -4,7 +4,7 @@ A research paper replication project for **DSC-5003, Track 2**.
 
 This project studies how to prioritize candidate record pairs so that true matches are discovered early under a limited comparison budget.
 
-> **Status:** The focused replication includes a 42-setting sweep, 75 isolated resource measurements, a full clean-environment rerun, and a 15-page English technical report. Team details and human review remain pending. Video and submission are excluded from the current task; exact published-number reproduction is not claimed.
+> **Status:** The focused replication includes a 42-setting sweep, 75 isolated resource measurements, a full clean-environment rerun, and a 15-page English technical report. Team information is filled in; the contribution wording, the 5–8 minute video, and final human review remain pending. Exact published-number reproduction is not claimed.
 
 ## Paper
 
@@ -236,15 +236,16 @@ independent datasets or new evidence of matching effectiveness.
 - [ ] Cold external dataset acquisition and online dependency resolution: attempted, but blocked by execution-host DNS resolution failure; no success is claimed.
 - [x] Generate `report/DSC5003-report.pdf`, Markdown, standalone HTML, and reproducible source, covering all technical report sections, measured results, limitations, references, and explicit administrative fields.
 - [x] Validate PDF text/tables, layout, figures, evidence hashes, reproduction artifacts, and local links; verify the repository URL through authenticated GitHub API read access.
-- [ ] Team action: supply actual names, undergraduate majors, contributions, project code if assigned, deadline, and later course instructions; finish human review. These fields remain explicitly unfilled.
-- [ ] Video production and video-link insertion: excluded by the current user request.
-- [ ] Submission: excluded by the current user request. No commit, push, upload, or course submission is performed.
+- [x] Supply group member names, undergraduate majors, and a drafted contribution statement in `report/team_metadata.json`.
+- [ ] Confirm the drafted contribution wording matches each member's actual work.
+- [ ] Video: script is ready at [docs/video_script.md](docs/video_script.md) (5–8 minutes). Record, upload to a file-sharing service, put the public link into `report/team_metadata.json` under `video_url`, then rebuild the report.
+- [ ] Finish human scientific review and confirm the submission deadline / later course instructions. No commit, push, upload, or course submission is performed without the team's confirmation.
 
 ### Optional Extension — After the Baseline Experiments
 
 - [ ] Investigate budget-aware scheduling or graph-based strategy selection with a prespecified evaluation protocol and fair fixed-strategy baselines; label this as our extension rather than an original paper contribution.
 
-Current handoff: [technical report](report/DSC5003-report.pdf) and [P2 completion checklist](report/completion_checklist.md). Remaining human information and excluded actions are listed separately.
+Current handoff: [technical report](report/DSC5003-report.pdf) and [P2 completion checklist](report/completion_checklist.md). Remaining human review items and the video link are listed separately.
 See [implementation decisions](docs/implementation_plan.md) for current conventions.
 
 ## Team Workflow
@@ -254,19 +255,20 @@ See [implementation decisions](docs/implementation_plan.md) for current conventi
 - Add correctness checks alongside algorithm implementations.
 - Record each member's actual contributions for the final report.
 
-Team members and contribution details will be added once confirmed.
+Team members (all Data Science): Pan Haonian, WANG Yashi, LIN Zhijian, Tao Shen, and Yihui Li.
+Individual contribution wording is drafted in `report/team_metadata.json`; confirm it before submission.
 
 ## Course Deliverables
 
 - **Source code (30%):** Original core implementation, tests, evaluation code, data access instructions, and reproducible documentation.
-- **Video demonstration (20%):** An 8–10 minute explanation of the paper, implementation, and experimental results. The accessible video link will be included in the final report.
+- **Video demonstration (20%):** A 5–8 minute explanation of the paper, implementation, and experimental results. The recording script is at [docs/video_script.md](docs/video_script.md); the accessible video link will be included in the final report.
 - **Written report (50%):** Paper overview, implementation strategy, correctness validation, experimental setup and results, deviations, limitations, contribution statement, references, and deliverable links.
 
 The [technical report PDF](report/DSC5003-report.pdf) is available with
 [Markdown](report/DSC5003-report.md), [HTML](report/DSC5003-report.html), and
 [rebuild instructions](report/README.md). Its technical content is complete for
-this focused replication, while team information and human review remain pending.
-Video and submission are excluded from the current scope.
+this focused replication. Team information is filled in; the contribution
+wording, the video link, and human review remain pending.
 
 ## Attribution
 

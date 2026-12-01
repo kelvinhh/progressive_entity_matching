@@ -22,14 +22,16 @@ Edit [team_metadata.json](team_metadata.json) to provide the actual data:
 }
 ```
 
-The example is a schema illustration, not a real team member or contribution.
-No number of members, identities, author order, or individual roles has been
-inferred. The submission deadline and any updated course instructions were not
-provided. The supplied project slides are labeled tentative. The report retains
-a technical-draft banner pending team details and human scientific review.
+The schema is filled with the five group members (all Data Science) and a
+contribution draft built from the recorded work items. Confirm the contribution
+wording before submission. The submission deadline and any updated course
+instructions were not provided; the supplied project slides are labeled
+tentative.
 
-Video production, video-link insertion, and submission are excluded from the
-current task. No upload, commit, push, or course submission was performed.
+The video link goes in the same file under `"video_url"`. The 5–8 minute
+recording script is at [docs/video_script.md](../docs/video_script.md). After
+recording and uploading, set `video_url` and rebuild the report. No course
+submission was performed.
 
 ## Rebuild
 

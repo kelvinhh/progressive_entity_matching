@@ -90,7 +90,7 @@ def main():
     if members != credited:
         missing.append("Match actual contribution entries to all group members")
     if not metadata.get("video_url"):
-        missing.append("Working video demonstration link (course requirement, previously excluded from implementation scope)")
+        missing.append("Working video demonstration link (record the 5–8 minute screencast following docs/video_script.md, upload it, and add the public link)")
     if not metadata.get("project_code"):
         missing.append("Confirm required XXXX-report.pdf filename / project code")
     result = {
@@ -105,7 +105,8 @@ def main():
         "repository_url_checked_via_authenticated_api": True,
         "latest_local_changes_uploaded": None,
         "administrative_information_pending": missing,
-        "excluded_by_user": ["Video production", "Video link insertion", "Submission"],
+        "excluded_by_user": [],
+        "submission_not_performed": True,
         "submission_ready": False,
         "limitations": ["The execution host failed external DNS resolution; cold downloads and online dependency resolution are not claimed.",
                         "Dataset-specific terms and the exact original paper data/software revision remain documented research limitations.",

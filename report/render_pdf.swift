@@ -1,4 +1,5 @@
 // Native macOS PDF renderer; no LaTeX, browser, or third-party PDF generator.
+// Dark tech / terminal-inspired theme: navy bands, cyan accents, monospace headings.
 import Foundation
 import CoreGraphics
 import CoreText
@@ -28,25 +29,39 @@ final class Renderer {
     let context: CGContext
     let root: URL
     let status: String
+    let totalPages: Int?
     var y: CGFloat = 70
     var page = 0
     var overflowWarnings: [String] = []
     var contentWidth: CGFloat { width - 2 * margin }
-    let ink = CGColor(red: 0.11, green: 0.16, blue: 0.23, alpha: 1)
-    let blue = CGColor(red: 0.11, green: 0.26, blue: 0.40, alpha: 1)
 
-    init(output: URL, root: URL, status: String) {
+    let navy = CGColor(red: 0.043, green: 0.071, blue: 0.125, alpha: 1)      // #0B1220
+    let navySoft = CGColor(red: 0.067, green: 0.102, blue: 0.176, alpha: 1)  // #111A2D
+    let ink = CGColor(red: 0.078, green: 0.118, blue: 0.188, alpha: 1)       // #141E30
+    let cyan = CGColor(red: 0.0, green: 0.69, blue: 0.83, alpha: 1)          // #00B0D4
+    let cyanDim = CGColor(red: 0.0, green: 0.69, blue: 0.83, alpha: 0.18)
+    let green = CGColor(red: 0.20, green: 0.78, blue: 0.45, alpha: 1)        // #34C773
+    let amber = CGColor(red: 0.93, green: 0.60, blue: 0.14, alpha: 1)        // #ED991F
+    let slate = CGColor(red: 0.42, green: 0.47, blue: 0.56, alpha: 1)        // #6B7890
+    let rowAlt = CGColor(red: 0.945, green: 0.962, blue: 0.976, alpha: 1)    // #F1F5F9
+    let terminalText = CGColor(red: 0.53, green: 0.90, blue: 0.66, alpha: 1) // #87E6A8
+    let white = CGColor(gray: 1, alpha: 1)
+
+    init(output: URL, root: URL, status: String, totalPages: Int?) {
         var box = CGRect(x: 0, y: 0, width: width, height: height)
         self.context = CGContext(output as CFURL, mediaBox: &box,
             [kCGPDFContextTitle: "Progressive Entity Matching — Focused Replication",
              kCGPDFContextCreator: "Native CoreText report renderer"] as CFDictionary)!
         self.root = root
         self.status = status
+        self.totalPages = totalPages
     }
 
     func attributed(_ text: String, size: CGFloat, bold: Bool = false,
                     mono: Bool = false, color: CGColor? = nil) -> NSAttributedString {
-        let name = mono ? "Menlo-Regular" : (bold ? "HelveticaNeue-Bold" : "HelveticaNeue")
+        let name: String
+        if mono { name = bold ? "Menlo-Bold" : "Menlo-Regular" }
+        else { name = bold ? "HelveticaNeue-Bold" : "HelveticaNeue" }
         let font = CTFontCreateWithName(name as CFString, size, nil)
         var gap: CGFloat = mono ? 2.3 : 3.0
         let paragraph = withUnsafePointer(to: &gap) { pointer -> CTParagraphStyle in
@@ -84,22 +99,39 @@ final class Renderer {
         return h
     }
 
+    func fillRect(_ x: CGFloat, _ top: CGFloat, _ w: CGFloat, _ h: CGFloat, _ color: CGColor,
+                  corner: CGFloat = 0) {
+        context.setFillColor(color)
+        if corner > 0 {
+            context.addPath(CGPath(roundedRect: CGRect(x: x, y: height - top - h, width: w, height: h),
+                                   cornerWidth: corner, cornerHeight: corner, transform: nil))
+            context.fillPath()
+        } else {
+            context.fill(CGRect(x: x, y: height - top - h, width: w, height: h))
+        }
+    }
+
     func newPage() {
         if page > 0 { context.endPDFPage() }
         context.beginPDFPage(nil)
         page += 1
         y = 68
-        _ = draw("DSC-5003  |  TRACK 2  |  RESEARCH PAPER REPLICATION", x: margin, top: 25,
-                 width: contentWidth, size: 8.1, bold: true, color: blue)
-        context.setStrokeColor(CGColor(gray: 0.80, alpha: 1))
-        context.setLineWidth(0.6)
-        context.move(to: CGPoint(x: margin, y: height - 48))
-        context.addLine(to: CGPoint(x: width - margin, y: height - 48))
+        // Header: mono label + cyan rule
+        _ = draw("DSC-5003 :: TRACK 2 :: RESEARCH PAPER REPLICATION", x: margin, top: 24,
+                 width: contentWidth, size: 7.6, bold: true, mono: true, color: cyan)
+        context.setStrokeColor(CGColor(red: 0.0, green: 0.69, blue: 0.83, alpha: 0.45))
+        context.setLineWidth(0.9)
+        context.move(to: CGPoint(x: margin, y: height - 46))
+        context.addLine(to: CGPoint(x: width - margin, y: height - 46))
         context.strokePath()
-        _ = draw(status, x: margin, top: height - 31, width: contentWidth - 65, size: 7.5,
-                 color: CGColor(gray: 0.42, alpha: 1))
-        _ = draw("Page \(page)", x: width - margin - 50, top: height - 31, width: 50, size: 7.5,
-                 color: CGColor(gray: 0.42, alpha: 1))
+        // Footer: status + page number
+        _ = draw(status, x: margin, top: height - 30, width: contentWidth - 130, size: 7.2,
+                 mono: true, color: slate)
+        let pageLabel = totalPages.map { "PAGE \(String(format: "%02d", page)) / \(String(format: "%02d", $0))" } ?? "PAGE \(page)"
+        _ = draw(pageLabel, x: width - margin - 95, top: height - 30, width: 95, size: 7.2,
+                 mono: true, color: cyan)
+        context.setFillColor(cyan)
+        context.fill(CGRect(x: width - margin - 103, y: height - 28.5, width: 4.5, height: 4.5))
     }
 
     func ensure(_ h: CGFloat) {
@@ -112,10 +144,17 @@ final class Renderer {
         let h = textHeight(text, width: contentWidth, size: size, bold: bold, mono: mono)
         ensure(h + gap)
         if mono {
-            context.setFillColor(CGColor(gray: 0.955, alpha: 1))
-            context.fill(CGRect(x: margin - 5, y: height - y - h - 4, width: contentWidth + 10, height: h + 8))
+            fillRect(margin - 8, y - 2, contentWidth + 16, h + 6, navySoft, corner: 3)
+            context.setFillColor(cyan)
+            context.fill(CGRect(x: margin - 8, y: height - y + 2 - h - 4, width: 2.4, height: h + 4))
+            _ = draw(text, x: margin + 4, top: y, width: contentWidth - 2, size: size, mono: true,
+                     color: terminalText)
+        } else if url != nil {
+            _ = draw(text, x: margin, top: y, width: contentWidth, size: size, bold: true, mono: true,
+                     color: cyan)
+        } else {
+            _ = draw(text, x: margin, top: y, width: contentWidth, size: size, bold: bold, mono: mono)
         }
-        _ = draw(text, x: margin, top: y, width: contentWidth, size: size, bold: bold, mono: mono)
         if let address = url, let target = URL(string: address) {
             context.setURL(target as CFURL, for: CGRect(x: margin, y: height - y - h, width: contentWidth, height: h))
         }
@@ -129,22 +168,26 @@ final class Renderer {
         let columns = weights.map { CGFloat($0 / total) * contentWidth }
         func rowHeight(_ row: [String], header: Bool) -> CGFloat {
             return (row.enumerated().map { index, value in
-                textHeight(value, width: columns[index] - 12, size: 8.65, bold: header)
+                textHeight(value, width: columns[index] - 12, size: 8.65, bold: false, mono: header)
             }.max() ?? 14) + 11
         }
         func paint(_ row: [String], header: Bool, index: Int) {
             let h = rowHeight(row, header: header)
-            context.setFillColor(header ? blue : CGColor(gray: index % 2 == 0 ? 0.955 : 1.0, alpha: 1))
+            context.setFillColor(header ? navy : (index % 2 == 0 ? rowAlt : white))
             context.fill(CGRect(x: margin, y: height - y - h, width: contentWidth, height: h))
+            if header {
+                context.setFillColor(cyan)
+                context.fill(CGRect(x: margin, y: height - y - h, width: contentWidth, height: 1.6))
+            }
             var x = margin
             for (i, value) in row.enumerated() {
                 _ = draw(value, x: x + 6, top: y + 5, width: columns[i] - 12, size: 8.65,
-                         bold: header, color: header ? CGColor(gray: 1, alpha: 1) : ink)
+                         bold: false, mono: header, color: header ? white : ink)
                 x += columns[i]
             }
             y += h
-            context.setStrokeColor(CGColor(gray: 0.85, alpha: 1))
-            context.setLineWidth(0.35)
+            context.setStrokeColor(CGColor(red: 0.78, green: 0.84, blue: 0.90, alpha: 1))
+            context.setLineWidth(0.3)
             context.move(to: CGPoint(x: margin, y: height - y))
             context.addLine(to: CGPoint(x: width - margin, y: height - y))
             context.strokePath()
@@ -172,15 +215,19 @@ final class Renderer {
               let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
             fatalError("Missing report figure: \(url.path)")
         }
-        let captionH = textHeight(caption, width: contentWidth, size: 8.65)
+        let captionH = textHeight(caption, width: contentWidth, size: 8.2, mono: true)
         let naturalH = contentWidth * CGFloat(image.height) / CGFloat(image.width)
-        let h = min(naturalH, height - 145 - captionH)
-        ensure(h + captionH + 15)
+        let h = min(naturalH, height - 150 - captionH)
+        ensure(h + captionH + 18)
         let w = h * CGFloat(image.width) / CGFloat(image.height)
-        context.draw(image, in: CGRect(x: margin + (contentWidth - w) / 2,
-                                     y: height - y - h, width: w, height: h))
-        y += h + 5
-        paragraph(caption, size: 8.65, gap: 12)
+        let x = margin + (contentWidth - w) / 2
+        fillRect(x - 5, y - 5, w + 10, h + 10, white)
+        context.setStrokeColor(CGColor(red: 0.80, green: 0.85, blue: 0.91, alpha: 1))
+        context.setLineWidth(0.6)
+        context.stroke(CGRect(x: x - 5, y: height - y - h - 5, width: w + 10, height: h + 10))
+        context.draw(image, in: CGRect(x: x, y: height - y - h, width: w, height: h))
+        y += h + 9
+        paragraph(caption, size: 8.2, mono: true, gap: 13)
     }
 
     func render(_ document: Document) {
@@ -197,25 +244,59 @@ final class Renderer {
                     let columns = weights.map { CGFloat($0 / total) * contentWidth }
                     followingHeight = rows.enumerated().reduce(CGFloat(0)) { sum, item in
                         sum + (item.element.enumerated().map { column, value in
-                            textHeight(value, width: columns[column] - 12, size: 8.65, bold: item.offset == 0)
+                            textHeight(value, width: columns[column] - 12, size: 8.65, bold: false, mono: item.offset == 0)
                         }.max() ?? 14) + 11
                     } + 12
                 }
             }
             switch block.type {
             case "title":
-                y += 20
-                paragraph(block.text ?? "", size: 24, bold: true, gap: 14)
-            case "subtitle": paragraph(block.text ?? "", size: 11, gap: 13)
+                let text = (block.text ?? "").uppercased()
+                let titleH = textHeight(text, width: contentWidth - 110, size: 20.5, bold: true, mono: true)
+                let bandTop = y + 4
+                let bandH = titleH + 30
+                fillRect(0, bandTop, width, bandH, navy)
+                context.setFillColor(cyan)
+                context.fill(CGRect(x: margin, y: height - bandTop - bandH + 10, width: 4, height: bandH - 20))
+                _ = draw(">_", x: width - margin - 62, top: bandTop + 6, width: 58, size: 40,
+                         bold: true, mono: true, color: cyanDim)
+                y = bandTop + 14
+                _ = draw(text, x: margin + 14, top: y, width: contentWidth - 110, size: 20.5,
+                         bold: true, mono: true, color: white)
+                y = bandTop + bandH + 12
+            case "subtitle": paragraph(block.text ?? "", size: 10, mono: true, gap: 14)
             case "heading":
                 ensure(min(followingHeight + 38, height - 120))
+                y += 8
+                let text = (block.text ?? "").uppercased()
+                let h = textHeight(text, width: contentWidth - 20, size: 12.6, bold: true, mono: true)
+                context.setFillColor(cyan)
+                context.fill(CGRect(x: margin - 6, y: height - y - 3, width: 3.4, height: h - 2))
+                _ = draw(text, x: margin + 6, top: y, width: contentWidth - 20, size: 12.6,
+                         bold: true, mono: true, color: navy)
+                y += h + 1
+                context.setStrokeColor(CGColor(red: 0.0, green: 0.69, blue: 0.83, alpha: 0.35))
+                context.setLineWidth(0.8)
+                context.move(to: CGPoint(x: margin + 6, y: height - y))
+                context.addLine(to: CGPoint(x: width - margin, y: height - y))
+                context.strokePath()
                 y += 7
-                paragraph(block.text ?? "", size: 14.1, bold: true, gap: 8)
             case "subheading":
                 ensure(min(followingHeight + 30, height - 120))
-                paragraph(block.text ?? "", size: 11.2, bold: true, gap: 6)
+                paragraph(block.text ?? "", size: 11.2, bold: true, mono: true, gap: 6, url: nil)
+                y -= 6
+                context.setFillColor(green)
+                context.fill(CGRect(x: margin, y: height - y - 2, width: contentWidth, height: 1.0))
+                y += 9
             case "paragraph": paragraph(block.text ?? "", url: block.url)
-            case "note": paragraph(block.text ?? "", size: 9, gap: 10)
+            case "note":
+                let h = textHeight(block.text ?? "", width: contentWidth - 14, size: 8.5, mono: true)
+                ensure(h + 10)
+                context.setFillColor(green)
+                context.fill(CGRect(x: margin - 6, y: height - y - h + 1, width: 2.2, height: h + 2))
+                _ = draw(block.text ?? "", x: margin + 4, top: y, width: contentWidth - 14, size: 8.5,
+                         mono: true, color: slate)
+                y += h + 10
             case "code": paragraph(block.text ?? "", size: 7.65, mono: true, gap: 12)
             case "table": table(block.rows ?? [], widths: block.widths)
             case "figure": image(block.source ?? "", caption: block.caption ?? "")
@@ -234,10 +315,16 @@ guard CommandLine.arguments.count == 3 else {
 let input = URL(fileURLWithPath: CommandLine.arguments[1])
 let output = URL(fileURLWithPath: CommandLine.arguments[2])
 let document = try JSONDecoder().decode(Document.self, from: Data(contentsOf: input))
-let renderer = Renderer(output: output, root: input.deletingLastPathComponent(), status: document.status)
+let temp = output.deletingLastPathComponent().appendingPathComponent(".render_temp.pdf")
+let first = Renderer(output: temp, root: input.deletingLastPathComponent(), status: document.status, totalPages: nil)
+first.render(document)
+var total = 1
+if let probe = CGPDFDocument(temp as CFURL) { total = probe.numberOfPages }
+let renderer = Renderer(output: output, root: input.deletingLastPathComponent(), status: document.status, totalPages: total)
 renderer.render(document)
-let audit: [String: Any] = ["pages": renderer.page, "overflow_warnings": renderer.overflowWarnings,
+try? FileManager.default.removeItem(at: temp)
+let audit: [String: Any] = ["pages": total, "overflow_warnings": renderer.overflowWarnings,
                           "renderer": "CoreGraphics / CoreText", "page_size": "A4"]
 let auditURL = output.deletingLastPathComponent().appendingPathComponent("layout_validation.json")
 try JSONSerialization.data(withJSONObject: audit, options: [.prettyPrinted, .sortedKeys]).write(to: auditURL)
-print("Rendered \(renderer.page) pages; overflow warnings: \(renderer.overflowWarnings.count)")
+print("Rendered \(total) pages; overflow warnings: \(renderer.overflowWarnings.count)")

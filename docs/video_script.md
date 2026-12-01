@@ -1,24 +1,24 @@
-# Video Demonstration Script (5–8 minutes)
+# Video Demonstration Script (5-8 minutes)
 
-Course requirement: a 5–8 minute screencast explaining the replicated paper,
+Course requirement: a 5-8 minute screencast explaining the replicated paper,
 the implementation approach, and the experimental results. Spoken lines below
-are in English; they are suggestions — rephrase freely in your own words.
-Keep the total within 5–8 minutes. Aim for ~7 minutes.
+are in English; they are suggestions - rephrase freely in your own words.
+Keep the total within 5-8 minutes. Aim for ~7 minutes.
 
 Recording tips:
 
 - Tool: OBS Studio (free), Zoom, or Loom screen recorder. Record at 1080p.
 - Show, don't read: keep the repository, code, and generated figures on screen
   while you talk. Reading a script verbatim sounds robotic.
-- Recommended demo order: `report/DSC5003-report.pdf` → repo README →
-  `src/pem/scheduling.py` (one strategy) → run one demo command in the terminal
-  → open `results/figures/*.png` → close with limitations.
+- Recommended demo order: `report/DSC5003-report.pdf` -> repo README ->
+  `src/pem/scheduling.py` (one strategy) -> run one demo command in the terminal
+  -> open `results/figures/*.png` -> close with limitations.
 - Upload to Google Drive / Dropbox / OneDrive and set sharing to
-  "Anyone with the link — Viewer". Test the link in an incognito window.
+  "Anyone with the link - Viewer". Test the link in an incognito window.
 - After uploading, put the link in `report/team_metadata.json` under
   `"video_url"` and rebuild the report (`report/README.md`).
 
-## Part 1 — Introduction and the paper (0:00–1:00)
+## Part 1 - Introduction and the paper (0:00-1:00)
 
 **On screen:** title slide with the paper title, authors, venue, and team names.
 
@@ -40,7 +40,7 @@ Recording tips:
 > and matching, which verifies them. Its core question is: how many true
 > matches can we find before the comparison budget runs out?
 
-## Part 2 — Implementation approach (1:00–3:00)
+## Part 2 - Implementation approach (1:00-3:00)
 
 **On screen:** repository structure, then `src/pem/candidates.py` and
 `src/pem/scheduling.py`.
@@ -72,7 +72,7 @@ Recording tips:
 > exhaustive cosine computation. The demos run linkage and deduplication
 > end-to-end on small fixtures.
 
-## Part 3 — Correctness validation (3:00–3:50)
+## Part 3 - Correctness validation (3:00-3:50)
 
 **On screen:** `docs/replication_audit.md` or the audit table in the report.
 
@@ -86,21 +86,21 @@ Recording tips:
 > emits them in node-mean order. We kept the paper's version and documented the
 > difference instead of hiding it.
 
-## Part 4 — Experimental results (3:50–5:40)
+## Part 4 - Experimental results (3:50-5:40)
 
 **On screen:** Figure 1 (`results/figures/baseline_progression.png`), then
-Figures 2–4.
+Figures 2-4.
 
-> We evaluated on three labeled datasets: Restaurants, Abt–Buy, and a
+> We evaluated on three labeled datasets: Restaurants, Abt-Buy, and a
 > documented Cora variant, using the paper's budgets of one to ten times the
 > number of true pairs.
 >
-> On Abt–Buy, ordering clearly matters: after 1,076 comparisons, BFS and
+> On Abt-Buy, ordering clearly matters: after 1,076 comparisons, BFS and
 > Hybrid find 84.76 percent of all matches, while EC finds only 63.85 percent
 > and DFS 9.94 percent.
 >
 > Restaurants keeps all true pairs as candidates, yet its early ordering is
-> poor because many near-duplicate profiles share similarity above 0.999999 —
+> poor because many near-duplicate profiles share similarity above 0.999999 -
 > high similarity does not imply identity.
 >
 > Cora shows the opposite problem: the candidate generator keeps only 16
@@ -108,27 +108,27 @@ Figures 2–4.
 > separates candidate recall from scheduling effectiveness.
 >
 > The full 42-setting grid confirms candidate construction matters: on
-> Abt–Buy, bilateral indexing raises candidate recall from 98.7 to 99.5
+> Abt-Buy, bilateral indexing raises candidate recall from 98.7 to 99.5
 > percent; on Cora, increasing k from 1 to 10 raises candidate recall from 2
 > to 16 percent.
 >
 > Resource-wise, candidate generation dominates: about 66 milliseconds on
-> Restaurants, 983 on Abt–Buy, and 8.3 seconds on Cora, while schedulers take
+> Restaurants, 983 on Abt-Buy, and 8.3 seconds on Cora, while schedulers take
 > only milliseconds.
 
-## Part 5 — Comparison, limitations, conclusion (5:40–7:00)
+## Part 5 - Comparison, limitations, conclusion (5:40-7:00)
 
-**On screen:** report §7 (comparison and limitations), then the repository URL.
+**On screen:** report Sec. 7 (comparison and limitations), then the repository URL.
 
 > How does this compare with the paper? Its Section 7.3 also reports strong
-> BFS results on Abt–Buy in the Join family. Our qualitative behavior is
+> BFS results on Abt-Buy in the Join family. Our qualitative behavior is
 > compatible, but we do not claim exact numerical reproduction: input versions,
 > similarity function, tie handling, and dependency revisions differ, and our
 > Cora is a documented mirror variant.
 >
 > The main lessons: first, always separate candidate recall from ordering
 > quality; second, a metric name does not guarantee the same integration
-> convention — check the actual code; third, reproducibility needs pinned
+> convention - check the actual code; third, reproducibility needs pinned
 > inputs, deterministic tie-breaking, and documented measurement boundaries.
 > A fresh clean-environment rerun reproduced all 1,680 grid rows and 75
 > resource jobs exactly.
@@ -144,9 +144,9 @@ Part 1 可加一句中文概括:我们复现的是 SIGMOD 2025 的渐进式实�
 
 ## Submission checklist
 
-- [ ] Record the screencast (OBS/Zoom/Loom), 5–8 minutes, showing code and figures
+- [ ] Record the screencast (OBS/Zoom/Loom), 5-8 minutes, showing code and figures
 - [ ] Upload to Google Drive/Dropbox/OneDrive, sharing = "Anyone with the link"
 - [ ] Verify the link opens in an incognito window without login
-- [ ] Put the link into `report/team_metadata.json` → `"video_url"`
-- [ ] Rebuild the report and confirm the link appears in §9
+- [ ] Put the link into `report/team_metadata.json` -> `"video_url"`
+- [ ] Rebuild the report and confirm the link appears in Sec. 9
 - [ ] Push the updated repository

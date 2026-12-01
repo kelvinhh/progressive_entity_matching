@@ -48,7 +48,7 @@ SANS = "Segoe UI"      # body font; falls back to a system sans on macOS
 
 DATASET_LABELS = {
     "d1_restaurants": "Restaurants (D1)",
-    "d2_abt_buy": "Abt\u2013Buy (D2)",
+    "d2_abt_buy": "Abt-Buy (D2)",
     "cora_large_variant": "Cora mirror variant",
 }
 TRUTH_COUNTS = {"d1_restaurants": 89, "d2_abt_buy": 1076, "cora_large_variant": 62891}
@@ -267,21 +267,21 @@ def main():
     p2 = frame.add_paragraph()
     p2.space_before = Pt(10)
     r2 = p2.add_run()
-    r2.text = "A Design Space Exploration \u2014 Focused Replication"
+    r2.text = "A Design Space Exploration - Focused Replication"
     r2.font.size = Pt(19)
     r2.font.name = SANS
     r2.font.color.rgb = TEXT
     p3 = frame.add_paragraph()
     p3.space_before = Pt(6)
     r3 = p3.add_run()
-    r3.text = "Maciejewski, Nikoletos, Papadakis & Velegrakis \u00b7 PACMMOD 3(1), Art. 65 \u00b7 SIGMOD 2025"
+    r3.text = "Maciejewski, Nikoletos, Papadakis & Velegrakis - PACMMOD 3(1), Art. 65 - SIGMOD 2025"
     r3.font.size = Pt(12.5)
     r3.font.name = MONO
     r3.font.color.rgb = DIM
     p4 = frame.add_paragraph()
     p4.space_before = Pt(4)
     r4 = p4.add_run()
-    r4.text = "DSC-5003 \u00b7 TRACK 2 \u00b7 GROUP PROJECT"
+    r4.text = "DSC-5003 - TRACK 2 - GROUP PROJECT"
     r4.font.size = Pt(12.5)
     r4.font.name = MONO
     r4.font.color.rgb = GREEN
@@ -320,7 +320,7 @@ def main():
     footnote = slide.shapes.add_textbox(Inches(1.15), Inches(6.95), Inches(10.5), Inches(0.35))
     fpara = footnote.text_frame.paragraphs[0]
     frun = fpara.add_run()
-    frun.text = "all members \u00b7 Data Science \u00b7 github.com/kelvinhh/progressive_entity_matching"
+    frun.text = "all members - Data Science - github.com/kelvinhh/progressive_entity_matching"
     frun.font.size = Pt(11)
     frun.font.name = MONO
     frun.font.color.rgb = DIM
@@ -416,11 +416,11 @@ def main():
     add_table(slide, [
         ["Method", "Ordering rule", "Cost"],
         ["EC", "Sort all edges by weight, take budget prefix", "O(E log E)"],
-        ["DFS", "Rank nodes by mean edge weight; exhaust each neighborhood", "O(E + V log V + \u03a3 d log d)"],
-        ["BFS", "Same node ranking; one edge per node per round", "O(E + V log V + \u03a3 d log d)"],
+        ["DFS", "Rank nodes by mean edge weight; exhaust each neighborhood", "O(E + V log V + sum d log d)"],
+        ["BFS", "Same node ranking; one edge per node per round", "O(E + V log V + sum d log d)"],
         ["Hybrid", "Best edge of every node first (global sort), then node-mean order", "O(E log E)"],
     ], 0.9, 1.45, 11.5, [1.7, 6.4, 3.4], size=12.5)
-    add_tag(slide, "// static ranking \u00b7 no feedback from verification", y=4.75)
+    add_tag(slide, "// static ranking - no feedback from verification", y=4.75)
     add_notes(slide, "Emphasize: BFS/DFS here schedule candidate neighborhoods, they are not graph traversal. Ranking is static; verification outcomes do not update it.")
 
     # 8 — Correctness (Yashi)
@@ -429,9 +429,9 @@ def main():
         "29 unit tests: hand-computed orders, budget prefixes, ties, duplicate removal, sparse vs exhaustive join.",
         "AUC metric verified against the actual pinned pyJedAI implementation (40 cases, 1e-12).",
         "Executable audit: 1,888 strategy/budget cases on 100 random graphs + 3 real candidate graphs.",
-        "Found a real discrepancy: paper Hybrid emits each node's best edge in global order; the pinned library emits them in node-mean order \u2014 we kept the paper's version and documented it.",
+        "Found a real discrepancy: paper Hybrid emits each node's best edge in global order; the pinned library emits them in node-mean order - we kept the paper's version and documented it.",
     ], size=15)
-    add_tag(slide, "// OK \u00b7 29 passed")
+    add_tag(slide, "// OK - 29 passed")
     add_notes(slide, "The Hybrid discrepancy is a strong point: we did not silently pick whichever variant looked better. Metric conventions were checked in code, not assumed from names.")
 
     # 9 — Datasets (Lin)
@@ -439,12 +439,12 @@ def main():
     add_table(slide, [
         ["Dataset", "Records", "True pairs", "Relation to paper"],
         ["Restaurants (D1)", "339 / 2,256", "89", "Same counts as Table 1"],
-        ["Abt\u2013Buy (D2)", "1,076 / 1,076", "1,076", "Same counts as Table 1"],
+        ["Abt-Buy (D2)", "1,076 / 1,076", "1,076", "Same counts as Table 1"],
         ["Cora mirror variant", "1,879", "62,891", "Different version"],
     ], 0.9, 1.45, 11.5, [3.0, 2.6, 2.2, 3.7], size=13)
     add_bullets(slide, [
         "Inputs pinned to pyJedAI commit eb446095f921af3207bbefd570cc65e818194419; length, blob SHA, SHA-256 verified.",
-        "Budgets follow the paper: B = i \u00d7 |ground truth| for i = 1..10.",
+        "Budgets follow the paper: B = i x |ground truth| for i = 1..10.",
     ], y=3.85, h=2.0, size=14)
     add_notes(slide, "Explain that Cora differs from the paper's copy (1,879 records / 62,891 pairs vs 1,878 / 62,892), so we label it a mirror variant instead of pretending it matches.")
 
@@ -467,13 +467,13 @@ def main():
     add_table(slide, [
         ["Dataset / B", "EC", "BFS", "DFS", "Hybrid"],
         ["Restaurants / 89", f"{d1['EC']:.4f}", f"{d1['BFS']:.4f}", f"{d1['DFS']:.4f}", f"{d1['Hybrid']:.4f}"],
-        ["Abt\u2013Buy / 1,076", f"{d2['EC']:.4f}", f"{d2['BFS']:.4f}", f"{d2['DFS']:.4f}", f"{d2['Hybrid']:.4f}"],
+        ["Abt-Buy / 1,076", f"{d2['EC']:.4f}", f"{d2['BFS']:.4f}", f"{d2['DFS']:.4f}", f"{d2['Hybrid']:.4f}"],
         ["Cora / 62,891", f"{cora['EC']:.4f}", f"{cora['BFS']:.4f}", f"{cora['DFS']:.4f}", f"{cora['Hybrid']:.4f}"],
     ], 1.2, 1.4, 10.9, [3.3, 1.9, 1.9, 1.9, 1.9], size=13)
     add_bullets(slide, [
-        "Abt\u2013Buy: ordering clearly matters \u2014 BFS and Hybrid 84.76% vs EC 63.85% and DFS 9.94%.",
+        "Abt-Buy: ordering clearly matters - BFS and Hybrid 84.76% vs EC 63.85% and DFS 9.94%.",
         "Restaurants: candidate recall 100% but early ordering poor (78 of 89 pairs have cosine > 0.999999).",
-        "Cora: candidate recall only 16.09% \u2014 no scheduler can recover discarded pairs.",
+        "Cora: candidate recall only 16.09% - no scheduler can recover discarded pairs.",
     ], y=3.75, h=2.9, size=13.5)
     add_notes(slide, "Lead with Abt-Buy: it shows the scheduling effect. Then explain the two failure modes: bad ordering (D1) vs bad candidates (Cora).")
 
@@ -481,9 +481,9 @@ def main():
     slide = add_slide(prs, "sweep_42_settings", "Tao Shen", "~/dsc5003/results/sweep_metrics.csv", 12, TOTAL, accent=False)
     add_picture(slide, ROOT / "results/figures/scheduling_sensitivity.png", 7.9, 5.1, x=0.35, y=1.3)
     add_bullets(slide, [
-        "Grid: 3/5-grams \u00d7 k=1/5/10 \u00d7 indexing direction; 18 linkage settings + 6 dedup per dataset.",
-        "Candidate generation matters: bilateral indexing lifts D2 candidate recall 98.70% \u2192 99.54%.",
-        "Cora: k=1\u21925\u219210 raises candidate recall 2.08% \u2192 8.94% \u2192 16.09%; 5-grams do not remove the ceiling.",
+        "Grid: 3/5-grams x k=1/5/10 x indexing direction; 18 linkage settings + 6 dedup per dataset.",
+        "Candidate generation matters: bilateral indexing lifts D2 candidate recall 98.70% -> 99.54%.",
+        "Cora: k=1->5->10 raises candidate recall 2.08% -> 8.94% -> 16.09%; 5-grams do not remove the ceiling.",
         "Every setting reported; no label-tuned setting presented as independently validated.",
     ], x=8.55, y=1.45, w=4.45, h=5.3, size=12.5)
     add_notes(slide, "Each dot is one setting's mean fixed-budget PR across ten budgets. Stress that settings are correlated conditions, not independent repeats.")
@@ -494,15 +494,15 @@ def main():
     add_bullets(slide, [
         "Five fresh-process trials per stage; randomized job order; output signatures verified.",
         "Candidate generation dominates: 66 ms (D1), 983 ms (D2), 8.31 s (Cora).",
-        "Schedulers: 1.5\u20131.9 ms (D1), 5.1\u20138.2 ms (D2), 13.7\u201323.5 ms (Cora).",
-        "Time excludes loading/startup; RSS includes full worker lifetime \u2014 two different boundaries.",
+        "Schedulers: 1.5-1.9 ms (D1), 5.1-8.2 ms (D2), 13.7-23.5 ms (Cora).",
+        "Time excludes loading/startup; RSS includes full worker lifetime - two different boundaries.",
     ], x=8.45, y=1.45, w=4.55, h=5.3, size=12.5)
     add_notes(slide, "Point out that even though schedulers are fast, total preprocessing still matters, and changing the scheduler can change early recall substantially.")
 
     # 14 — Comparison & limitations (Yihui)
     slide = add_slide(prs, "diff paper.md", "Yihui Li", "~/dsc5003/slides/14-comparison.md", 14, TOTAL)
     add_bullets(slide, [
-        "Paper \u00a77.3: strong Join-family BFS on D2, different best ordering on D1 (per-scheduler tuning).",
+        "Paper Sec. 7.3: strong Join-family BFS on D2, different best ordering on D1 (per-scheduler tuning).",
         "Qualitative behavior compatible; exact numerical reproduction not claimed.",
         "Why: input versions, IDF smoothing, similarity function, tie handling, Hybrid spec, AUC integration, dependency revision.",
         "Limits: 3 datasets (Cora is a variant), perfect oracle, no statistical significance claim, one machine.",
@@ -512,13 +512,13 @@ def main():
     # 15 — Lessons & conclusion (Yihui)
     slide = add_slide(prs, "lessons_learned.md", "Yihui Li", "~/dsc5003/slides/15-lessons.md", 15, TOTAL)
     add_bullets(slide, [
-        "01  Separate candidate recall from scheduling effectiveness \u2014 D1 vs Cora are opposite failures.",
-        "02  Metric names do not guarantee integration conventions \u2014 check the actual code.",
+        "01  Separate candidate recall from scheduling effectiveness - D1 vs Cora are opposite failures.",
+        "02  Metric names do not guarantee integration conventions - check the actual code.",
         "03  Reproducibility needs pinned inputs, deterministic tie-breaking, documented measurement boundaries.",
         "Reproduced: 120 baseline rows, 1,680 grid rows, 75 resource jobs in a fresh clean environment (max error 0.0).",
         "Code + full report: github.com/kelvinhh/progressive_entity_matching",
     ], size=14.5)
-    add_tag(slide, "// thank you \u00b7 questions welcome", color=CYAN)
+    add_tag(slide, "// thank you - questions welcome", color=CYAN)
     add_notes(slide, "Close with the three lessons and the repository link. Then invite questions.")
 
     prs.save(OUT)

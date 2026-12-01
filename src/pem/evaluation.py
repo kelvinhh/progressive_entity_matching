@@ -39,8 +39,12 @@ def recall_curve(order: list[Candidate], truth: set[tuple[str, str]]) -> list[di
     if not truth:
         raise ValueError("Ground truth must be nonempty")
     hits = 0
+    seen = set()
     rows = [{"comparisons": 0, "matches": 0, "recall": 0.0}]
     for i, edge in enumerate(order, 1):
+        if edge.pair in seen:
+            raise ValueError("Evaluation order contains duplicate pairs")
+        seen.add(edge.pair)
         hits += edge.pair in truth
         rows.append({"comparisons": i, "matches": hits, "recall": hits / len(truth)})
     return rows

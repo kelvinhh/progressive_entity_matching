@@ -178,7 +178,7 @@ def main():
     code("python3 scripts/prepare_benchmarks.py --download\nPYTHONPATH=src python3 -m unittest discover -s tests -v\npython3 scripts/verify_reference.py\npython3 scripts/run_sweep.py\npython3 scripts/benchmark_resources.py\npython3 scripts/verify_reproduction.py --full", "E9")
     p("The repository README gives the fixed-baseline, plotting, and report rebuild commands. Configurations and result CSVs are versioned; raw datasets, virtual environments, and transient runs are excluded. Each report table is generated from saved CSVs, and report/evidence_registry.json binds report blocks to evidence files and hashes. Human verification is explicitly pending rather than represented as completed.", "E9", "E12")
     add("paragraph", "Project repository: " + team["repository_url"], evidence=["E15"], url=team["repository_url"])
-    note("The repository URL was reachable through the GitHub branch API at the recorded remote revision. The latest report and experimental additions are local changes and have not been uploaded as part of this task. Video production, video-link insertion, and submission were intentionally excluded.", "E15")
+    note("The repository URL was reachable through the GitHub branch API at the recorded remote revision. Upload status is not determined by the local report builder; check the repository and pull request before sharing deliverables. Video production, video-link insertion, and submission were intentionally excluded.", "E15")
 
     h("10. References")
     references = [

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from pem.candidates import Candidate as E, generate_candidates, vectorize
 from pem.data import Record, normalize, read_records, read_truth
-from pem.evaluation import evaluate
+from pem.evaluation import evaluate, recall_curve
 from pem.scheduling import STRATEGIES, schedule
 
 
@@ -135,6 +135,14 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(result["pyjedai_auc"], .25)
         self.assertEqual(result["progressive_recall"], .5)
         self.assertEqual(evaluate([], {("a", "b")}, 0)["pyjedai_auc"], 0)
+
+    def test_curve_rejects_duplicate_matches(self):
+        with self.assertRaises(ValueError):
+            recall_curve([E("a", "b", .8)] * 2, {("a", "b")})
+        order = [E("a", "b", .8), E("x", "y", .5)]
+        truth = {("a", "b")}
+        for row in recall_curve(order, truth):
+            self.assertEqual(row["recall"], evaluate(order, truth, row["comparisons"])["recall"])
 
     def test_duplicate_orders_and_empty_truth_rejected(self):
         with self.assertRaises(ValueError):

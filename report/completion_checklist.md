@@ -12,7 +12,7 @@ Current scope: finish report and reproducibility materials; exclude video and su
 | Setup, datasets, metrics, results, and comparison | §4–7 | Written from measured CSVs; four figures included |
 | Challenges and lessons learned | §8 | Written |
 | References | §10 | Included; paper metadata checked against supplied PDF |
-| Repository link | §9 | Authenticated GitHub API lookup succeeded; latest local files have not been uploaded |
+| Repository link | §9 | Authenticated GitHub API lookup succeeded; current upload status must be checked on GitHub |
 | Video link | §9 / appendix | Excluded by user |
 | Submission | Not performed | Excluded by user |
 

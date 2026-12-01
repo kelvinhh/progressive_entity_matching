@@ -65,6 +65,9 @@ def main():
     full = json.loads((ROOT / "results/full_reproduction_verification.json").read_text())
     if full["full_run"]["grid_rows_reproduced"] != 1680 or full["full_run"]["resource_measured_jobs_completed"] != 75:
         raise AssertionError("Full reproduction evidence is incomplete")
+    for path, expected in full["source_sha256"].items():
+        if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != expected:
+            raise AssertionError(f"Reproduction evidence predates current source: {path}")
     for path in [ROOT / "README.md", HERE / "DSC5003-report.md", ROOT / "results/stage2_analysis.md"]:
         for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
             if "://" not in target and not target.startswith("#"):
@@ -76,6 +79,20 @@ def main():
     if not metadata["contributions"]: missing.append("Actual individual contribution statement")
     if not metadata["submission_deadline"]: missing.append("Submission deadline and any later course instructions")
     if not metadata["human_review_complete"]: missing.append("Human review of scientific claims and authorship")
+    if not 4 <= len(metadata["members"]) <= 8:
+        missing.append("Confirm 4–8 group members with names and undergraduate majors")
+    if any(not m.get("name", "").strip() or not m.get("undergraduate_major", "").strip()
+           for m in metadata["members"]):
+        missing.append("Complete every member name and undergraduate major")
+    members = {m.get("name", "").strip() for m in metadata["members"]}
+    credited = {c.get("name", "").strip() for c in metadata["contributions"]
+                if c.get("actual_contribution", "").strip()}
+    if members != credited:
+        missing.append("Match actual contribution entries to all group members")
+    if not metadata.get("video_url"):
+        missing.append("Working video demonstration link (course requirement, previously excluded from implementation scope)")
+    if not metadata.get("project_code"):
+        missing.append("Confirm required XXXX-report.pdf filename / project code")
     result = {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(), "technical_checks_passed": True,
         "pdf_pages": len(reader.pages), "pdf_text_and_table_cells_checked": tested_cells,
@@ -86,7 +103,7 @@ def main():
         "fresh_resource_jobs_completed": 75, "core_tests_passed": full["tests_passed"],
         "offline_plotting_installation_verified": True, "cold_network_acquisition_verified": False,
         "repository_url_checked_via_authenticated_api": True,
-        "latest_local_changes_uploaded": False,
+        "latest_local_changes_uploaded": None,
         "administrative_information_pending": missing,
         "excluded_by_user": ["Video production", "Video link insertion", "Submission"],
         "submission_ready": False,

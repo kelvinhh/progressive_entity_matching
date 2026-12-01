@@ -464,7 +464,7 @@
     "src/pem/__init__.py": "cd5534709c2f8477774e1e9c528572e626a4b2ff90480cebef1aaaf216d19f60",
     "src/pem/candidates.py": "ad7d7ca13c5160228947b60a8d99139a30147a4a0ab630cbc40211b75319586e",
     "src/pem/data.py": "ce584dcb629e9e38a65f15e6f65ddfac1a7d6c6f73b55ba4e0e6c59d71534a84",
-    "src/pem/evaluation.py": "b20c0d7009cd5eb5e3583d6435a91593cf51a6f99e5e71bf95cd5c24fbba3669",
+    "src/pem/evaluation.py": "81f43f68ba588e19ed2cd8753357976712a5310240f050af947532218e60f80d",
     "src/pem/provenance.py": "8f65f480d7201879dd459cd41163549b9d09dcb8589b247513d1b5f60695b24d",
     "src/pem/scheduling.py": "00a0988b272339d16d5c6a91398b46dd319dd8823244f4116ca41dc7b8c90062"
   },

@@ -57,6 +57,7 @@ def main():
         count = int(re.search(r"Ran (\d+) tests", tests.stderr).group(1))
         command([python, "scripts/prepare_benchmarks.py"])
         command([python, "scripts/verify_reference.py"])
+        command([python, "scripts/audit_reference.py"])
         with (ROOT / "results/fixed_baseline_metrics.csv").open(newline="") as stream:
             expected_rows = list(csv.DictReader(stream))
         actual_rows = []

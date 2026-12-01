@@ -231,7 +231,7 @@ independent datasets or new evidence of matching effectiveness.
 
 ### P2 — Reproduction and Course Submission
 
-- [x] Verify 28 tests, all 120 baseline quality rows, all 1,680 grid rows, and 75 resource jobs in a fresh source tree and empty venv using checksum-verified cached inputs.
+- [x] Verify 29 tests, all 120 baseline quality rows, all 1,680 grid rows, and 75 resource jobs in a fresh source tree and empty venv using checksum-verified cached inputs.
 - [x] Verify fresh offline wheel installation of the pinned plotting/PDF-check dependencies and generate report figures.
 - [ ] Cold external dataset acquisition and online dependency resolution: attempted, but blocked by execution-host DNS resolution failure; no success is claimed.
 - [x] Generate `report/DSC5003-report.pdf`, Markdown, standalone HTML, and reproducible source, covering all technical report sections, measured results, limitations, references, and explicit administrative fields.

@@ -1,24 +1,27 @@
 {
-  "checked_at_utc": "2026-11-27T12:31:19.892303+00:00",
+  "checked_at_utc": "2026-12-01T01:30:15.222804+00:00",
   "technical_checks_passed": true,
   "pdf_pages": 15,
   "pdf_text_and_table_cells_checked": 327,
-  "pdf_sha256": "bfa48b0334369226f2df6e2dddc1473e8a4b2e38aac8eb42cc245d0f5c4bb47f",
-  "report_json_sha256": "49ff01e37f29225cb3c043b8347370113bb2c384c0f20f805166eda098f5b48c",
+  "pdf_sha256": "81ad79e99c769290fa211297b839c87697b3bba63b48fc9ee922296f89c2aec7",
+  "report_json_sha256": "7444ae6bed812086691dff1302e2b3bef7076719770a3e5ca0306ee457a3a95f",
   "layout_overflow_warnings": [],
   "evidence_hashes_match": true,
   "full_grid_rows_reproduced": 1680,
   "fresh_resource_jobs_completed": 75,
-  "core_tests_passed": 28,
+  "core_tests_passed": 29,
   "offline_plotting_installation_verified": true,
   "cold_network_acquisition_verified": false,
   "repository_url_checked_via_authenticated_api": true,
-  "latest_local_changes_uploaded": false,
+  "latest_local_changes_uploaded": null,
   "administrative_information_pending": [
     "Group members' names and undergraduate majors",
     "Actual individual contribution statement",
     "Submission deadline and any later course instructions",
-    "Human review of scientific claims and authorship"
+    "Human review of scientific claims and authorship",
+    "Confirm 4\u20138 group members with names and undergraduate majors",
+    "Working video demonstration link (course requirement, previously excluded from implementation scope)",
+    "Confirm required XXXX-report.pdf filename / project code"
   ],
   "excluded_by_user": [
     "Video production",

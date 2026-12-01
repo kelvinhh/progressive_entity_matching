@@ -47,6 +47,81 @@ The implementation supports both cross-table linkage and single-table deduplicat
 
 The paper's BFS and DFS strategies schedule candidate neighborhoods; they should not be interpreted as ordinary graph traversal algorithms.
 
+## Workflow Comparison and Module-by-Module Differences
+
+The diagram below aligns the end-to-end pipeline across six stages, pairing the **original paper / authors' repository** (`PER-Design-Space-Exploration` + `pyJedAI`, audited at commit `eb446095f921af3207bbefd570cc65e818194419`) with **this replication** and highlighting the **module-level differences** on the right.
+
+```mermaid
+flowchart TB
+    subgraph S1["Stage 1: Data Ingestion & Preprocessing"]
+        direction LR
+        O1["Original: run_workflow_setup.py + pyJedAI Data\n18 datasets (10 CCER + 8 DER)\nRepo D1/D2 CSVs add redundant 'aggregate value' col\nDefault passes all cols via d1.columns.tolist()"]
+        R1["Replication: prepare_benchmarks.py + pem/data.py\n3 real benchmarks (D1, D2, Cora mirror variant)\nPinned pyJedAI commit + SHA-256 / Git blob checks\nExplicitly drops id/label; NFKC + casefold"]
+        D1["Diff 1:\n- Scale: 3/18 datasets; Cora is 1,879/62,891 variant\n  (paper Table 2 reports 1,878/62,892)\n- D1/D2 bytes differ: original repo CSVs include\n  extra 'aggregate value' col (~2x file size)"]
+        O1 --- R1 -.-> D1
+    end
+
+    subgraph S2["Stage 2: Filtering & Candidate Generation"]
+        direction LR
+        O2["Original: 4 Design-Space Families + 4 SOTA Baselines\n- Families: NN / Join / Blocking / Sorting\n- Baselines: DeepBlocker, Sparkly, PBS, I-PES\nPETopKJoin indexes single chars; ties can exceed k\nPinned PETopKJoin requires two-source linkage"]
+        R2["Replication: pem/candidates.py (Join family only)\nStdlib-only sparse char n-gram inverted index\nEmits positive-overlap pairs only; strictly <= k\nDeterministic (-score, target_id) tie-breaking\nSupports linkage (left/right/both) and dedup"]
+        D2["Diff 2:\n- Scope: Join family only (no NN embeddings,\n  Blocking/Sorting space, or 4 SOTA baselines)\n- Index granularity: full n-grams vs single chars\n  (no zero-score candidates; strict top-k bound)\n- Native single-source deduplication (Cora)"]
+        O2 --- R2 -.-> D2
+    end
+
+    subgraph S3["Stage 3: Weighting & Similarity"]
+        direction LR
+        O3["Original: 270 Join Front-End Configs (Sec. 5.2)\n- Weights: BW / max-norm TF / sklearn TF-IDF\n- Tokenizers: word 1-2 grams, char 3-5 grams\n- Metrics: cosine / Euclidean (top1-2 sqeuclidean)\nEach scheduler tuned with its own best front-end"]
+        R3["Replication: pem/candidates.py (vectorize)\n- Weight: joint-corpus smoothed IDF + L2 norm\n  idf(t) = ln((1+N)/(1+df(t))) + 1\n- Tokenizers: char 3-gram / 5-gram\n- Metric: cosine similarity\nAll 4 schedulers share identical candidates/weights"]
+        D3["Diff 3:\n- Feature subset: char 3/5-gram + TF-IDF cosine\n  only (no word n-grams, BW/TF, or sqeuclidean)\n- Experimental control: per-scheduler tuning vs\n  controlled ablation on frozen candidate graphs"]
+        O3 --- R3 -.-> D3
+    end
+
+    subgraph S4["Stage 4: Static Scheduling / Prioritization"]
+        direction LR
+        O4["Original: pyJedAI DatasetScheduler._emit_pairs\nImplements TOP (EC) / BFS / DFS / HB\n- HB emits best edges in node-mean order\n- Ties use numeric row IDs / insertion order\n- Dedup inserts edge into smaller endpoint only"]
+        R4["Replication: pem/scheduling.py (Paper Sec. 6)\nIndependent EC / BFS / DFS / Hybrid\n- Hybrid globally sorts best edges by weight first\n- Ties use deterministic string IDs\n- Dedup inserts both endpoints; dedups on emit"]
+        D4["Diff 4 (Core Algorithm Divergence):\n- Hybrid 1st round differs: D1 (B=89) Recall\n  0.0899 vs 0.0112; D2 PR 0.4515 vs 0.4139\n- Dedup neighborhoods: bidirectional vs one-sided\n- Tie keys: string IDs vs numeric row IDs"]
+        O4 --- R4 -.-> D4
+    end
+
+    subgraph S5["Stage 5: Oracle Matching & Evaluation"]
+        direction LR
+        O5["Original: pyJedAI Evaluation._generate_auc_data\nPerfect oracle; budgets B = i * |GT| (i = 1..10)\n- AUC divides by L+1 actual emissions; no tail\n- Cross-dataset ranking uses DFT = 1 - PR/PR_max"]
+        R5["Replication: pem/evaluation.py (evaluate)\nPerfect oracle; budgets B = i * |GT| (i = 1..10)\n- Primary PR@B: denominator B, constant tail\n- Also reports pyjedai_auc (40 cases, < 1e-12)\n- Explicitly tracks candidate_recall ceiling"]
+        D5["Diff 5 (Discrete Metric Conventions):\n- AUC denominator & tail: B + constant tail vs\n  L+1 without tail (e.g., B=4, |GT|=2, L=1 hit\n  gives PR=0.50 vs pyjedai_auc=0.25)\n- Explicitly separates candidate vs ordering error"]
+        O5 --- R5 -.-> D5
+    end
+
+    subgraph S6["Stage 6: Orchestration, Profiling & Provenance"]
+        direction LR
+        O6["Original: run_workflow_setup.py + requirements.txt\nSingle-process loop over grid & iterations (10x)\nReports DFT-selected top1-top4 in PER.csv\nUnpinned deps (pyjedai, fasttext, sparkly, etc.)"]
+        R6["Replication: run_sweep / benchmark_resources / audit\n- Reports all 42 grid settings without selection\n- 5 randomized blocks in fresh subprocesses (RSS)\n- Zero third-party core deps + SHA-256 provenance\n- 1,888-case component audit (0.0 rerun diff)"]
+        D6["Diff 6 (Reproducibility Engineering):\n- Deps: unpinned multi-framework vs stdlib-only\n- Reporting: DFT top-k selection vs full 42-grid\n- Profiling: fresh-process isolation with explicit\n  stage-time vs whole-worker RSS boundaries"]
+        O6 --- R6 -.-> D6
+    end
+
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+
+    classDef orig fill:#EEF2FF,stroke:#4F46E5,stroke-width:1.5px,color:#1E1B4B
+    classDef ours fill:#ECFEFF,stroke:#0891B2,stroke-width:1.5px,color:#0F172A
+    classDef diff fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px,color:#78350F
+    class O1,O2,O3,O4,O5,O6 orig
+    class R1,R2,R3,R4,R5,R6 ours
+    class D1,D2,D3,D4,D5,D6 diff
+```
+
+### Module-by-Module Comparison Summary
+
+| Stage / Module | Original Paper & Authors' Repository (`PER-Design-Space-Exploration` / `pyJedAI`) | This Replication (`progressive_entity_matching`) | Key Differences & Measured Impact |
+| :--- | :--- | :--- | :--- |
+| **Stage 1**<br>**Data Ingestion & Preprocessing** | Paper §7.1 evaluates **18 datasets**: 10 real linkage (`D1–D10`) + 8 real/synthetic deduplication (`CORA`, `CDDB`, `ABTBUY`, `synthetic10K–300K`, matching `results/PER.csv`); the repo bundles 9 CCER folders (`D1–D8, D10`). Its `D1` and `D2` CSVs contain an extra `aggregate value` column concatenating all attributes, and `run_workflow_setup.py` defaults to passing `d1.columns.tolist()` into `pyjedai.datamodel.Data`. | Focuses on **3 real benchmarks**: D1 Restaurants (`339 / 2,256`, `89` true pairs), D2 Abt-Buy (`1,076 / 1,076`, `1,076` true pairs), and a Cora mirror variant (`1,879` records, `62,891` true pairs). [`scripts/prepare_benchmarks.py`](scripts/prepare_benchmarks.py) pins `pyJedAI` commit `eb446095...` and verifies byte length, Git blob SHA, and SHA-256. [`src/pem/data.py`](src/pem/data.py) explicitly drops `id` (and Cora's `label`) and applies NFKC, `casefold()`, and whitespace folding. | **Scope & input bytes:** 3 vs. 18 datasets; Cora is explicitly labeled a mirror variant (`1,879 / 62,891` vs. paper Table 2's `1,878 / 62,892`). Original repo CSVs for `D1/rest1.csv` (`15,649 B`) and `D2/abt.csv` (`668,161 B`) are nearly 2x larger than the pinned `pyJedAI` mirror (`8,976 B` / `335,959 B`) due to the redundant `aggregate value` column. |
+| **Stage 2**<br>**Filtering & Candidate Generation** | Paper §5 defines **4 workflow families**—NN (`EmbeddingsNNBPM` + FAISS), Join (`TopKJoinPM`), Blocking (`PESM` with Token Blocking, Block Purging, 80% Block Filtering), and Sorting (`GlobalPSNM` / `LocalPSNM`)—and §7.7 compares against **4 SOTA baselines** (DeepBlocker, Sparkly, Progressive Block Scheduling, I-PES). In pinned `pyJedAI`, `PETopKJoin` indexes single characters (allowing zero-score pairs without shared q-grams), can keep > `k` tied candidates when `store_neighborhoods=False`, and requires two sources. | Focuses on the **Join family** via [`src/pem/candidates.py`](src/pem/candidates.py) using a pure-stdlib sparse dictionary inverted index over full character n-grams. Emits strictly positive-overlap pairs (`score > 0`) and at most `k` neighbors per query (`heapq.nsmallest` keyed by `(-score, target_id)`). Natively supports both linkage (`left`, `right`, `both`) and single-source deduplication (removing self-pairs and canonicalizing `(min, max)`). | **Narrower scope & cleaner join semantics:** Excludes neural embeddings, Blocking/Sorting space, and SOTA baselines. On an `abc`/`abd` 3-gram fixture, pinned `PETopKJoin` emits a zero-score pair while ours emits none; boundary ties never exceed `k`; deduplication join is independently supported rather than copied from `PETopKJoin`. |
+| **Stage 3**<br>**Weighting & Similarity** | Paper §5.2 / Table 3 explores **270 Join configurations**: `indexing` in `{smallest, largest, both}`, `similarity` in `{cosine, Euclidean}`, `k` in `{1, 5, 10}`, `weighting` in `{BW, max-normalized TF, TF-IDF}` (via `scikit-learn` `FrequencyEvaluator`), and `tokenizer` in `{word 1/2-grams, char 3/4/5-grams}`. Authors' `join_experiments_top_1..4.json` pair each scheduler with its own best front-end (`BFS`/`HB`: `char 5-gram + sqeuclidean + k=5 + bilateral`; `TOP`/EC: `word 1-gram + cosine + k=10 + reverse`; `DFS`: `word 1-gram + cosine + k=1 + bilateral`). | [`src/pem/candidates.py`](src/pem/candidates.py) fixes character n-grams (`ngram in {3, 5}`), joint-corpus smoothed IDF `idf(t) = ln((1 + N) / (1 + df(t))) + 1`, and L2-normalized cosine similarity across a **42-setting grid** (18 linkage settings each for D1/D2 + 6 dedup settings for Cora). Within every setting, **all four schedulers receive identical candidates and weights**. | **Controlled ablation vs. joint tuning:** Omits word n-grams, BW/TF, and Euclidean/`sqeuclidean`. Holding the candidate graph constant isolates scheduling quality from upstream front-end differences. |
+| **Stage 4**<br>**Static Scheduling** | Paper §6 defines static EC, BFS, DFS, and Hybrid (specifying that Hybrid globally sorts each node's best edge by weight before continuing in node-mean DFS order). Executable audit of pinned `pyJedAI` `DatasetScheduler._emit_pairs` ([`docs/replication_audit.md`](docs/replication_audit.md)) shows: (1) `HB` emits first-round best edges in **node-mean order** without the global sort; (2) ties follow numeric row IDs or insertion order; (3) deduplication inserts each edge only into the smaller endpoint's neighborhood. | [`src/pem/scheduling.py`](src/pem/scheduling.py) implements `EC`, `BFS`, `DFS`, and `Hybrid` directly from paper §6: (1) `Hybrid` **globally sorts all nodes' best edges** by descending weight first; (2) deterministic string-ID tie-breaking everywhere; (3) deduplication inserts undirected edges into **both** endpoints' neighborhoods and deduplicates emissions without consuming budget slots. | **Substantive algorithmic divergence:** Across 100 random bipartite graphs (1,888 cases), EC/BFS/DFS match 100% while Hybrid differs in 174 cases. With aligned IDs, D1 (`B = 89`) gives Recall **`0.0899`** vs. upstream `HB` **`0.0112`**; D2 (`B = 1,076`) matches at Recall `0.8476` but differs in PR (**`0.4515`** vs. **`0.4139`**). Cora also diverges on BFS/DFS/Hybrid due to one-sided vs. bidirectional neighborhoods. |
+| **Stage 5**<br>**Oracle Matching & Evaluation** | Uses ground truth as a perfect oracle with budgets `B = i * |GT|` (`i = 1..10`). Pinned `pyJedAI` `Evaluation._generate_auc_data` computes `AUC = sum(R(b), b=1..L) / (L + 1)` over actual emissions `L`, with **no tail padding** after candidate exhaustion. Paper §7.1 ranks configurations by average distance from the top: `DFT = 1 - PR(s) / PR_max`. | Uses the same perfect oracle and 10 budgets `B = i * |GT|`. [`src/pem/evaluation.py`](src/pem/evaluation.py) reports both **`progressive_recall`** (`sum(R(b), b=1..B) / B`, holding recall constant after exhaustion) and **`pyjedai_auc`** (verified within `1e-12` against the pinned method across 40 cases), plus **`candidate_recall`** separately. | **Metric convention clarity:** Avoids silent AUC mismatch when `L < B` (e.g., `B = 4`, `|GT| = 2`, 1 emitted hit gives `PR = 0.50` vs. `pyjedai_auc = 0.25`). Separating `candidate_recall` directly distinguishes D1's ordering failure (`100%` candidate recall) from Cora's candidate ceiling (`16.09%`). |
+| **Stage 6**<br>**Orchestration, Profiling & Provenance** | `requirements.txt` lists unpinned `pyjedai`, `datasets`, `optuna`, `fasttext`, `torchtext`, and `sparkly` (evaluated on Ubuntu 22.04 / Python 3.8 / 64 GB RAM / RTX 2080). `run_workflow_setup.py` runs grid combinations and `iterations` (default 10) in a single process and reports DFT-selected `top1–top4` in `results/PER.csv`, without input checksums or process-isolated RSS. | Core code uses **Python stdlib only** (clean-env rerun reproduces 120 baseline rows, 1,680 grid rows, and 75 resource jobs with **`0.0` max error**). [`scripts/run_sweep.py`](scripts/run_sweep.py) reports all 42 settings without label-based selection; [`scripts/benchmark_resources.py`](scripts/benchmark_resources.py) runs 1 warm-up + 5 randomized blocks in **fresh subprocesses** separating stage wall time from whole-worker peak RSS; [`src/pem/provenance.py`](src/pem/provenance.py) and [`scripts/audit_reference.py`](scripts/audit_reference.py) record SHA-256 hashes, sanitized paths, and 1,888 audit checks. | **Reproducibility & measurement boundaries:** Zero third-party core dependencies, full checksum provenance, and process-isolated resource profiling showing candidate generation dominates runtime (D1 `65.9 ms`, D2 `983.2 ms`, Cora `8.31 s`) while schedulers take `1.53–23.52 ms`. |
+
 ## Evaluation Plan
 
 | Measure | Purpose |

@@ -1,6 +1,6 @@
 # Course report and completion record
 
-- [DSC5003-report.pdf](DSC5003-report.pdf): 15-page English technical report, including four portrait figures, tables, methods, validation, limitations, references, and deliverable information.
+- [DSC5003-report.pdf](DSC5003-report.pdf): English technical report, including four portrait figures, tables, methods, validation, limitations, references, and deliverable information.
 - [Markdown copy](DSC5003-report.md) and [standalone HTML](DSC5003-report.html): reviewable text and a portable preview with embedded figures.
 - [Structured report](report.json) and [builder](build_report.py): reproducible source for the generated documents.
 - [Evidence registry](evidence_registry.json): report blocks mapped to source/result files and SHA-256 hashes.
@@ -28,8 +28,8 @@ wording before submission. The submission deadline and any updated course
 instructions were not provided; the supplied project slides are labeled
 tentative.
 
-The video link goes in the same file under `"video_url"`. The 5–8 minute
-recording script is at [docs/video_script.md](../docs/video_script.md). After
+The video link goes in the same file under `"video_url"`. Use the
+[9-minute presentation script](../presentation/script.md) and [recording guide](../docs/video_script.md) for the 8–10 minute video. After
 recording and uploading, set `video_url` and rebuild the report. No course
 submission was performed.
 

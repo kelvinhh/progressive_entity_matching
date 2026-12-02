@@ -14,7 +14,7 @@ Current scope: finish report and reproducibility materials; record the video, in
 | Challenges and lessons learned | §8 | Written |
 | References | §10 | Included; paper metadata checked against supplied PDF |
 | Repository link | §9 | Public GitHub repository, verified in sync |
-| Video link | §9 / appendix | Script ready at ../docs/video_script.md (5–8 min); link pending recording and upload |
+| Video link | §9 / appendix | 9-minute script at ../presentation/script.md (8–10 minute requirement); link pending recording and upload |
 | Submission | Not performed | Deadline and later course instructions not supplied |
 
 - [x] Generate the English technical report PDF, Markdown, structured source, and standalone HTML.
@@ -27,7 +27,7 @@ Current scope: finish report and reproducibility materials; record the video, in
 - [ ] Cold external download and online dependency resolution: not verified on this execution host.
 - [x] Fill member names, undergraduate majors, and a drafted individual contribution table.
 - [ ] Confirm the drafted contribution wording matches each member's actual work.
-- [ ] Record the 5–8 minute screencast following ../docs/video_script.md, upload it, and insert the public link into team_metadata.json and the report.
+- [ ] Record the 8–10 minute screencast following ../docs/video_script.md, upload it, and insert the public link into team_metadata.json and the report.
 - [ ] Supply/confirm the submission deadline and later instructor instructions, if any.
 - [ ] Complete human scientific and authorship review.
 

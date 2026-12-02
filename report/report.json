@@ -9,7 +9,7 @@
     },
     {
       "type": "subtitle",
-      "text": "DSC-5003 · Track 2 · Technical report · 1 December 2026"
+      "text": "DSC-5003 · Track 2 · Technical report · 2 December 2026"
     },
     {
       "type": "table",
@@ -984,6 +984,82 @@
       ]
     },
     {
+      "type": "subheading",
+      "text": "7.1 Abt–Buy Table 5 replay"
+    },
+    {
+      "type": "paragraph",
+      "text": "We replayed the authors’ Abt–Buy data and Table 5 Join configurations for BFS and Hybrid [2]. Both use character 5-gram TF-IDF, squared Euclidean similarity, bilateral indexing, and k=5. The author driver uses all fields, including id and aggregate value. The two indexing directions produced 7,371 distinct pairs covering 1,053 of 1,076 true matches (97.86%).",
+      "evidence": [
+        "E18"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The bilateral replay was within 0.00225 AUC for BFS and 0.00342 for Hybrid of the published results across all ten budgets. The schedulers tied at the first budget, and BFS led at the other nine. These are comparisons under the pyJedAI AUC convention. The original environment is unknown.",
+      "evidence": [
+        "E18"
+      ]
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Scheduler",
+          "Bilateral replay",
+          "Reference, shared Abt",
+          "Ours, shared Abt"
+        ],
+        [
+          "BFS",
+          "0.39738",
+          "0.38487",
+          "0.38487"
+        ],
+        [
+          "Hybrid",
+          "0.39738",
+          "0.38487",
+          "0.41311"
+        ]
+      ],
+      "widths": [
+        1.0,
+        1.35,
+        1.55,
+        1.35
+      ],
+      "evidence": [
+        "E18"
+      ]
+    },
+    {
+      "type": "note",
+      "text": "Table 4. pyJedAI AUC at 1,076 comparisons. Both shared-Abt runs use the same deduplicated graph, maximum weight for overlapping directions, and Abt-side neighborhoods.",
+      "evidence": [
+        "E18"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "On the shared graph, the BFS orders agree at all 7,371 ranks. Hybrid first differs at rank 1. The pinned library visits nodes by average weight in its first round, while our Hybrid sorts the best edges globally as described in Section 6. Both Hybrid orders reach the same first-budget recall. Our order has 2.82 percentage points more AUC at that budget because it finds matches earlier.",
+      "evidence": [
+        "E1",
+        "E18"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "This replay tests the published configurations on one linkage dataset. It does not isolate the effect of different data mirrors or individual fields, establish exact published numbers, or establish performance on other workloads.",
+      "evidence": [
+        "E18"
+      ]
+    },
+    {
+      "type": "subheading",
+      "text": "7.2 Limits of the experiments"
+    },
+    {
       "type": "paragraph",
       "text": "Generalization is limited to two linkage datasets and a Cora mirror variant. The oracle excludes verification-model errors. The small parameter grid does not establish an optimal method, and no held-out strategy selector is trained. Resource observations depend on this workstation and background load. Full-worker RSS is not incremental algorithm memory, and all resource timers are measured at the maximum configured budget rather than separately at every budget.",
       "evidence": [
@@ -1078,7 +1154,7 @@
     },
     {
       "type": "note",
-      "text": "Video demonstration link pending: the 5–8 minute screencast script is at docs/video_script.md. After recording and uploading, set video_url in report/team_metadata.json and rebuild this report.",
+      "text": "Video demonstration link pending: the recording guide is at docs/video_script.md and the 9-minute presentation script is at presentation/script.md. After recording and uploading, set video_url in report/team_metadata.json and rebuild this report.",
       "evidence": [
         "E12"
       ]
@@ -1104,10 +1180,10 @@
     },
     {
       "type": "paragraph",
-      "url": "https://github.com/JacobMaciejewski/PER-Design-Space-Exploration",
-      "text": "[2] JacobMaciejewski. PER-Design-Space-Exploration. Authors' public experiment repository. The supplied local archive has no identified commit pin. Accessed 22 November 2026.",
+      "url": "https://github.com/JacobMaciejewski/PER-Design-Space-Exploration/tree/09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd",
+      "text": "[2] JacobMaciejewski. PER-Design-Space-Exploration. Authors’ public experiment repository, pinned at 09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd for the Abt–Buy replay.",
       "evidence": [
-        "E14"
+        "E18"
       ]
     },
     {
@@ -1163,7 +1239,7 @@
         ],
         [
           "Video and submission",
-          "Pending: record the 5–8 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild."
+          "Pending: record the 8–10 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild."
         ],
         [
           "Human scientific review",

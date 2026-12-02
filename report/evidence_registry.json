@@ -2,14 +2,14 @@
   "sources": {
     "E1": {
       "files": {
-        "references/papers/3709715.pdf": "985c6288b6d3e382dc5947ec27266ec2b60cc37a5417fca953c6d7e079debca1"
+        "references/papers/3709715.pdf": "67d1f4c05bbd50c8bd68870ea35e75446a56b98aef245e79eb5139af8d761a40"
       },
       "machine_status": "opened_or_checked_in_workspace",
       "human_review": "pending"
     },
     "E2": {
       "files": {
-        "report/course_requirements.json": "70418cdb9a8a870e01611c2f7718fa3ba93325be4cd3705e11bae187b9e7cdef"
+        "report/course_requirements.json": "7c89da45a20a50ffdeeb5447fcad7b32e710076815db6d259ceaa75eae30bdb7"
       },
       "machine_status": "opened_or_checked_in_workspace",
       "human_review": "pending"
@@ -120,6 +120,16 @@
     "E16": {
       "files": {
         "results/stage2_analysis.md": "22d5fc40b54cf2e8970ae21b85476f4229c392f55c91fea7faadfd47857a8296"
+      },
+      "machine_status": "opened_or_checked_in_workspace",
+      "human_review": "pending"
+    },
+    "E18": {
+      "files": {
+        "results/abt_buy_table5/manifest.json": "44be919f9a20a1e762b8ef709a52df021adcd95736b9aa839da7e3930a0a4732",
+        "results/abt_buy_table5/metrics.csv": "f20cf93b8b224e5183b641a75a2968abc55b9d087139c01b472cdcbe88e06891",
+        "results/abt_buy_table5/order_comparison.csv": "d9240f47a8c093b44226a5e9e8c416ae07d2023de1a5792217d8d0d36edc6c9a",
+        "results/abt_buy_table5/run.py": "f74992252aa137d0d6b8ad09a8c2150a09b021b682052d2edad8d8527a43cc7a"
       },
       "machine_status": "opened_or_checked_in_workspace",
       "human_review": "pending"
@@ -582,7 +592,56 @@
       "human_review": "pending"
     },
     {
-      "block": 74,
+      "block": 75,
+      "evidence_ids": [
+        "E18"
+      ],
+      "content_sha256": "b60a57f5d550ebc9597741a8d8ad5d3524af96fc6b43d81475cb60a1eb534a5c",
+      "human_review": "pending"
+    },
+    {
+      "block": 76,
+      "evidence_ids": [
+        "E18"
+      ],
+      "content_sha256": "cbb4cfb38d444d0c97d6f36d3c7117926f80e480d7a562335ea6ec91fbcf062d",
+      "human_review": "pending"
+    },
+    {
+      "block": 77,
+      "evidence_ids": [
+        "E18"
+      ],
+      "content_sha256": "2088748cf167cf338cf39156b6a0576fba33cb77c02e233b041824a348299fcf",
+      "human_review": "pending"
+    },
+    {
+      "block": 78,
+      "evidence_ids": [
+        "E18"
+      ],
+      "content_sha256": "fc909d3388d7d1ceaf3b0f4d53ab542d1a29654f17b42eec6a4d64587640f964",
+      "human_review": "pending"
+    },
+    {
+      "block": 79,
+      "evidence_ids": [
+        "E1",
+        "E18"
+      ],
+      "content_sha256": "8cd54d6142446d5d40460f9ce8d7e7b429f060cf1ddcde6c2f34773c56c9e565",
+      "human_review": "pending"
+    },
+    {
+      "block": 80,
+      "evidence_ids": [
+        "E18"
+      ],
+      "content_sha256": "d9efbcff25d9f9eae84916fde5c82e59986cd417b9bc472e485a8158d49e1fe1",
+      "human_review": "pending"
+    },
+    {
+      "block": 82,
       "evidence_ids": [
         "E3",
         "E4",
@@ -594,7 +653,7 @@
       "human_review": "pending"
     },
     {
-      "block": 75,
+      "block": 83,
       "evidence_ids": [
         "E14",
         "E15"
@@ -603,7 +662,7 @@
       "human_review": "pending"
     },
     {
-      "block": 77,
+      "block": 85,
       "evidence_ids": [
         "E3",
         "E4",
@@ -613,7 +672,7 @@
       "human_review": "pending"
     },
     {
-      "block": 78,
+      "block": 86,
       "evidence_ids": [
         "E1",
         "E7",
@@ -623,7 +682,7 @@
       "human_review": "pending"
     },
     {
-      "block": 79,
+      "block": 87,
       "evidence_ids": [
         "E4",
         "E6",
@@ -634,7 +693,7 @@
       "human_review": "pending"
     },
     {
-      "block": 81,
+      "block": 89,
       "evidence_ids": [
         "E8"
       ],
@@ -642,7 +701,7 @@
       "human_review": "pending"
     },
     {
-      "block": 82,
+      "block": 90,
       "evidence_ids": [
         "E11",
         "E15"
@@ -651,7 +710,7 @@
       "human_review": "pending"
     },
     {
-      "block": 83,
+      "block": 91,
       "evidence_ids": [
         "E9"
       ],
@@ -659,7 +718,7 @@
       "human_review": "pending"
     },
     {
-      "block": 84,
+      "block": 92,
       "evidence_ids": [
         "E9",
         "E12"
@@ -668,7 +727,7 @@
       "human_review": "pending"
     },
     {
-      "block": 85,
+      "block": 93,
       "evidence_ids": [
         "E15"
       ],
@@ -676,15 +735,15 @@
       "human_review": "pending"
     },
     {
-      "block": 86,
+      "block": 94,
       "evidence_ids": [
         "E12"
       ],
-      "content_sha256": "6fa948f803e0fca59ef68e171cb8e7c9aa82b9b5ea4b178a1872f6cbe5c92a8c",
+      "content_sha256": "c8b218ab0f65e0c338b482e58c16f71db61aee0820bd71829feb99135fd5b500",
       "human_review": "pending"
     },
     {
-      "block": 87,
+      "block": 95,
       "evidence_ids": [
         "E15"
       ],
@@ -692,7 +751,7 @@
       "human_review": "pending"
     },
     {
-      "block": 89,
+      "block": 97,
       "evidence_ids": [
         "E1"
       ],
@@ -700,15 +759,15 @@
       "human_review": "pending"
     },
     {
-      "block": 90,
+      "block": 98,
       "evidence_ids": [
-        "E14"
+        "E18"
       ],
-      "content_sha256": "73bcd3319bf1e8ab00b838b9527a8dcd488385135842177c53fc42164268aeda",
+      "content_sha256": "eb1e0de199e3c72c3759176d8c203ad7fdde91f1215d4873bde1f2f59324609a",
       "human_review": "pending"
     },
     {
-      "block": 91,
+      "block": 99,
       "evidence_ids": [
         "E14"
       ],
@@ -716,7 +775,7 @@
       "human_review": "pending"
     },
     {
-      "block": 92,
+      "block": 100,
       "evidence_ids": [
         "E2"
       ],
@@ -724,7 +783,7 @@
       "human_review": "pending"
     },
     {
-      "block": 93,
+      "block": 101,
       "evidence_ids": [
         "E13"
       ],
@@ -732,13 +791,13 @@
       "human_review": "pending"
     },
     {
-      "block": 95,
+      "block": 103,
       "evidence_ids": [
         "E2",
         "E12",
         "E15"
       ],
-      "content_sha256": "9f596b5e358d5deba83a67ef6d5fab820a221f0a7447e2d600a2383f013eab99",
+      "content_sha256": "199f42f71db998e91a383170dea0f72e1b82c18ecfdaa0096d4cef6feb37a5b0",
       "human_review": "pending"
     }
   ],

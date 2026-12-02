@@ -29,6 +29,11 @@ def main():
     baseline = read_csv("results/fixed_baseline_metrics.csv")
     sweep = read_csv("results/sweep_metrics.csv")
     resources = read_csv("results/resource_summary.csv")
+    replay = read_csv("results/abt_buy_table5/metrics.csv")
+    replay_order = read_csv("results/abt_buy_table5/order_comparison.csv")
+    replay_manifest = json.loads((ROOT / "results/abt_buy_table5/manifest.json").read_text())
+    if len(replay) != 60:
+        raise ValueError("Expected three Table 5 comparison modes across two schedulers and ten budgets")
     reference = json.loads((ROOT / "results/reference_verification.json").read_text())
     reproduction_path = ROOT / "results/full_reproduction_verification.json"
     reproduction = json.loads(reproduction_path.read_text())
@@ -59,7 +64,7 @@ def main():
         page()
 
     add("title", "Progressive Entity Matching:\nA Focused Replication")
-    add("subtitle", "DSC-5003 · Track 2 · Technical report · 1 December 2026")
+    add("subtitle", "DSC-5003 · Track 2 · Technical report · 2 December 2026")
     if not team["members"] or not team["contributions"]:
         note("TECHNICAL DRAFT — Group identities, actual individual contributions, and human review remain to be completed.", "E12", "E15")
     if team["members"]:
@@ -168,6 +173,25 @@ def main():
     h("7. Comparison with the paper and limitations")
     p("Paper §7.3 reports strong Join-family BFS results on D2 and a different best-method ordering on D1, using per-scheduler selected configurations [1]. Its overall best Join workflow uses character 5-grams, TF-IDF, Euclidean similarity, and five neighbors. Our controlled cosine pipeline asks a narrower question. It does not reproduce the original parameter search, all workflow families, model-based comparisons, or exact figures.", "E1", "E9")
     p("Some qualitative behavior is compatible with the paper, but the ranking is not universally reproduced. Our D2 fixed baseline gives Hybrid greater first-budget PR than BFS, while D1 DFS performs poorly at k=10. The report preserves these outcomes. Differences in input versions, IDF smoothing, similarity function, indexing context, tie handling, Hybrid specification, AUC integration, and dependency revision prevent a direct numerical replication claim.", "E1", "E3", "E4", "E7", "E14")
+    sh("7.1 Abt–Buy Table 5 replay")
+    replay_budget = replay_manifest["ground_truth_pairs"]
+    graph = replay_manifest["candidates"]
+    auc = {(r["variant"], r["strategy"]): float(r["pyjedai_auc"])
+           for r in replay if int(r["budget"]) == replay_budget}
+    modes = ("upstream_bilateral", "upstream_abt_neighborhood", "course_abt_neighborhood")
+    max_delta = replay_manifest["maximum_absolute_legacy_auc_delta_vs_published"]
+    shared = {r["strategy"]: r for r in replay_order if r["reference"] == "upstream_abt_neighborhood"}
+    hybrid_gap = auc[(modes[2], "Hybrid")] - auc[(modes[1], "Hybrid")]
+    p(f"We replayed the authors’ Abt–Buy data and Table 5 Join configurations for BFS and Hybrid [2]. Both use character 5-gram TF-IDF, squared Euclidean similarity, bilateral indexing, and k=5. The author driver uses all fields, including id and aggregate value. The two indexing directions produced {graph['union']:,} distinct pairs covering {graph['true_candidates']:,} of {replay_budget:,} true matches ({graph['candidate_recall']:.2%}).", "E18")
+    p(f"The bilateral replay was within {max_delta['BFS']:.5f} AUC for BFS and {max_delta['Hybrid']:.5f} for Hybrid of the published results across all ten budgets. The schedulers tied at the first budget, and BFS led at the other nine. These are comparisons under the pyJedAI AUC convention. The original environment is unknown.", "E18")
+    table([["Scheduler", "Bilateral replay", "Reference, shared Abt", "Ours, shared Abt"]] +
+          [[strategy, *(f"{auc[(mode, strategy)]:.5f}" for mode in modes)]
+           for strategy in ("BFS", "Hybrid")], [1.0, 1.35, 1.55, 1.35], "E18")
+    note(f"Table 4. pyJedAI AUC at {replay_budget:,} comparisons. Both shared-Abt runs use the same deduplicated graph, maximum weight for overlapping directions, and Abt-side neighborhoods.", "E18")
+    p(f"On the shared graph, the BFS orders agree at all {int(shared['BFS']['identical_positions']):,} ranks. Hybrid first differs at rank {shared['Hybrid']['first_different_rank']}. The pinned library visits nodes by average weight in its first round, while our Hybrid sorts the best edges globally as described in Section 6. Both Hybrid orders reach the same first-budget recall. Our order has {hybrid_gap * 100:.2f} percentage points more AUC at that budget because it finds matches earlier.", "E1", "E18")
+    p("This replay tests the published configurations on one linkage dataset. It does not isolate the effect of different data mirrors or individual fields, establish exact published numbers, or establish performance on other workloads.", "E18")
+
+    sh("7.2 Limits of the experiments")
     p("Generalization is limited to two linkage datasets and a Cora mirror variant. The oracle excludes verification-model errors. The small parameter grid does not establish an optimal method, and no held-out strategy selector is trained. Resource observations depend on this workstation and background load. Full-worker RSS is not incremental algorithm memory, and all resource timers are measured at the maximum configured budget rather than separately at every budget.", "E3", "E4", "E5", "E6", "E9")
     p("The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The original experimental dependency revision and exact original Cora bytes remain unresolved. These are explicit provenance limitations, not silently assumed matches.", "E14", "E15")
 
@@ -186,13 +210,13 @@ def main():
     if team.get("video_url"):
         add("paragraph", "Video demonstration: " + team["video_url"], evidence=["E12"], url=team["video_url"])
     else:
-        note("Video demonstration link pending: the 5–8 minute screencast script is at docs/video_script.md. After recording and uploading, set video_url in report/team_metadata.json and rebuild this report.", "E12")
+        note("Video demonstration link pending: the recording guide is at docs/video_script.md and the 9-minute presentation script is at presentation/script.md. After recording and uploading, set video_url in report/team_metadata.json and rebuild this report.", "E12")
     note("The repository URL was reachable through the GitHub branch API at the recorded remote revision. Upload status is not determined by the local report builder; check the repository before sharing deliverables.", "E15")
 
     h("10. References")
     references = [
         ("[1] Jakub Maciejewski, Konstantinos Nikoletos, George Papadakis, and Yannis Velegrakis. 2025. Progressive Entity Matching: A Design Space Exploration. Proceedings of the ACM on Management of Data 3(1), Article 65 (SIGMOD), 25 pages. DOI: 10.1145/3709715.", "https://doi.org/10.1145/3709715", "E1"),
-        ("[2] JacobMaciejewski. PER-Design-Space-Exploration. Authors' public experiment repository. The supplied local archive has no identified commit pin. Accessed 22 November 2026.", "https://github.com/JacobMaciejewski/PER-Design-Space-Exploration", "E14"),
+        ("[2] JacobMaciejewski. PER-Design-Space-Exploration. Authors’ public experiment repository, pinned at 09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd for the Abt–Buy replay.", "https://github.com/JacobMaciejewski/PER-Design-Space-Exploration/tree/09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd", "E18"),
         ("[3] AI-team-UoA. pyJedAI. Reference source and benchmark mirror at commit eb446095f921af3207bbefd570cc65e818194419. Accessed 22 November 2026. This pin is not established as the original paper's runtime revision.", "https://github.com/AI-team-UoA/pyJedAI/tree/eb446095f921af3207bbefd570cc65e818194419", "E14"),
         ("[4] DSC5003_1introduction&ER.pdf. Supplied course introduction slides, pages 5–9. Group Project (Tentative), Academic Calendar 2026/27. No submission deadline or later amendment was provided.", None, "E2"),
         ("[5] Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, and Aubrey M. Brueckner. 2026. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv preprint, arXiv:2609.00065. DOI: 10.48550/arXiv.2609.00065. Cited for research-writing procedure, not as evidence for entity matching results.", "https://doi.org/10.48550/arXiv.2609.00065", "E13"),
@@ -203,7 +227,7 @@ def main():
     h("Appendix. Administrative completion fields")
     member_status = f"Filled: {len(team['members'])} members — " + ", ".join(m["name"] for m in team["members"]) if team["members"] else "Not supplied. Fill report/team_metadata.json."
     contribution_status = "Filled: " + str(len(team["contributions"])) + " entries; confirm the draft wording in report/team_metadata.json." if team["contributions"] else "Not supplied. Enter actual roles; do not infer credit from automated work."
-    video_status = "Link included in §9." if team.get("video_url") else "Pending: record the 5–8 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild."
+    video_status = "Link included in §9." if team.get("video_url") else "Pending: record the 8–10 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild."
     table([["Field", "Status / action"], ["Group names and undergraduate majors", member_status], ["Individual contributions", contribution_status], ["Project code / final filename", "Project code " + (team.get("project_code") or "DSC5003") + "; filename DSC5003-report.pdf."], ["Deadline / updated course instructions", team.get("submission_deadline") or "Not supplied; supplied project slides are tentative."], ["Video and submission", video_status], ["Human scientific review", "Pending. Machine checks do not replace author review."]], [1.3, 2.7], "E2", "E12", "E15")
 
     status = "Team details filled · human review pending" if team["members"] and team["contributions"] else "Technical draft · team details and human review pending"
@@ -260,6 +284,8 @@ def main():
         "E12": ["report/team_metadata.json"], "E13": ["report/delivery_context.json"],
         "E14": ["configs/benchmark_sources.json", "docs/replication_audit.md"], "E15": ["report/delivery_context.json"],
         "E16": ["results/stage2_analysis.md"],
+        "E18": [f"results/abt_buy_table5/{name}" for name in
+                ("manifest.json", "metrics.csv", "order_comparison.csv", "run.py")],
         "E17": ["scripts/audit_reference.py", "results/reference_component_audit.json", "results/reference_component_metrics.csv", "docs/replication_audit.md"],
     }
     evidence = {key: {"files": {path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest() for path in paths},

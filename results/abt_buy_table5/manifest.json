@@ -1,0 +1,109 @@
+{
+  "author_commit": "09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd",
+  "pyjedai_commit": "eb446095f921af3207bbefd570cc65e818194419",
+  "course_git_head": "2229d7e252305646c9fc79f57e2ccad911230f8b",
+  "course_module_sha256": {
+    "candidates.py": "ad7d7ca13c5160228947b60a8d99139a30147a4a0ab630cbc40211b75319586e",
+    "evaluation.py": "81f43f68ba588e19ed2cd8753357976712a5310240f050af947532218e60f80d",
+    "scheduling.py": "00a0988b272339d16d5c6a91398b46dd319dd8823244f4116ca41dc7b8c90062"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "scipy": "1.15.2",
+    "numpy": "2.4.6",
+    "networkx": "3.4.2"
+  },
+  "configuration": {
+    "weighting_scheme": "tfidf",
+    "tokenizer": "char_tokenizer",
+    "qgram": 5,
+    "similarity_function": "sqeuclidean",
+    "number_of_nearest_neighbors": 5,
+    "indexing": "bilateral"
+  },
+  "attributes": {
+    "abt": [
+      "id",
+      "name",
+      "description",
+      "price",
+      "aggregate value"
+    ],
+    "buy": [
+      "id",
+      "name",
+      "description",
+      "price",
+      "aggregate value"
+    ]
+  },
+  "ground_truth_pairs": 1076,
+  "candidates": {
+    "inorder": 5380,
+    "reverse": 5380,
+    "union": 7371,
+    "overlap": 3389,
+    "maximum_shared_score_difference": 2.1094237467877974e-15,
+    "true_candidates": 1053,
+    "candidate_recall": 0.9786245353159851,
+    "canonical_ordered_graph_sha256": "30545f7746b8e5063fa489016fa7b870592e637864c76ec1b47166fa7d2a3bd6"
+  },
+  "metric": "Both local PR columns are supplied. Published AUC is compared only with pyjedai_auc.",
+  "maximum_absolute_legacy_auc_delta_vs_published": {
+    "BFS": 0.002251116709288903,
+    "Hybrid": 0.003416533899815888
+  },
+  "historical_runtime": "Original pyJedAI and dependency versions are unknown.",
+  "input_files": {
+    "pyjedai/src/pyjedai/datamodel.py": {
+      "git_blob": "71ee798c8139ffd702b30cf173d4d0dde4f365d0",
+      "sha256": "99bf8a45c43a26c20243c76c070baf7c16d6fe66d42823ec0bd14a1fc8c2710c"
+    },
+    "pyjedai/src/pyjedai/utils.py": {
+      "git_blob": "92dab8040edbc2af519c6cf52c5b72c92e2b73cd",
+      "sha256": "cbe46ce9b5ac4a024c1b12c4fbc04c1194b2155a815977a6af9824031d49ae2e"
+    },
+    "pyjedai/src/pyjedai/joins.py": {
+      "git_blob": "7069c4feb6c294f30c80f0ec56c0899cebff1238",
+      "sha256": "a2ec8325e6f8b53495689b85feb8e7a525aa72fd8bc3061934d48f10420a0028"
+    },
+    "pyjedai/src/pyjedai/prioritization.py": {
+      "git_blob": "9d9422ad0dd0a0cd71c3030c07f575d9f1f46dcf",
+      "sha256": "a6bdc2c8051a519fc7969331c4083744d1ccbc02f8a819d13f1c7aded493575e"
+    },
+    "pyjedai/src/pyjedai/evaluation.py": {
+      "git_blob": "5a86891a3172979ab25f3b65cfd56271696ffaa8",
+      "sha256": "a2dae4f4916f46bc67417ddc611bc4f82beaba05e75a819bb679eee6315d659a"
+    },
+    "author/grid_config/join_experiments_top_1.json": {
+      "git_blob": "d407cf49c41d243a8798e45791b64052bf501793",
+      "sha256": "c9672a945c6809c873ac68fdb557a93be1e86fea89c4c2e43b7fd5e0b5d50469"
+    },
+    "author/grid_config/join_experiments_top_2.json": {
+      "git_blob": "866ccfd56454767db9cd81d3e46730bf4f38863f",
+      "sha256": "61f5161b9ba127d4fba96cad8eaab9f0d2161c3df23b40c5f60290f78b8e5e52"
+    },
+    "author/run_workflow_setup.py": {
+      "git_blob": "45faa44a584c99c4072c7912b52e3d90a63347dd",
+      "sha256": "2a2c196530a58b89fca90137fedf0c23c04625cb9ae119ef3b2fee9e179f524f"
+    },
+    "author/datasets/D2/abt.csv": {
+      "git_blob": "4ec60c8f535d1beb556734d83f385e0f08b1ddd7",
+      "sha256": "81c8b52933dd259f4dc3502455bda6dade367271df85434ccd319b6002ae75a9"
+    },
+    "author/datasets/D2/buy.csv": {
+      "git_blob": "a3f9b49348d74586b2b93da5a6942a7aec3ef058",
+      "sha256": "b9ce843c196f40f46e7bb550f9393b49c2f61bd6c016426ae0628b09d4c89814"
+    },
+    "author/datasets/D2/gt.csv": {
+      "git_blob": "69c96b270b37174c9af9e1e18d245944f16fc65f",
+      "sha256": "c922ba366523a6942cba134eac9675deea4defeb85d629d3556063b84d062c6c"
+    },
+    "author/results/PER.csv": {
+      "git_blob": "e309831bc784017fb32849bcbc5860482c7369d9",
+      "sha256": "53ee51b87a38116fd12ed4a9ccd21582a86ff410a0bea679d538b0f75b5af8a4"
+    }
+  }
+}

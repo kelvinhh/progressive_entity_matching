@@ -1,0 +1,7 @@
+reference,compared,strategy,identical_positions,first_different_rank
+upstream_bilateral,course_abt_neighborhood,BFS,12,1
+upstream_bilateral,course_abt_neighborhood,Hybrid,6,1
+upstream_abt_neighborhood,course_abt_neighborhood,BFS,7371,
+upstream_abt_neighborhood,course_abt_neighborhood,Hybrid,6297,1
+upstream_bilateral,upstream_abt_neighborhood,BFS,12,1
+upstream_bilateral,upstream_abt_neighborhood,Hybrid,3,1

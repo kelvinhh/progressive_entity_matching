@@ -240,28 +240,29 @@ Paper §7.3 reports strong Join-family BFS results on D2 and a different best-me
 
 Some qualitative behavior is compatible with the paper, but the ranking is not universally reproduced. Our D2 fixed baseline gives Hybrid greater first-budget PR than BFS, while D1 DFS performs poorly at k=10. The report preserves these outcomes. Differences in input versions, IDF smoothing, similarity function, indexing context, tie handling, Hybrid specification, AUC integration, and dependency revision prevent a direct numerical replication claim.
 
-### 7.1 Abt–Buy Table 5 replay
+### 7.1 Table 5 replay across three datasets
 
-We replayed the authors’ Abt–Buy data and Table 5 Join configurations for BFS and Hybrid [2]. Both use character 5-gram TF-IDF, squared Euclidean similarity, bilateral indexing, and k=5. The author driver uses all fields, including id and aggregate value. The two indexing directions produced 7,371 distinct pairs covering 1,053 of 1,076 true matches (97.86%).
+We replayed the published EC, BFS, DFS, and Hybrid Join configurations on D1, D2, and D4 [2]. We preserved each workflow’s settings and the driver’s default selection of all fields. For D4, the default CSV reader fails on literal quotes. Using the configured percent delimiter and treating quotes as text preserved all 2,616 and 2,294 records and 2,224 labeled pairs.
 
-The bilateral replay was within 0.00225 AUC for BFS and 0.00342 for Hybrid of the published results across all ten budgets. The schedulers tied at the first budget, and BFS led at the other nine. These are comparisons under the pyJedAI AUC convention. The original environment is unknown.
+| Dataset | Largest AUC gap (pp) | Same leaders |
+| --- | --- | --- |
+| Restaurants | 5.71 | 6/10 |
+| Abt–Buy | 0.34 | 9/10 |
+| DBLP–ACM | 0.27 | 10/10 |
 
-| Scheduler | Bilateral replay | Reference, shared Abt | Ours, shared Abt |
-| --- | --- | --- | --- |
-| BFS | 0.39738 | 0.38487 | 0.38487 |
-| Hybrid | 0.39738 | 0.38487 | 0.41311 |
+Table 4. Maximum absolute pyJedAI AUC difference across four workflows and ten budgets, in percentage points. The last column counts budgets with the same set of leading schedulers, including ties.
 
-Table 4. pyJedAI AUC at 1,076 comparisons. Both shared-Abt runs use the same deduplicated graph, maximum weight for overlapping directions, and Abt-side neighborhoods.
+Abt–Buy and DBLP–ACM came close to the published curves. Restaurants showed larger gaps and fewer agreeing budget winners. These results cover three linkage datasets under published Join configurations.
 
-On the shared graph, the BFS orders agree at all 7,371 ranks. Hybrid first differs at rank 1. The pinned library visits nodes by average weight in its first round, while our Hybrid sorts the best edges globally as described in Section 6. Both Hybrid orders reach the same first-budget recall. Our order has 2.82 percentage points more AUC at that budget because it finds matches earlier.
+A controlled check gives both schedulers identical candidates, weights, and left-side neighborhoods. BFS agrees at all 11,967 Restaurants positions and all 7,371 Abt–Buy positions. DBLP–ACM BFS agrees at 17,051 of 17,061. The ten remaining positions have the same true-match indicators, so all ten recall and AUC values are identical.
 
-This replay tests the published configurations on one linkage dataset. It does not isolate the effect of different data mirrors or individual fields, establish exact published numbers, or establish performance on other workloads.
+Hybrid differs in its first round. The pinned library visits nodes by average weight, while our Hybrid sorts the best edges globally, as described in Section 6. On shared Abt neighborhoods, both versions reach the same first-budget recall. Our order finds matches earlier and gains 2.82 percentage points of AUC in that setting.
 
 ### 7.2 Limits of the experiments
 
 Generalization is limited to two linkage datasets and a Cora mirror variant. The oracle excludes verification-model errors. The small parameter grid does not establish an optimal method, and no held-out strategy selector is trained. Resource observations depend on this workstation and background load. Full-worker RSS is not incremental algorithm memory, and all resource timers are measured at the maximum configured budget rather than separately at every budget.
 
-The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The original experimental dependency revision and exact original Cora bytes remain unresolved. These are explicit provenance limitations, not silently assumed matches.
+The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The supplied Cora mirror has 1,879 records and 62,891 positive pairs, compared with 1,878 and 62,892 in Table 2. The paper’s exact labels and historical dependency versions remain unverified. We measured resources on one Mac, so the timings cannot validate the paper’s cross-hardware performance.
 
 ## 8. Challenges and lessons learned
 

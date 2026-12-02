@@ -29,6 +29,8 @@ def main():
     baseline = read_csv("results/fixed_baseline_metrics.csv")
     sweep = read_csv("results/sweep_metrics.csv")
     resources = read_csv("results/resource_summary.csv")
+    replay_summary = read_csv("results/table5_comparison/summary.csv")
+    table5_alignment = read_csv("results/table5_comparison/alignment.csv")
     replay = read_csv("results/abt_buy_table5/metrics.csv")
     replay_order = read_csv("results/abt_buy_table5/order_comparison.csv")
     replay_manifest = json.loads((ROOT / "results/abt_buy_table5/manifest.json").read_text())
@@ -173,27 +175,29 @@ def main():
     h("7. Comparison with the paper and limitations")
     p("Paper §7.3 reports strong Join-family BFS results on D2 and a different best-method ordering on D1, using per-scheduler selected configurations [1]. Its overall best Join workflow uses character 5-grams, TF-IDF, Euclidean similarity, and five neighbors. Our controlled cosine pipeline asks a narrower question. It does not reproduce the original parameter search, all workflow families, model-based comparisons, or exact figures.", "E1", "E9")
     p("Some qualitative behavior is compatible with the paper, but the ranking is not universally reproduced. Our D2 fixed baseline gives Hybrid greater first-budget PR than BFS, while D1 DFS performs poorly at k=10. The report preserves these outcomes. Differences in input versions, IDF smoothing, similarity function, indexing context, tie handling, Hybrid specification, AUC integration, and dependency revision prevent a direct numerical replication claim.", "E1", "E3", "E4", "E7", "E14")
-    sh("7.1 Abt–Buy Table 5 replay")
+    sh("7.1 Table 5 replay across three datasets")
+    dataset_names = {"D1": "Restaurants", "D2": "Abt–Buy", "D4": "DBLP–ACM"}
+    p("We replayed the published EC, BFS, DFS, and Hybrid Join configurations on D1, D2, and D4 [2]. We preserved each workflow’s settings and the driver’s default selection of all fields. For D4, the default CSV reader fails on literal quotes. Using the configured percent delimiter and treating quotes as text preserved all 2,616 and 2,294 records and 2,224 labeled pairs.", "E19")
+    replay_rows = [["Dataset", "Largest AUC gap (pp)", "Same leaders"]]
+    for row in replay_summary:
+        gap = max(float(row[f"{s}_max_auc_gap_pp"]) for s in ("ec", "bfs", "dfs", "hybrid"))
+        replay_rows.append([dataset_names[row["dataset"]], f"{gap:.2f}",
+                            f"{row['winner_matches']}/{row['budgets']}"])
+    table(replay_rows, [1.2, 1.5, 1.1], "E19")
+    note("Table 4. Maximum absolute pyJedAI AUC difference across four workflows and ten budgets, in percentage points. The last column counts budgets with the same set of leading schedulers, including ties.", "E19")
+    p("Abt–Buy and DBLP–ACM came close to the published curves. Restaurants showed larger gaps and fewer agreeing budget winners. These results cover three linkage datasets under published Join configurations.", "E19")
+    shared_bfs = {r["dataset"]: r for r in table5_alignment if r["strategy"] == "BFS"}
+    restaurants, a, b = (shared_bfs[dataset] for dataset in ("D1", "D2", "D4"))
+    p(f"A controlled check gives both schedulers identical candidates, weights, and left-side neighborhoods. BFS agrees at all {int(restaurants['identical_positions']):,} Restaurants positions and all {int(a['identical_positions']):,} Abt–Buy positions. DBLP–ACM BFS agrees at {int(b['identical_positions']):,} of {int(b['candidate_count']):,}. The ten remaining positions have the same true-match indicators, so all ten recall and AUC values are identical.", "E19")
     replay_budget = replay_manifest["ground_truth_pairs"]
-    graph = replay_manifest["candidates"]
     auc = {(r["variant"], r["strategy"]): float(r["pyjedai_auc"])
            for r in replay if int(r["budget"]) == replay_budget}
-    modes = ("upstream_bilateral", "upstream_abt_neighborhood", "course_abt_neighborhood")
-    max_delta = replay_manifest["maximum_absolute_legacy_auc_delta_vs_published"]
-    shared = {r["strategy"]: r for r in replay_order if r["reference"] == "upstream_abt_neighborhood"}
-    hybrid_gap = auc[(modes[2], "Hybrid")] - auc[(modes[1], "Hybrid")]
-    p(f"We replayed the authors’ Abt–Buy data and Table 5 Join configurations for BFS and Hybrid [2]. Both use character 5-gram TF-IDF, squared Euclidean similarity, bilateral indexing, and k=5. The author driver uses all fields, including id and aggregate value. The two indexing directions produced {graph['union']:,} distinct pairs covering {graph['true_candidates']:,} of {replay_budget:,} true matches ({graph['candidate_recall']:.2%}).", "E18")
-    p(f"The bilateral replay was within {max_delta['BFS']:.5f} AUC for BFS and {max_delta['Hybrid']:.5f} for Hybrid of the published results across all ten budgets. The schedulers tied at the first budget, and BFS led at the other nine. These are comparisons under the pyJedAI AUC convention. The original environment is unknown.", "E18")
-    table([["Scheduler", "Bilateral replay", "Reference, shared Abt", "Ours, shared Abt"]] +
-          [[strategy, *(f"{auc[(mode, strategy)]:.5f}" for mode in modes)]
-           for strategy in ("BFS", "Hybrid")], [1.0, 1.35, 1.55, 1.35], "E18")
-    note(f"Table 4. pyJedAI AUC at {replay_budget:,} comparisons. Both shared-Abt runs use the same deduplicated graph, maximum weight for overlapping directions, and Abt-side neighborhoods.", "E18")
-    p(f"On the shared graph, the BFS orders agree at all {int(shared['BFS']['identical_positions']):,} ranks. Hybrid first differs at rank {shared['Hybrid']['first_different_rank']}. The pinned library visits nodes by average weight in its first round, while our Hybrid sorts the best edges globally as described in Section 6. Both Hybrid orders reach the same first-budget recall. Our order has {hybrid_gap * 100:.2f} percentage points more AUC at that budget because it finds matches earlier.", "E1", "E18")
-    p("This replay tests the published configurations on one linkage dataset. It does not isolate the effect of different data mirrors or individual fields, establish exact published numbers, or establish performance on other workloads.", "E18")
+    hybrid_gap = auc["course_abt_neighborhood", "Hybrid"] - auc["upstream_abt_neighborhood", "Hybrid"]
+    p(f"Hybrid differs in its first round. The pinned library visits nodes by average weight, while our Hybrid sorts the best edges globally, as described in Section 6. On shared Abt neighborhoods, both versions reach the same first-budget recall. Our order finds matches earlier and gains {hybrid_gap * 100:.2f} percentage points of AUC in that setting.", "E1", "E18")
 
     sh("7.2 Limits of the experiments")
     p("Generalization is limited to two linkage datasets and a Cora mirror variant. The oracle excludes verification-model errors. The small parameter grid does not establish an optimal method, and no held-out strategy selector is trained. Resource observations depend on this workstation and background load. Full-worker RSS is not incremental algorithm memory, and all resource timers are measured at the maximum configured budget rather than separately at every budget.", "E3", "E4", "E5", "E6", "E9")
-    p("The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The original experimental dependency revision and exact original Cora bytes remain unresolved. These are explicit provenance limitations, not silently assumed matches.", "E14", "E15")
+    p("The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The supplied Cora mirror has 1,879 records and 62,891 positive pairs, compared with 1,878 and 62,892 in Table 2. The paper’s exact labels and historical dependency versions remain unverified. We measured resources on one Mac, so the timings cannot validate the paper’s cross-hardware performance.", "E14", "E15")
 
     h("8. Challenges and lessons learned")
     p("The most important lesson is to separate candidate recall from scheduling effectiveness. A candidate generator may retain every match yet order ambiguous pairs badly, as in D1, or discard most positives before any ordering is attempted, as in Cora. Both checks are necessary before interpreting progressive curves.", "E3", "E4", "E16")
@@ -284,6 +288,8 @@ def main():
         "E12": ["report/team_metadata.json"], "E13": ["report/delivery_context.json"],
         "E14": ["configs/benchmark_sources.json", "docs/replication_audit.md"], "E15": ["report/delivery_context.json"],
         "E16": ["results/stage2_analysis.md"],
+        "E19": [f"results/table5_comparison/{name}" for name in
+                ("manifest.json", "metrics.csv", "summary.csv", "alignment.csv", "summarize.py")],
         "E18": [f"results/abt_buy_table5/{name}" for name in
                 ("manifest.json", "metrics.csv", "order_comparison.csv", "run.py")],
         "E17": ["scripts/audit_reference.py", "results/reference_component_audit.json", "results/reference_component_metrics.csv", "docs/replication_audit.md"],

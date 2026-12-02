@@ -110,8 +110,8 @@ recording within the course's 8–10 minute window.
 > published record and pair counts. Cora differs slightly, so we label it
 > separately. Matching counts give us a first check, while file hashes
 > identify the exact inputs. We used ten budgets, starting at the ground-truth
-> pair count. The later Table 5 replay uses Abt-Buy directly from the authors'
-> artifact.
+> pair count. The later Table 5 replay uses the three linkage datasets directly from the
+> authors' artifact.
 
 ## LIN Zhijian - Slide 10: Reference Audit & Provenance (4:22-5:10, 48 s)
 
@@ -169,26 +169,23 @@ recording within the course's 8–10 minute window.
 > loading. Peak resident memory covers the full worker, so these are different
 > measurement boundaries.
 
-## Yihui Li - Slide 14: Abt-Buy Table 5 Replay (7:14-8:23, 69 s)
+## Yihui Li - Slide 14: Table 5 Replay Across Three Datasets (7:14-8:23, 69 s)
 
-**On slide:** First-budget AUC for the bilateral replay and the two implementations on shared Abt neighborhoods.
+**On slide:** Largest AUC gap and agreement on leading methods for four published Join configurations per dataset. Shared-candidate BFS and Hybrid checks below.
 
-> We also replayed Table Five using the authors' Abt-Buy data, five-gram TF-
-> IDF, squared Euclidean similarity, and bilateral indexing. Across ten
-> budgets, the replay is within 0.34 points of the published AUC. The exact
-> historical dependencies remain unknown.
+> We replayed all four published Join configurations on three datasets. In
+> Abt-Buy and DBLP-ACM, the largest AUC gaps stayed below half a percentage
+> point. Restaurants differs by as much as 5.71 points. DBLP-ACM is also
+> the only one where the published leaders match at every budget.
 >
-> The last two columns compare the two implementations using exactly the same
-> weighted candidates and Abt neighborhoods. BFS emits all 7,371 pairs in the
-> same order. Hybrid differs from the first pair. The library visits nodes by
-> average weight in the first round. Our version globally sorts each node's
-> strongest edge, following Section Six. At the first budget both reach the
-> same recall, but our version finds true matches earlier. That gives 2.82
-> points more AUC for this comparison.
+> Then we isolated scheduling. BFS matches the full Restaurants and Abt-Buy
+> orders on shared candidates. On DBLP-ACM, only ten positions differ, and both
+> orders have the same recall and AUC at all budgets. For Hybrid, the
+> reference starts in node-average order. Our version sorts the strongest
+> edges globally, as described in Section Six. That rule explains why the
+> Hybrid orders can differ even when the input is the same.
 
-**Sources:** Paper §§6–7, Table 5, and results/abt_buy_table5/metrics.csv and order_comparison.csv.
-
----
+**Sources:** Paper §§6–7 and Table 5. results/table5_comparison/summary.csv and alignment.csv.
 
 ## Yihui Li - Slide 15: Lessons Learned & Conclusion (8:23-9:00, 37 s)
 
@@ -198,6 +195,6 @@ recording within the course's 8–10 minute window.
 > scheduling. They also show why a shared method name can hide a different
 > ordering or metric. Our clean rerun reproduced 120 baseline rows and 1,680
 > grid rows, with matching output signatures for all 75 resource jobs. The
-> replay covers two Join configurations on one dataset, and it does not
+> replay covers four Join configurations on three datasets, and it does not
 > establish the same ranking for other workloads. The code, report, and
 > reproduction commands are on GitHub. Thank you!

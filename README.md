@@ -4,7 +4,7 @@ A research paper replication project for **DSC-5003, Track 2**.
 
 This project studies how to prioritize candidate record pairs so that true matches are discovered early under a limited comparison budget.
 
-> **Status:** The focused replication includes a 42-setting sweep, 75 isolated resource measurements, a full clean-environment rerun, an [Abt–Buy Table 5 replay](results/abt_buy_table5/README.md), and an English technical report. Team information is filled in; the contribution wording, the 8–10 minute video, and final human review remain pending. Exact published-number reproduction is not claimed.
+> **Status:** The focused replication includes a 42-setting sweep, 75 isolated resource measurements, a full clean-environment rerun, a [three-dataset Table 5 replay](results/table5_comparison/README.md), and an English technical report. Team information is filled in; the contribution wording, the 8–10 minute video, and final human review remain pending. Exact published-number reproduction is not claimed.
 
 ## Paper
 

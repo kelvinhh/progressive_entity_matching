@@ -22,7 +22,6 @@ Run from the repository root with a Python that has python-pptx and pillow:
 from __future__ import annotations
 
 import csv
-import json
 import re
 from pathlib import Path
 
@@ -1503,44 +1502,37 @@ def build_slide_13(prs) -> None:
 
 
 def build_slide_14(prs) -> None:
-    """Slide 14: Abt-Buy Table 5 replay and shared-neighborhood comparison."""
-    slide = new_slide(prs, "Abt-Buy Table 5 Replay", "Yihui Li",
-                      "~/dsc5003/results/abt_buy_table5", 14)
-    experiment = ROOT / "results" / "abt_buy_table5"
-    manifest = json.loads((experiment / "manifest.json").read_text())
-    metrics = read_csv("results/abt_buy_table5/metrics.csv")
-    comparisons = read_csv("results/abt_buy_table5/order_comparison.csv")
-    budget = manifest["ground_truth_pairs"]
-    first_budget_auc = {
-        (row["variant"], row["strategy"]): float(row["pyjedai_auc"])
-        for row in metrics if int(row["budget"]) == budget
-    }
-    variants = ("upstream_bilateral", "upstream_abt_neighborhood", "course_abt_neighborhood")
-    auc_gap = max(manifest["maximum_absolute_legacy_auc_delta_vs_published"].values()) * 100
-    identical = next(int(row["identical_positions"]) for row in comparisons
-                     if row["reference"] == "upstream_abt_neighborhood" and row["strategy"] == "BFS")
-    shared_gap = (first_budget_auc[variants[2], "Hybrid"] -
-                  first_budget_auc[variants[1], "Hybrid"]) * 100
+    """Slide 14: Table 5 Join replay and scheduler alignment."""
+    slide = new_slide(prs, "Table 5 Replay Across Three Datasets", "Yihui Li",
+                      "~/dsc5003/results/table5_comparison", 14)
+    summary = read_csv("results/table5_comparison/summary.csv")
+    alignment = read_csv("results/table5_comparison/alignment.csv")
+    labels = {"D1": "Restaurants", "D2": "Abt-Buy", "D4": "DBLP-ACM"}
+    rows = [["Dataset", "Largest AUC gap (pp)", "Budgets with same leaders"]]
+    for row in summary:
+        gap = max(float(row[f"{s}_max_auc_gap_pp"]) for s in ("ec", "bfs", "dfs", "hybrid"))
+        rows.append([labels[row["dataset"]], f"{gap:.2f}", f"{row['winner_matches']}/{row['budgets']}"])
 
-    add_text(slide, f"Across 10 budgets, the bilateral replay stayed within {auc_gap:.2f} points of published AUC",
+    shared_bfs = {r["dataset"]: r for r in alignment if r["strategy"] == "BFS"}
+    abt, dblp = shared_bfs["D2"], shared_bfs["D4"]
+    db_swaps = int(dblp["candidate_count"]) - int(dblp["identical_positions"])
+    add_text(slide, "Four published Join configurations on each dataset",
              0.65, 1.23, 12.03, 0.38, size=16, font=SANS, color=BODY)
-    add_text(slide, f"AUC at {budget:,} comparisons",
-             0.65, 1.84, 12.03, 0.30, size=13, font=SANS, bold=True, color=INK)
-    rows = [["Scheduler", "Bilateral replay", "Reference, shared Abt", "Ours, shared Abt"]]
-    for strategy in ("BFS", "Hybrid"):
-        rows.append([strategy, *(f"{first_budget_auc[variant, strategy]:.5f}" for variant in variants)])
     add_styled_table(
-        slide, rows, x=0.65, y=2.22, w=12.03, col_widths=[2.05, 2.85, 3.55, 3.58],
-        header_h=0.52, row_h=0.56, size=14, mono_cols=(1, 2, 3), bold_cols=(0,))
-    add_text(slide, "BFS", 0.65, 4.28, 5.60, 0.32, size=17, font=SANS, bold=True, color=BLUE)
-    add_text(slide, f"Both implementations emitted all {identical:,} pairs in the same order on shared Abt neighborhoods.",
-             0.65, 4.74, 5.60, 1.15, size=16, font=SANS, color=BODY, line_spacing=1.22)
-    add_text(slide, "Hybrid", 6.80, 4.28, 5.87, 0.32, size=17, font=SANS, bold=True, color=BLUE)
-    add_text(slide, f"Sorting the strongest edges globally changed the first round. Our first-budget AUC was {shared_gap:.2f} points higher.",
-             6.80, 4.74, 5.87, 1.15, size=16, font=SANS, color=BODY, line_spacing=1.22)
-    add_text(slide, "Source: Maciejewski et al., Table 5, and our Abt-Buy replay. Original dependency versions are unknown.",
+        slide, rows, x=0.65, y=1.88, w=12.03, col_widths=[3.45, 3.43, 5.15],
+        header_h=0.52, row_h=0.52, size=14, mono_cols=(1, 2), bold_cols=(0,))
+    add_text(slide, "BFS on shared candidates", 0.65, 4.26, 5.60, 0.32,
+             size=17, font=SANS, bold=True, color=BLUE)
+    add_text(slide, f"Exact order on Restaurants and all {int(abt['identical_positions']):,} Abt-Buy pairs. "
+             f"DBLP-ACM differs at {db_swaps} positions with identical recall and AUC.",
+             0.65, 4.72, 5.60, 1.15, size=16, font=SANS, color=BODY, line_spacing=1.22)
+    add_text(slide, "Hybrid first round", 6.80, 4.26, 5.87, 0.32,
+             size=17, font=SANS, bold=True, color=BLUE)
+    add_text(slide, "Our scheduler sorts the strongest edges globally. The reference visits nodes by average weight.",
+             6.80, 4.72, 5.87, 1.15, size=16, font=SANS, color=BODY, line_spacing=1.22)
+    add_text(slide, "Source: Maciejewski et al., Table 5 and author artifact. AUC uses the pyJedAI convention.",
              0.65, 6.31, 12.03, 0.30, size=11, font=SANS, color=MUTED)
-    add_notes(slide, "Compare the published replay and the shared-neighborhood check.", slide_no=14)
+    add_notes(slide, "Explain the workflow replay and the shared-neighborhood check.", slide_no=14)
 
 
 def build_slide_15(prs) -> None:

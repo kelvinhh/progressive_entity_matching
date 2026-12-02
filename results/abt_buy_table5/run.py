@@ -1,4 +1,4 @@
-"""Compare the Abt–Buy Table 5 schedulers using upstream-generated candidates."""
+"""Replay the Table 5 Join workflows using upstream-generated candidates."""
 from __future__ import annotations
 
 import argparse
@@ -32,6 +32,13 @@ from tqdm import tqdm
 
 AUTHOR_COMMIT = "09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd"
 PYJEDAI_COMMIT = "eb446095f921af3207bbefd570cc65e818194419"
+DATASETS = {
+    "D1": (("rest1", "rest2", "gt"), (339, 2256, 89)),
+    "D2": (("abt", "buy", "gt"), (1076, 1076, 1076)),
+    "D4": (("dblp", "acm", "gt"), (2616, 2294, 2224)),
+}
+WORKFLOWS = {"bfs-hybrid": ((1, "BFS", "BFS"), (2, "Hybrid", "HB")),
+             "ec": ((3, "EC", "TOP"),), "dfs": ((4, "DFS", "DFS"),)}
 
 
 def execute(tree, names, namespace):
@@ -55,6 +62,8 @@ def main():
     parser.add_argument("--inputs", type=Path, required=True, help="Pinned archive files and their trees")
     parser.add_argument("--project", type=Path, required=True, help="Course repository checkout")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--benchmark", choices=DATASETS, default="D2")
+    parser.add_argument("--workflow", choices=WORKFLOWS, default="bfs-hybrid")
     args = parser.parse_args()
     sys.path.insert(0, str(args.project.resolve() / "src"))
     from pem.candidates import Candidate
@@ -101,43 +110,53 @@ def main():
                if isinstance(node, ast.ClassDef) and node.name == "Evaluation")
     execute(ast.Module(body=cls.body, type_ignores=[]), ["_generate_auc_data"], namespace)
 
+    workflows = WORKFLOWS[args.workflow]
     configurations = [json.loads(pinned("author", f"grid_config/join_experiments_top_{i}.json")
-                                 .read_text())["d2"] for i in (1, 2)]
-    bfs_config, hybrid_config = configurations
-    assert bfs_config["algorithm"] == ["BFS"] and hybrid_config["algorithm"] == ["HB"]
-    assert {k: v for k, v in bfs_config.items() if k != "algorithm"} == {
-        k: v for k, v in hybrid_config.items() if k != "algorithm"}
-    assert bfs_config["indexing"] == ["bilateral"]
+                                 .read_text())[args.benchmark.lower()] for i, _, _ in workflows]
+    config = configurations[0]
+    settings = {key: value for key, value in config.items() if key != "algorithm"}
+    for candidate_config, (_, _, algorithm) in zip(configurations, workflows):
+        assert candidate_config["algorithm"] == [algorithm]
+        assert {key: value for key, value in candidate_config.items() if key != "algorithm"} == settings
 
     def setting(key):
-        return bfs_config[key][0]
+        return config[key][0]
 
     driver = pinned("author", "run_workflow_setup.py").read_text()
     assert "else d1.columns.tolist()" in driver and "else d2.columns.tolist()" in driver
-    assert not bfs_config.get("d1_attributes") and not bfs_config.get("d2_attributes")
+    assert not config.get("d1_attributes") and not config.get("d2_attributes")
     fields = dict(sep=setting("separator"), engine="python", na_filter=False, dtype=str)
-    abt, buy, labels = [pd.read_csv(pinned("author", f"datasets/D2/{name}.csv"), **fields)
-                        for name in ("abt", "buy", "gt")]
+    filenames, counts = DATASETS[args.benchmark]
+    if args.benchmark == "D4":
+        # The published percent-separated files contain literal double quotes.
+        fields["quoting"] = csv.QUOTE_NONE
+    left, right, labels = [pd.read_csv(pinned("author", f"datasets/{args.benchmark}/{name}.csv"), **fields)
+                           for name in filenames]
     truth = set(labels.itertuples(index=False, name=None))
-    assert (len(abt), len(buy), len(truth), len(labels)) == (1076, 1076, 1076, 1076)
+    assert (len(left), len(right), len(truth)) == counts and len(labels) == len(truth)
+    assert len(set(left["id"])) == len(left) and len(set(right["id"])) == len(right)
+    assert {a for a, _ in truth} <= set(left["id"]) and {b for _, b in truth} <= set(right["id"])
     # Authors pass all columns, including id and aggregate value.
-    data = namespace["Data"](dataset_1=abt, attributes_1=abt.columns.tolist(), id_column_name_1="id",
-                             dataset_2=buy, attributes_2=buy.columns.tolist(), id_column_name_2="id",
+    data = namespace["Data"](dataset_1=left, attributes_1=left.columns.tolist(), id_column_name_1="id",
+                             dataset_2=right, attributes_2=right.columns.tolist(), id_column_name_2="id",
                              ground_truth=labels)
     for method in ("_store_id_mappings", "_inorder_phase_entity", "_retrieve_entity_df_id"):
         setattr(SimpleMatcher, method, namespace[method])
 
     stages = {}
     candidates_by_direction = {}
-    for direction, model in (("inorder", data), ("reverse", namespace["reverse_data_indexing"](data))):
-        adapter = SimpleMatcher(data=model, dataset_identifier="D2",
+    models = {"inorder": data, "reverse": namespace["reverse_data_indexing"](data)}
+    directions = list(models) if setting("indexing") == "bilateral" else [setting("indexing")]
+    for direction in directions:
+        model = models[direction]
+        adapter = SimpleMatcher(data=model, dataset_identifier=args.benchmark,
                                 weighting_scheme=setting("weighting_scheme"),
                                 tokenizer=setting("tokenizer"), qgram=setting("qgram"),
                                 similarity_function=setting("similarity_function"),
                                 number_of_nearest_neighbors=setting("number_of_nearest_neighbors"),
                                 _indexing=direction)
         # Upstream searches the current directory for cached distance matrices.
-        with TemporaryDirectory(prefix="pem-abt-distance-") as cache_dir, chdir(cache_dir):
+        with TemporaryDirectory(prefix="pem-table5-distance-") as cache_dir, chdir(cache_dir):
             vectorizer = namespace["initialize_vectorizer"](adapter)
         join = namespace["PETopKJoin"](K=adapter.number_of_nearest_neighbors,
                                         metric=adapter.similarity_function,
@@ -157,19 +176,20 @@ def main():
         candidates_by_direction[direction] = mapped
         print(f"Upstream {direction}: {len(mapped)} candidate pairs", flush=True)
 
-    first, second = (candidates_by_direction[d] for d in ("inorder", "reverse"))
+    first, second = (candidates_by_direction.get(d, {}) for d in ("inorder", "reverse"))
     canonical = {pair: max(first.get(pair, 0.0), second.get(pair, 0.0))
                  for pair in sorted(first.keys() | second.keys())}
     edges = [Candidate(*pair, score) for pair, score in canonical.items()]
     maximum_budget = 10 * len(truth)
-    left_ids = {key: i for i, key in enumerate(sorted(abt["id"]))}
-    right_ids = {key: i for i, key in enumerate(sorted(buy["id"]), len(left_ids))}
+    ordering_budget = max(len(edges), maximum_budget)
+    left_ids = {key: i for i, key in enumerate(sorted(left["id"]))}
+    right_ids = {key: i for i, key in enumerate(sorted(right["id"]), len(left_ids))}
     reverse_left = {v: k for k, v in left_ids.items()}
     reverse_right = {v: k for k, v in right_ids.items()}
-    strategies = {"BFS": "BFS", "Hybrid": "HB"}
+    strategies = {strategy: algorithm for _, strategy, algorithm in workflows}
     orders = {}
     for strategy, name in strategies.items():
-        adapter = SimpleMatcher(_budget=maximum_budget, _emit_all_tps_stop=False,
+        adapter = SimpleMatcher(_budget=ordering_budget, _emit_all_tps_stop=False,
                                 _algorithm=name, scheduler=None)
         for direction, (model, pairs) in stages.items():
             adapter._indexing = direction
@@ -177,26 +197,28 @@ def main():
             adapter.pairs = pairs
             namespace["_schedule_candidates"](adapter)
         namespace["_gather_top_pairs"](adapter)
-        orders["upstream_bilateral", strategy] = [
+        orders["reference_author_indexing", strategy] = [
             Candidate(str(a), str(b), float(score)) for score, a, b in adapter.pairs]
 
-        upstream = namespace["DatasetScheduler"](budget=maximum_budget)
+        upstream = namespace["DatasetScheduler"](budget=ordering_budget, global_top=name == "TOP")
         for edge in edges:
             upstream._insert_entity_neighbor(left_ids[edge.left], right_ids[edge.right], edge.score)
         upstream._sort_neighborhoods_by_avg_weight()
-        orders["upstream_abt_neighborhood", strategy] = [
+        orders["reference_shared_left", strategy] = [
             Candidate(reverse_left[a], reverse_right[b], score)
             for score, a, b in upstream._emit_pairs(name, data)]
-        orders["course_abt_neighborhood", strategy] = schedule(edges, strategy, maximum_budget)
+        orders["course_shared_left", strategy] = schedule(edges, strategy, ordering_budget)
 
     published = {}
+    published_workflows = {f"top{idx}": strategy for idx, strategy, _ in workflows}
     with pinned("author", "results/PER.csv").open(newline="") as stream:
         for row in csv.DictReader(stream):
-            if row["dataset"] == "D2" and row["method"] == "join" and row["workflow"] in ("top1", "top2"):
-                key = ("BFS" if row["workflow"] == "top1" else "Hybrid", int(float(row["budget"])))
+            if (row["dataset"] == args.benchmark and row["method"] == "join"
+                    and row["workflow"] in published_workflows):
+                key = (published_workflows[row["workflow"]], int(float(row["budget"])))
                 assert key not in published
                 published[key] = row
-    assert len(published) == 20
+    assert len(published) == 10 * len(workflows)
     metrics = []
     largest_published_auc_delta = {strategy: 0.0 for strategy in strategies}
     for (variant, strategy), order in orders.items():
@@ -209,20 +231,21 @@ def main():
             _, upstream_auc = namespace["_generate_auc_data"](
                 SimpleNamespace(data=SimpleNamespace(ground_truth=truth)), len(prefix), positives)
             assert abs(measures["pyjedai_auc"] - upstream_auc) < 1e-12
-            if variant == "upstream_bilateral":
+            if variant == "reference_author_indexing":
                 delta = abs(upstream_auc - float(published[strategy, budget]["auc"]))
                 largest_published_auc_delta[strategy] = max(largest_published_auc_delta[strategy], delta)
             metrics.append({"variant": variant, "strategy": strategy, **measures})
 
     order_comparison = []
-    for ref, other in (("upstream_bilateral", "course_abt_neighborhood"),
-                       ("upstream_abt_neighborhood", "course_abt_neighborhood"),
-                       ("upstream_bilateral", "upstream_abt_neighborhood")):
+    for ref, other in (("reference_author_indexing", "course_shared_left"),
+                       ("reference_shared_left", "course_shared_left"),
+                       ("reference_author_indexing", "reference_shared_left")):
         for strategy in strategies:
             a = [edge.pair for edge in orders[ref, strategy]]
             b = [edge.pair for edge in orders[other, strategy]]
             order_comparison.append({"reference": ref, "compared": other, "strategy": strategy,
                                      "identical_positions": sum(x == y for x, y in zip(a, b)),
+                                     "different_truth_positions": sum((x in truth) != (y in truth) for x, y in zip(a, b)),
                                      "first_different_rank": next(
                                          (i for i, (x, y) in enumerate(zip(a, b), 1) if x != y), None)})
 
@@ -231,6 +254,8 @@ def main():
     write_csv(args.output / "order_comparison.csv", order_comparison)
     result = {
         "author_commit": AUTHOR_COMMIT, "pyjedai_commit": PYJEDAI_COMMIT,
+        "benchmark": args.benchmark, "workflow": args.workflow,
+        "parser_mode": "percent delimiter, literal double quotes" if args.benchmark == "D4" else "author parser",
         "course_git_head": subprocess.check_output(
             ["git", "-C", str(args.project), "rev-parse", "HEAD"], text=True).strip(),
         "course_module_sha256": {name: hashlib.sha256(
@@ -242,12 +267,12 @@ def main():
         "configuration": {key: setting(key) for key in (
             "weighting_scheme", "tokenizer", "qgram", "similarity_function",
             "number_of_nearest_neighbors", "indexing")},
-        "attributes": {"abt": abt.columns.tolist(), "buy": buy.columns.tolist()},
+        "attributes": {"left": left.columns.tolist(), "right": right.columns.tolist()},
         "ground_truth_pairs": len(truth),
         "candidates": {"inorder": len(first), "reverse": len(second), "union": len(edges),
                        "overlap": len(first.keys() & second.keys()),
                        "maximum_shared_score_difference": max(
-                           abs(first[p] - second[p]) for p in first.keys() & second.keys()),
+                           (abs(first[p] - second[p]) for p in first.keys() & second.keys()), default=0.0),
                        "true_candidates": len(canonical.keys() & truth),
                        "candidate_recall": len(canonical.keys() & truth) / len(truth),
                        "canonical_ordered_graph_sha256": hashlib.sha256(json.dumps(

@@ -1,0 +1,38 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,margin=23mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx,amsmath,booktabs,longtable,array}
+\usepackage{xcolor,fancyhdr}
+\usepackage{hyperref}
+
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setmonofont{lmmono10-regular.otf}
+\definecolor{paperblue}{HTML}{173B67}
+\definecolor{papermuted}{HTML}{51657A}
+\hypersetup{
+  pdftitle={Progressive Entity Matching: A Focused Replication},
+  pdfsubject={DSC-5003 Track 2 technical report},
+  colorlinks=true,linkcolor=paperblue,urlcolor=paperblue,citecolor=paperblue
+}
+\urlstyle{same}
+\setcounter{secnumdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\newlength{\ReportTableWidth}
+\newcommand{\ReportNote}[1]{\par\smallskip{\small\color{papermuted}#1\par}\smallskip}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\bfseries\color{paperblue}DSC-5003}
+\fancyhead[R]{\small\color{papermuted}Research Paper Replication}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\input{content}
+\end{document}

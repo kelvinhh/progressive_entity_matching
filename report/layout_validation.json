@@ -1,8 +1,6 @@
 {
-  "overflow_warnings" : [
-
-  ],
-  "page_size" : "A4",
-  "pages" : 17,
-  "renderer" : "CoreGraphics \/ CoreText"
+  "overflow_warnings": [],
+  "page_size": "A4",
+  "pages": 15,
+  "renderer": "LaTeX / Tectonic 0.17.0"
 }

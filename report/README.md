@@ -1,6 +1,7 @@
 # Course report and completion record
 
 - [DSC5003-report.pdf](DSC5003-report.pdf): English technical report, including four portrait figures, tables, methods, validation, limitations, references, and deliverable information.
+- [LaTeX project](latex/README.md): editable source and vector figures in one standalone directory.
 - [Markdown copy](DSC5003-report.md) and [standalone HTML](DSC5003-report.html): reviewable text and a portable preview with embedded figures.
 - [Structured report](report.json) and [builder](build_report.py): reproducible source for the generated documents.
 - [Evidence registry](evidence_registry.json): report blocks mapped to source/result files and SHA-256 hashes.
@@ -36,7 +37,8 @@ submission was performed.
 ## Rebuild
 
 The experiment inputs/results must already exist. Core experiments require only
-Python's standard library; report figures and PDF checks use Python 3.12:
+Python's standard library. Install Tectonic for LaTeX, and use Python 3.12
+with the report dependencies for plotting and PDF validation:
 
 ```bash
 uv venv .venv_report --python 3.12
@@ -44,21 +46,22 @@ uv pip install --python .venv_report/bin/python -r requirements_report.txt
 .venv_report/bin/python scripts/report_figures.py
 python3 report/build_report.py
 
-# Native macOS renderer; no LaTeX or browser is needed.
-swift report/render_pdf.swift report/report.json report/DSC5003-report.pdf
-.venv_report/bin/python report/normalize_pdf.py
+# Refresh LaTeX sources and compile the submitted PDF.
+python3 report/export_latex.py
+.venv_report/bin/python report/build_pdf.py
 .venv_report/bin/python report/check_delivery.py
 ```
 
 The report uses the actual result CSVs. Narrative changes belong in
-`build_report.py`; `report.json`, Markdown, and HTML are generated copies and will
-be overwritten by the builder. Metadata changes can be made in
+`build_report.py` to keep the formats in sync. The builders refresh `report.json`,
+Markdown, HTML, and `latex/content.tex`. To compile the checked-in LaTeX without
+rebuilding the shared content, run only `report/build_pdf.py` or compile
+`report/latex/main.tex` directly. Metadata changes can be made in
 `team_metadata.json` before rebuilding. Human-review and submission-ready states
 are never automatically promoted by the build.
 
-If the host restricts system caches, set `MPLCONFIGDIR`, `PYTHONPYCACHEPREFIX`,
-and the Swift module-cache path to writable temporary directories. No packages
-or runtime configuration need to be installed globally.
+After Tectonic has cached the required packages, add `--only-cached` to
+`report/build_pdf.py` to compile without a network connection.
 
 ## Reproduction scope
 

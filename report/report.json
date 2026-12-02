@@ -53,7 +53,7 @@
     },
     {
       "type": "paragraph",
-      "text": "This project independently implements a controlled subset of Progressive Entity Matching: A Design Space Exploration [1]. We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.",
+      "text": "This project independently implements a controlled subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025). We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.",
       "evidence": [
         "E1",
         "E9"
@@ -115,7 +115,7 @@
     },
     {
       "type": "paragraph",
-      "text": "The course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions [4]. The tables below list the five group members and their roles.",
+      "text": "The course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions (Yang, 2026, slides 5–9). The tables below list the five group members and their roles.",
       "evidence": [
         "E2",
         "E12"
@@ -202,7 +202,7 @@
     },
     {
       "type": "paragraph",
-      "text": "ChatGPT/Codex assisted implementation, testing, experimental execution, figure generation, and report drafting in this workspace. Research-writing procedures from Scientific Agent Skills were consulted [5]. Human authors must review the work, verify claims, confirm the contribution statement, and adapt any AI-use disclosure to the course's actual requirements. No course-specific AI policy has been supplied.",
+      "text": "ChatGPT/Codex assisted implementation, testing, experimental execution, figure generation, and report drafting in this workspace. Research-writing procedures from Scientific Agent Skills (Kassis et al., 2026) were consulted. Human authors must review the work, verify claims, confirm the contribution statement, and adapt any AI-use disclosure to the course's actual requirements. No course-specific AI policy has been supplied.",
       "evidence": [
         "E9",
         "E12",
@@ -215,7 +215,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Maciejewski, Nikoletos, Papadakis, and Velegrakis present Progressive Entity Matching: A Design Space Exploration in Proceedings of the ACM on Management of Data, volume 3, issue 1, article 65 (SIGMOD 2025) [1]. The paper organizes progressive matching into filtering, weighting, scheduling, and matching. It evaluates combinations across 10 record-linkage and 8 deduplication datasets; its contribution is a design-space framework and experimental exploration rather than a single learned matching model.",
+      "text": "Maciejewski et al. (2025) present “Progressive Entity Matching: A Design Space Exploration” in Proceedings of the ACM on Management of Data, volume 3, issue 1, article 65 (SIGMOD 2025). The paper organizes progressive matching into filtering, weighting, scheduling, and matching. It evaluates combinations across 10 record-linkage and 8 deduplication datasets; its contribution is a design-space framework and experimental exploration rather than a single learned matching model.",
       "evidence": [
         "E1"
       ]
@@ -367,11 +367,12 @@
     },
     {
       "type": "paragraph",
-      "text": "These BFS and DFS names describe scheduling of candidate neighborhoods, not ordinary traversal of connected components. The ranking is static: verification outcomes do not update it. The implemented Hybrid follows the global first-edge sort in paper §6. The pinned pyJedAI HB routine instead emits first edges in node-mean order. Our audit records this discrepancy rather than silently equating the two variants.",
+      "text": "These BFS and DFS names describe scheduling of candidate neighborhoods, not ordinary traversal of connected components. The ranking is static: verification outcomes do not update it. The implemented Hybrid follows the global first-edge sort (Maciejewski et al., 2025, Section 6). The pinned pyJedAI HB routine emits first edges in node-mean order (AI Team – University of Athens, 2026). Our audit records this implementation difference.",
       "evidence": [
         "E1",
         "E7",
-        "E9"
+        "E9",
+        "E14"
       ]
     },
     {
@@ -477,7 +478,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Inputs are pinned to pyJedAI commit eb446095f921af3207bbefd570cc65e818194419 [3]. File length, Git blob SHA, and SHA-256 are checked before conversion. Cora has 1,879 records and 62,891 distinct positive pairs, versus 1,878 and 62,892 in the paper. Its 73,147 raw label rows contain 10,256 redundant entries after orientation canonicalization. We preserve all records and do not manufacture a match or remove a record to force the published counts.",
+      "text": "Inputs are pinned to pyJedAI commit eb446095f921af3207bbefd570cc65e818194419 (AI Team – University of Athens, 2026). File length, Git blob SHA, and SHA-256 are checked before conversion. Cora has 1,879 records and 62,891 distinct positive pairs, versus 1,878 and 62,892 in the paper. Its 73,147 raw label rows contain 10,256 redundant entries after orientation canonicalization. We preserve all records and do not manufacture a match or remove a record to force the published counts.",
       "evidence": [
         "E14",
         "E1"
@@ -970,7 +971,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Paper §7.3 reports strong Join-family BFS results on D2 and a different best-method ordering on D1, using per-scheduler selected configurations [1]. Its overall best Join workflow uses character 5-grams, TF-IDF, Euclidean similarity, and five neighbors. Our controlled cosine pipeline asks a narrower question. It does not reproduce the original parameter search, all workflow families, model-based comparisons, or exact figures.",
+      "text": "Maciejewski et al. (2025, Section 7.3) report strong Join-family BFS results on D2 and a different best-method ordering on D1, using per-scheduler selected configurations. Their overall best Join workflow uses character 5-grams, TF-IDF, Euclidean similarity, and five neighbors. Our controlled cosine pipeline asks a narrower question. It does not reproduce the original parameter search, all workflow families, model-based comparisons, or exact figures.",
       "evidence": [
         "E1",
         "E9"
@@ -993,7 +994,7 @@
     },
     {
       "type": "paragraph",
-      "text": "We replayed the published EC, BFS, DFS, and Hybrid Join configurations on D1, D2, and D4 [2]. We preserved each workflow’s settings and the driver’s default selection of all fields. For D4, the author driver’s default CSV parser fails on literal quotes in our environment. Using the configured percent delimiter and treating quotes as text preserved all 2,616 and 2,294 records and 2,224 labeled pairs.",
+      "text": "We replayed the published EC, BFS, DFS, and Hybrid Join configurations on D1, D2, and D4 (Maciejewski, 2025). We preserved each workflow’s settings and the driver’s default selection of all fields. For D4, the author driver’s default CSV parser fails on literal quotes in our environment. Using the configured percent delimiter and treating quotes as text preserved all 2,616 and 2,294 records and 2,224 labeled pairs.",
       "evidence": [
         "E19"
       ]
@@ -1178,42 +1179,47 @@
     },
     {
       "type": "paragraph",
-      "url": "https://doi.org/10.1145/3709715",
-      "text": "[1] Jakub Maciejewski, Konstantinos Nikoletos, George Papadakis, and Yannis Velegrakis. 2025. Progressive Entity Matching: A Design Space Exploration. Proceedings of the ACM on Management of Data 3(1), Article 65 (SIGMOD), 25 pages. DOI: 10.1145/3709715.",
-      "evidence": [
-        "E1"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "url": "https://github.com/JacobMaciejewski/PER-Design-Space-Exploration/tree/09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd",
-      "text": "[2] JacobMaciejewski. PER-Design-Space-Exploration. Authors’ public experiment repository, pinned at 09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd for the Abt–Buy replay.",
-      "evidence": [
-        "E18"
-      ]
-    },
-    {
-      "type": "paragraph",
+      "reference": "AI Team – University of Athens. (2026). *pyJedAI* (Commit eb44609) [Computer software]. GitHub.",
       "url": "https://github.com/AI-team-UoA/pyJedAI/tree/eb446095f921af3207bbefd570cc65e818194419",
-      "text": "[3] AI-team-UoA. pyJedAI. Reference source and benchmark mirror at commit eb446095f921af3207bbefd570cc65e818194419. Accessed 22 November 2026. This pin is not established as the original paper's runtime revision.",
+      "text": "AI Team – University of Athens. (2026). pyJedAI (Commit eb44609) [Computer software]. GitHub. https://github.com/AI-team-UoA/pyJedAI/tree/eb446095f921af3207bbefd570cc65e818194419",
       "evidence": [
         "E14"
       ]
     },
     {
       "type": "paragraph",
-      "url": null,
-      "text": "[4] DSC5003_1introduction&ER.pdf. Supplied course introduction slides, pages 5–9. Group Project (Tentative), Academic Calendar 2026/27. No submission deadline or later amendment was provided.",
+      "reference": "Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific agent skills: A library of procedural knowledge for research agents*. arXiv.",
+      "url": "https://doi.org/10.48550/arXiv.2609.00065",
+      "text": "Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). Scientific agent skills: A library of procedural knowledge for research agents. arXiv. https://doi.org/10.48550/arXiv.2609.00065",
       "evidence": [
-        "E2"
+        "E13"
       ]
     },
     {
       "type": "paragraph",
-      "url": "https://doi.org/10.48550/arXiv.2609.00065",
-      "text": "[5] Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, and Aubrey M. Brueckner. 2026. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv preprint, arXiv:2609.00065. DOI: 10.48550/arXiv.2609.00065. Cited for research-writing procedure, not as evidence for entity matching results.",
+      "reference": "Maciejewski, J. (2025). *PER-Design-Space-Exploration* (Commit 09eeb4a) [Computer software]. GitHub.",
+      "url": "https://github.com/JacobMaciejewski/PER-Design-Space-Exploration/tree/09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd",
+      "text": "Maciejewski, J. (2025). PER-Design-Space-Exploration (Commit 09eeb4a) [Computer software]. GitHub. https://github.com/JacobMaciejewski/PER-Design-Space-Exploration/tree/09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd",
       "evidence": [
-        "E13"
+        "E19"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "reference": "Maciejewski, J., Nikoletos, K., Papadakis, G., & Velegrakis, Y. (2025). Progressive entity matching: A design space exploration. *Proceedings of the ACM on Management of Data*, *3*(1), Article 65.",
+      "url": "https://doi.org/10.1145/3709715",
+      "text": "Maciejewski, J., Nikoletos, K., Papadakis, G., & Velegrakis, Y. (2025). Progressive entity matching: A design space exploration. Proceedings of the ACM on Management of Data, 3(1), Article 65. https://doi.org/10.1145/3709715",
+      "evidence": [
+        "E1"
+      ]
+    },
+    {
+      "type": "paragraph",
+      "reference": "Yang, Y. (2026). *DSC5003: Introduction* [PowerPoint slides]. City University of Hong Kong.",
+      "url": null,
+      "text": "Yang, Y. (2026). DSC5003: Introduction [PowerPoint slides]. City University of Hong Kong.",
+      "evidence": [
+        "E2"
       ]
     },
     {

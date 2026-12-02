@@ -62,21 +62,17 @@ def render(block):
             return rf"\{command}{{{tex(numbered.group(2))}}}"
         return rf"\{command}*{{{tex(text)}}}"
     if kind == "paragraph":
+        if reference := block.get("reference"):
+            parts = [tex(part) for part in reference.split("*")]
+            entry = "".join(rf"\textit{{{part}}}" if i % 2 else part for i, part in enumerate(parts))
+            if url := block.get("url"):
+                entry += rf" \url{{{url}}}"
+            return rf"\ReportReference{{{entry}}}"
         if block.get("url"):
             url = block["url"]
-            destination = tex(url)
-            reference = re.fullmatch(r"(\[\d+\]) (.+)", text)
-            if reference:
-                marker, entry = reference.groups()
-                text_parts = re.split(r"([0-9a-f]{40})", entry)
-                formatted = "".join(
-                    r"\allowbreak{}".join(part[i:i+10] for i in range(0, len(part), 10))
-                    if index % 2 else tex(part) for index, part in enumerate(text_parts)
-                )
-                return rf"\href{{{destination}}}{{{tex(marker)}}} {formatted}"
             if text.endswith(url):
                 return tex(text.removesuffix(url)) + rf"\url{{{url}}}"
-            return rf"\href{{{destination}}}{{{tex(text)}}}"
+            return rf"\href{{{tex(url)}}}{{{tex(text)}}}"
         return tex(text)
     if kind == "note":
         return rf"\ReportNote{{{tex(text)}}}"

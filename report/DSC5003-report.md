@@ -12,7 +12,7 @@ DSC-5003 · Track 2 · Technical report
 
 ## Abstract
 
-This project independently implements a controlled subset of Progressive Entity Matching: A Design Space Exploration [1]. We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.
+This project independently implements a controlled subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025). We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.
 
 The controlled baseline covers two linkage benchmarks and a Cora deduplication mirror. A fixed baseline produces 120 metric rows; the complete 42-setting sensitivity grid produces 1,680 rows. Resource measurements comprise 75 fresh-process trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.
 
@@ -27,7 +27,7 @@ The controlled baseline covers two linkage benchmarks and a Cora deduplication m
 
 ## 1. Group information and contributions
 
-The course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions [4]. The tables below list the five group members and their roles.
+The course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions (Yang, 2026, slides 5–9). The tables below list the five group members and their roles.
 
 | Name | Student number | Undergraduate major |
 | --- | --- | --- |
@@ -45,11 +45,11 @@ The course slides require all group members' names and undergraduate majors, plu
 | Tao Shen | Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures. |
 | Yihui Li | Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation. |
 
-ChatGPT/Codex assisted implementation, testing, experimental execution, figure generation, and report drafting in this workspace. Research-writing procedures from Scientific Agent Skills were consulted [5]. Human authors must review the work, verify claims, confirm the contribution statement, and adapt any AI-use disclosure to the course's actual requirements. No course-specific AI policy has been supplied.
+ChatGPT/Codex assisted implementation, testing, experimental execution, figure generation, and report drafting in this workspace. Research-writing procedures from Scientific Agent Skills (Kassis et al., 2026) were consulted. Human authors must review the work, verify claims, confirm the contribution statement, and adapt any AI-use disclosure to the course's actual requirements. No course-specific AI policy has been supplied.
 
 ## 2. Paper overview and selection motivation
 
-Maciejewski, Nikoletos, Papadakis, and Velegrakis present Progressive Entity Matching: A Design Space Exploration in Proceedings of the ACM on Management of Data, volume 3, issue 1, article 65 (SIGMOD 2025) [1]. The paper organizes progressive matching into filtering, weighting, scheduling, and matching. It evaluates combinations across 10 record-linkage and 8 deduplication datasets; its contribution is a design-space framework and experimental exploration rather than a single learned matching model.
+Maciejewski et al. (2025) present “Progressive Entity Matching: A Design Space Exploration” in Proceedings of the ACM on Management of Data, volume 3, issue 1, article 65 (SIGMOD 2025). The paper organizes progressive matching into filtering, weighting, scheduling, and matching. It evaluates combinations across 10 record-linkage and 8 deduplication datasets; its contribution is a design-space framework and experimental exploration rather than a single learned matching model.
 
 We selected the paper because its scheduling layer supports a focused, testable course replication. Our question is: for a fixed candidate graph and similarity weights, which ordering discovers true pairs earlier? This isolates ordering quality from candidate-generation changes. It differs from selecting the best end-to-end configuration separately for each method, as done in parts of the original study.
 
@@ -92,7 +92,7 @@ Candidate construction uses sparse dictionaries rather than a dense Cartesian-pr
 
 EC uses a full sort, costing O(E log E); it does not implement the paper's bounded-heap optimization. Node-centric methods sort nodes and neighborhoods, with O(E + V log V + sum_v degree(v) log degree(v)) work. Lists hold sorted neighborhoods and a set prevents duplicate emissions. Linkage schedules one declared partition (left by default). Deduplication represents both endpoints; duplicate adjacency entries consume their local round position but not a verification-budget slot. Ties use string IDs deterministically.
 
-These BFS and DFS names describe scheduling of candidate neighborhoods, not ordinary traversal of connected components. The ranking is static: verification outcomes do not update it. The implemented Hybrid follows the global first-edge sort in paper §6. The pinned pyJedAI HB routine instead emits first edges in node-mean order. Our audit records this discrepancy rather than silently equating the two variants.
+These BFS and DFS names describe scheduling of candidate neighborhoods, not ordinary traversal of connected components. The ranking is static: verification outcomes do not update it. The implemented Hybrid follows the global first-edge sort (Maciejewski et al., 2025, Section 6). The pinned pyJedAI HB routine emits first edges in node-mean order (AI Team – University of Athens, 2026). Our audit records this implementation difference.
 
 ## 4. Correctness validation and metrics
 
@@ -122,7 +122,7 @@ Candidate construction also differs: upstream's vectorizer path indexes individu
 | Abt–Buy (D2) | 1,076 / 1,076 | 1,076 | Same counts as Table 1 |
 | Cora mirror variant | 1,879 | 62,891 | Different version from Table 2 |
 
-Inputs are pinned to pyJedAI commit eb446095f921af3207bbefd570cc65e818194419 [3]. File length, Git blob SHA, and SHA-256 are checked before conversion. Cora has 1,879 records and 62,891 distinct positive pairs, versus 1,878 and 62,892 in the paper. Its 73,147 raw label rows contain 10,256 redundant entries after orientation canonicalization. We preserve all records and do not manufacture a match or remove a record to force the published counts.
+Inputs are pinned to pyJedAI commit eb446095f921af3207bbefd570cc65e818194419 (AI Team – University of Athens, 2026). File length, Git blob SHA, and SHA-256 are checked before conversion. Cora has 1,879 records and 62,891 distinct positive pairs, versus 1,878 and 62,892 in the paper. Its 73,147 raw label rows contain 10,256 redundant entries after orientation canonicalization. We preserve all records and do not manufacture a match or remove a record to force the published counts.
 
 The fixed baseline uses 3-grams, k=10, cosine, right-side indexing, and left-partition scheduling for linkage. The complete grid tests 3/5-grams, k=1/5/10, and left/right/both indexing: 18 linkage settings per dataset and six deduplication settings. Every setting is reported; labels are used for evaluation, not to claim independently validated tuning. The ten budgets are B=i×|T| for i=1,...,10, following the paper's experimental budget scale.
 
@@ -238,13 +238,13 @@ Figure 4. Resource measurements for the fixed baseline. Left: measured stage dur
 
 ## 7. Comparison with the paper and limitations
 
-Paper §7.3 reports strong Join-family BFS results on D2 and a different best-method ordering on D1, using per-scheduler selected configurations [1]. Its overall best Join workflow uses character 5-grams, TF-IDF, Euclidean similarity, and five neighbors. Our controlled cosine pipeline asks a narrower question. It does not reproduce the original parameter search, all workflow families, model-based comparisons, or exact figures.
+Maciejewski et al. (2025, Section 7.3) report strong Join-family BFS results on D2 and a different best-method ordering on D1, using per-scheduler selected configurations. Their overall best Join workflow uses character 5-grams, TF-IDF, Euclidean similarity, and five neighbors. Our controlled cosine pipeline asks a narrower question. It does not reproduce the original parameter search, all workflow families, model-based comparisons, or exact figures.
 
 Some qualitative behavior is compatible with the paper, but the ranking is not universally reproduced. Our D2 fixed baseline gives Hybrid greater first-budget PR than BFS, while D1 DFS performs poorly at k=10. The report preserves these outcomes. Differences in input versions, IDF smoothing, similarity function, indexing context, tie handling, Hybrid specification, AUC integration, and dependency revision prevent a direct numerical replication claim.
 
 ### 7.1 Table 5 replay across three datasets
 
-We replayed the published EC, BFS, DFS, and Hybrid Join configurations on D1, D2, and D4 [2]. We preserved each workflow’s settings and the driver’s default selection of all fields. For D4, the author driver’s default CSV parser fails on literal quotes in our environment. Using the configured percent delimiter and treating quotes as text preserved all 2,616 and 2,294 records and 2,224 labeled pairs.
+We replayed the published EC, BFS, DFS, and Hybrid Join configurations on D1, D2, and D4 (Maciejewski, 2025). We preserved each workflow’s settings and the driver’s default selection of all fields. For D4, the author driver’s default CSV parser fails on literal quotes in our environment. Using the configured percent delimiter and treating quotes as text preserved all 2,616 and 2,294 records and 2,224 labeled pairs.
 
 | Dataset | Largest AUC gap (pp) | Same leaders |
 | --- | --- | --- |
@@ -299,15 +299,15 @@ The repository URL was reachable through the GitHub branch API at the recorded r
 
 ## 10. References
 
-[1] Jakub Maciejewski, Konstantinos Nikoletos, George Papadakis, and Yannis Velegrakis. 2025. Progressive Entity Matching: A Design Space Exploration. Proceedings of the ACM on Management of Data 3(1), Article 65 (SIGMOD), 25 pages. DOI: 10.1145/3709715.
+AI Team – University of Athens. (2026). *pyJedAI* (Commit eb44609) [Computer software]. GitHub. <https://github.com/AI-team-UoA/pyJedAI/tree/eb446095f921af3207bbefd570cc65e818194419>
 
-[2] JacobMaciejewski. PER-Design-Space-Exploration. Authors’ public experiment repository, pinned at 09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd for the Abt–Buy replay.
+Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific agent skills: A library of procedural knowledge for research agents*. arXiv. <https://doi.org/10.48550/arXiv.2609.00065>
 
-[3] AI-team-UoA. pyJedAI. Reference source and benchmark mirror at commit eb446095f921af3207bbefd570cc65e818194419. Accessed 22 November 2026. This pin is not established as the original paper's runtime revision.
+Maciejewski, J. (2025). *PER-Design-Space-Exploration* (Commit 09eeb4a) [Computer software]. GitHub. <https://github.com/JacobMaciejewski/PER-Design-Space-Exploration/tree/09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd>
 
-[4] DSC5003_1introduction&ER.pdf. Supplied course introduction slides, pages 5–9. Group Project (Tentative), Academic Calendar 2026/27. No submission deadline or later amendment was provided.
+Maciejewski, J., Nikoletos, K., Papadakis, G., & Velegrakis, Y. (2025). Progressive entity matching: A design space exploration. *Proceedings of the ACM on Management of Data*, *3*(1), Article 65. <https://doi.org/10.1145/3709715>
 
-[5] Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, and Aubrey M. Brueckner. 2026. Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents. arXiv preprint, arXiv:2609.00065. DOI: 10.48550/arXiv.2609.00065. Cited for research-writing procedure, not as evidence for entity matching results.
+Yang, Y. (2026). *DSC5003: Introduction* [PowerPoint slides]. City University of Hong Kong.
 
 ## Appendix. Administrative completion fields
 

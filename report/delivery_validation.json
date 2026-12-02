@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-02T14:44:45.415612+00:00",
+  "checked_at_utc": "2026-12-02T14:55:59.363099+00:00",
   "technical_checks_passed": true,
   "pdf_pages": 15,
   "pdf_text_and_table_cells_checked": 380,
-  "pdf_sha256": "ff871288694204bcf8a79238833b731b6ecbedd0230dbf04cab6289ecf4af99d",
-  "report_json_sha256": "f61f6ecdf7616c680e005173a1d0176784f754020cf55c54ba81f06bbff1ad8e",
+  "pdf_sha256": "bec82d95ede409b2a43d099930b3f985cee64dad51ab7717059a90dd450039ab",
+  "report_json_sha256": "ae0d0b2b967c6aec7416de11688b328c5a64956acff3a11113708bd21889abc4",
   "layout_overflow_warnings": [],
   "evidence_hashes_match": true,
   "full_grid_rows_reproduced": 1680,

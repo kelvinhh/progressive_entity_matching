@@ -22,6 +22,11 @@
 \renewcommand{\arraystretch}{1.2}
 \newlength{\ReportTableWidth}
 \newcommand{\ReportNote}[1]{\par\smallskip{\small #1\par}\smallskip}
+\newcommand{\ReportReference}[1]{%
+  \par{\raggedright\hangindent=0.5in\hangafter=1\relax
+    \def\UrlBigBreaks{\do\/}%
+    #1\par}%
+}
 \newcommand{\ReportKeepTableWithHeading}{%
   \par
   \ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip

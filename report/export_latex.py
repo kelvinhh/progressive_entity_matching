@@ -32,6 +32,9 @@ def table(block):
         return " & ".join(cells) + r" \\"
 
     header = row(rows[0], header=True)
+    body = [row(values) for values in rows[1:]]
+    if len(rows) <= 5:
+        body[:-1] = [line + "*" for line in body[:-1]]
     return "\n".join([
         r"\begingroup\small",
         rf"\setlength{{\ReportTableWidth}}{{\dimexpr\linewidth-{2 * (num_cols - 1)}\tabcolsep\relax}}",
@@ -39,7 +42,7 @@ def table(block):
         r"\toprule", header, r"\midrule", r"\endfirsthead",
         r"\toprule", header, r"\midrule", r"\endhead",
         r"\bottomrule", r"\endlastfoot",
-        *(row(values) for values in rows[1:]),
+        *body,
         r"\end{longtable}", r"\endgroup",
     ])
 
@@ -49,9 +52,9 @@ def render(block):
     text = block.get("text", "")
     if kind == "title":
         lines = r"\\".join(tex(line) for line in text.splitlines())
-        return rf"{{\noindent\bfseries\color{{paperblue}}\LARGE {lines}\par}}"
+        return rf"{{\centering\bfseries\LARGE {lines}\par}}"
     if kind == "subtitle":
-        return rf"{{\noindent\color{{papermuted}} {tex(text)}\par}}\medskip"
+        return rf"{{\centering {tex(text)}\par}}\medskip"
     if kind in ("heading", "subheading"):
         numbered = re.fullmatch(r"(\d+\.(?:\d+\s|\s))(.+)", text)
         command = "section" if kind == "heading" else "subsection"
@@ -101,9 +104,17 @@ def render(block):
 def main():
     report = json.loads((HERE / "report.json").read_text(encoding="utf-8"))
     (PROJECT / "figures").mkdir(parents=True, exist_ok=True)
+    blocks = report["blocks"]
+    rendered = []
+    for index, block in enumerate(blocks):
+        next_block = blocks[index + 1] if index + 1 < len(blocks) else {}
+        if (block["type"] in ("heading", "subheading")
+                and next_block.get("type") == "table" and len(next_block["rows"]) <= 5):
+            rendered.append(r"\ReportKeepTableWithHeading")
+        rendered.append(render(block))
     header = "% Editable LaTeX. Regenerate from report.json with python3 report/export_latex.py."
     (PROJECT / "content.tex").write_text(
-        header + "\n\n" + "\n\n".join(render(block) for block in report["blocks"]) + "\n",
+        header + "\n\n" + "\n\n".join(rendered) + "\n",
         encoding="utf-8",
     )
 

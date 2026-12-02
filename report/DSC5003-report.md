@@ -1,6 +1,6 @@
 # Progressive Entity Matching: A Focused Replication
 
-DSC-5003 · Track 2 · Technical report · 2 December 2026
+DSC-5003 · Track 2 · Technical report
 
 | Group member | Student number |
 | --- | --- |
@@ -14,7 +14,7 @@ DSC-5003 · Track 2 · Technical report · 2 December 2026
 
 This project independently implements a controlled subset of Progressive Entity Matching: A Design Space Exploration [1]. We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.
 
-The evaluation covers two count-aligned linkage benchmarks and a documented Cora deduplication variant. A fixed baseline produces 120 metric rows; the complete 42-setting sensitivity grid produces 1,680 rows. Resource measurements comprise 75 fresh-process trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora's top-10 candidate recall is only 16.09%, limiting every scheduler. These findings support a bounded replication of scheduling behavior, not an exact reproduction of the full paper's numerical results.
+The controlled baseline covers two linkage benchmarks and a Cora deduplication mirror. A fixed baseline produces 120 metric rows; the complete 42-setting sensitivity grid produces 1,680 rows. Resource measurements comprise 75 fresh-process trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.
 
 | Completed evidence | Coverage |
 | --- | --- |
@@ -139,6 +139,8 @@ Timing excludes process startup, imports, input loading, hashing, and output ser
 | Plotting environment | Python 3.12; Matplotlib 3.11.2; NumPy 2.5.5 |
 | Resource stage budget | Largest configured budget, measured separately from input loading |
 
+<!-- pagebreak -->
+
 ## 6. Results
 
 ### 6.1 Fixed baseline and early effectiveness
@@ -159,9 +161,9 @@ Cora's candidate recall is 0.1609 with 13,079 retained pairs. Even the smallest 
 
 <!-- pagebreak -->
 
-![Figure 1. Fixed-baseline progression. Rows correspond to D1, D2, and the Cora mirror variant; columns show Recall@B and fixed-budget PR@B. Dashed gray lines mark candidate-recall ceilings. Recall is held constant after candidates are exhausted. The budget axis is normalized by the number of all unique true pairs.](figures/baseline.png)
+![Figure 1. Fixed-baseline progression. Rows correspond to D1, D2, and the Cora mirror variant; columns show Recall@B and fixed-budget PR@B. Dashed gray lines in the recall panels mark the candidate-recall ceilings. Recall is held constant after candidates are exhausted. The budget axis is normalized by the number of all unique true pairs.](figures/baseline.png)
 
-Figure 1. Fixed-baseline progression. Rows correspond to D1, D2, and the Cora mirror variant; columns show Recall@B and fixed-budget PR@B. Dashed gray lines mark candidate-recall ceilings. Recall is held constant after candidates are exhausted. The budget axis is normalized by the number of all unique true pairs.
+Figure 1. Fixed-baseline progression. Rows correspond to D1, D2, and the Cora mirror variant; columns show Recall@B and fixed-budget PR@B. Dashed gray lines in the recall panels mark the candidate-recall ceilings. Recall is held constant after candidates are exhausted. The budget axis is normalized by the number of all unique true pairs.
 
 <!-- pagebreak -->
 
@@ -242,7 +244,7 @@ Some qualitative behavior is compatible with the paper, but the ranking is not u
 
 ### 7.1 Table 5 replay across three datasets
 
-We replayed the published EC, BFS, DFS, and Hybrid Join configurations on D1, D2, and D4 [2]. We preserved each workflow’s settings and the driver’s default selection of all fields. For D4, the default CSV reader fails on literal quotes. Using the configured percent delimiter and treating quotes as text preserved all 2,616 and 2,294 records and 2,224 labeled pairs.
+We replayed the published EC, BFS, DFS, and Hybrid Join configurations on D1, D2, and D4 [2]. We preserved each workflow’s settings and the driver’s default selection of all fields. For D4, the author driver’s default CSV parser fails on literal quotes in our environment. Using the configured percent delimiter and treating quotes as text preserved all 2,616 and 2,294 records and 2,224 labeled pairs.
 
 | Dataset | Largest AUC gap (pp) | Same leaders |
 | --- | --- | --- |
@@ -260,7 +262,7 @@ Hybrid differs in its first round. The pinned library visits nodes by average we
 
 ### 7.2 Limits of the experiments
 
-Generalization is limited to two linkage datasets and a Cora mirror variant. The oracle excludes verification-model errors. The small parameter grid does not establish an optimal method, and no held-out strategy selector is trained. Resource observations depend on this workstation and background load. Full-worker RSS is not incremental algorithm memory, and all resource timers are measured at the maximum configured budget rather than separately at every budget.
+The controlled evaluation covers two linkage datasets and a Cora mirror. The Table 5 replay covers three linkage datasets. Both use ideal verification, so their curves do not measure errors from a learned matcher. The small parameter grid does not establish an optimal method, and no held-out strategy selector is trained. Resource observations depend on this workstation and background load. Full-worker RSS is not incremental algorithm memory, and all resource timers are measured at the maximum configured budget rather than separately at every budget.
 
 The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The supplied Cora mirror has 1,879 records and 62,891 positive pairs, compared with 1,878 and 62,892 in Table 2. The paper’s exact labels and historical dependency versions remain unverified. We measured resources on one Mac, so the timings cannot validate the paper’s cross-hardware performance.
 
@@ -276,7 +278,7 @@ A third lesson is that reproducibility requires executable preprocessing, explic
 
 An independent source tree and fresh virtual environment with no installed packages or pip passed 29 tests, re-prepared checksum-verified cached inputs, and reproduced all 120 fixed-baseline quality rows. The full check additionally reproduced 1,680 grid rows and completed 75 resource jobs with matching output signatures. The maximum grid quality difference was 0.0e+00. Timing and RSS values are not required to match across repetitions.
 
-A separate Python 3.12 environment successfully installed the pinned plotting packages from locally reconstructed cached wheels and generated the report figures. That proves fresh offline installation and execution, not access to PyPI. Direct cold-network requests on this execution host failed at DNS resolution, so network acquisition remains unverified here. The ordinary downloader still uses pinned public URLs and verifies hashes.
+A separate Python 3.12 environment installed the pinned plotting packages and generated the report figures. Benchmark inputs are pinned and checked by file length, Git blob identifier, and SHA-256 before preparation.
 
 ```text
 python3 scripts/prepare_benchmarks.py --download

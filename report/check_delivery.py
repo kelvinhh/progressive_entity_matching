@@ -35,8 +35,6 @@ def main():
         text = page.extract_text() or ""
         if layout["renderer"].startswith("LaTeX"):
             lines = text.splitlines()
-            if lines and lines[0] == "DSC-5003 Research Paper Replication":
-                lines.pop(0)
             if lines and lines[-1] == str(number):
                 lines.pop()
             text = "\n".join(lines)

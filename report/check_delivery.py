@@ -90,7 +90,7 @@ def main():
     if members != credited:
         missing.append("Match actual contribution entries to all group members")
     if not metadata.get("video_url"):
-        missing.append("Working video demonstration link (record the 5–8 minute screencast following docs/video_script.md, upload it, and add the public link)")
+        missing.append("Working video demonstration link (record the 8–10 minute screencast following docs/video_script.md, upload it, and add the public link)")
     if not metadata.get("project_code"):
         missing.append("Confirm required XXXX-report.pdf filename / project code")
     result = {

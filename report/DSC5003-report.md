@@ -1,6 +1,6 @@
 # Progressive Entity Matching: A Focused Replication
 
-DSC-5003 · Track 2 · Technical report · 1 December 2026
+DSC-5003 · Track 2 · Technical report · 2 December 2026
 
 | Group member | Student number |
 | --- | --- |
@@ -240,6 +240,25 @@ Paper §7.3 reports strong Join-family BFS results on D2 and a different best-me
 
 Some qualitative behavior is compatible with the paper, but the ranking is not universally reproduced. Our D2 fixed baseline gives Hybrid greater first-budget PR than BFS, while D1 DFS performs poorly at k=10. The report preserves these outcomes. Differences in input versions, IDF smoothing, similarity function, indexing context, tie handling, Hybrid specification, AUC integration, and dependency revision prevent a direct numerical replication claim.
 
+### 7.1 Abt–Buy Table 5 replay
+
+We replayed the authors’ Abt–Buy data and Table 5 Join configurations for BFS and Hybrid [2]. Both use character 5-gram TF-IDF, squared Euclidean similarity, bilateral indexing, and k=5. The author driver uses all fields, including id and aggregate value. The two indexing directions produced 7,371 distinct pairs covering 1,053 of 1,076 true matches (97.86%).
+
+The bilateral replay was within 0.00225 AUC for BFS and 0.00342 for Hybrid of the published results across all ten budgets. The schedulers tied at the first budget, and BFS led at the other nine. These are comparisons under the pyJedAI AUC convention. The original environment is unknown.
+
+| Scheduler | Bilateral replay | Reference, shared Abt | Ours, shared Abt |
+| --- | --- | --- | --- |
+| BFS | 0.39738 | 0.38487 | 0.38487 |
+| Hybrid | 0.39738 | 0.38487 | 0.41311 |
+
+Table 4. pyJedAI AUC at 1,076 comparisons. Both shared-Abt runs use the same deduplicated graph, maximum weight for overlapping directions, and Abt-side neighborhoods.
+
+On the shared graph, the BFS orders agree at all 7,371 ranks. Hybrid first differs at rank 1. The pinned library visits nodes by average weight in its first round, while our Hybrid sorts the best edges globally as described in Section 6. Both Hybrid orders reach the same first-budget recall. Our order has 2.82 percentage points more AUC at that budget because it finds matches earlier.
+
+This replay tests the published configurations on one linkage dataset. It does not isolate the effect of different data mirrors or individual fields, establish exact published numbers, or establish performance on other workloads.
+
+### 7.2 Limits of the experiments
+
 Generalization is limited to two linkage datasets and a Cora mirror variant. The oracle excludes verification-model errors. The small parameter grid does not establish an optimal method, and no held-out strategy selector is trained. Resource observations depend on this workstation and background load. Full-worker RSS is not incremental algorithm memory, and all resource timers are measured at the maximum configured budget rather than separately at every budget.
 
 The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The original experimental dependency revision and exact original Cora bytes remain unresolved. These are explicit provenance limitations, not silently assumed matches.
@@ -271,7 +290,7 @@ The repository README gives the fixed-baseline, plotting, and report rebuild com
 
 Project repository: https://github.com/kelvinhh/progressive_entity_matching
 
-Video demonstration link pending: the 5–8 minute screencast script is at docs/video_script.md. After recording and uploading, set video_url in report/team_metadata.json and rebuild this report.
+Video demonstration link pending: the recording guide is at docs/video_script.md and the 9-minute presentation script is at presentation/script.md. After recording and uploading, set video_url in report/team_metadata.json and rebuild this report.
 
 The repository URL was reachable through the GitHub branch API at the recorded remote revision. Upload status is not determined by the local report builder; check the repository before sharing deliverables.
 
@@ -279,7 +298,7 @@ The repository URL was reachable through the GitHub branch API at the recorded r
 
 [1] Jakub Maciejewski, Konstantinos Nikoletos, George Papadakis, and Yannis Velegrakis. 2025. Progressive Entity Matching: A Design Space Exploration. Proceedings of the ACM on Management of Data 3(1), Article 65 (SIGMOD), 25 pages. DOI: 10.1145/3709715.
 
-[2] JacobMaciejewski. PER-Design-Space-Exploration. Authors' public experiment repository. The supplied local archive has no identified commit pin. Accessed 22 November 2026.
+[2] JacobMaciejewski. PER-Design-Space-Exploration. Authors’ public experiment repository, pinned at 09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd for the Abt–Buy replay.
 
 [3] AI-team-UoA. pyJedAI. Reference source and benchmark mirror at commit eb446095f921af3207bbefd570cc65e818194419. Accessed 22 November 2026. This pin is not established as the original paper's runtime revision.
 
@@ -295,5 +314,5 @@ The repository URL was reachable through the GitHub branch API at the recorded r
 | Individual contributions | Filled: 5 entries; confirm the draft wording in report/team_metadata.json. |
 | Project code / final filename | Project code DSC5003; filename DSC5003-report.pdf. |
 | Deadline / updated course instructions | Not supplied; supplied project slides are tentative. |
-| Video and submission | Pending: record the 5–8 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild. |
+| Video and submission | Pending: record the 8–10 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild. |
 | Human scientific review | Pending. Machine checks do not replace author review. |

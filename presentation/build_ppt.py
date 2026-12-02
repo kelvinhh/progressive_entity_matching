@@ -22,6 +22,7 @@ Run from the repository root with a Python that has python-pptx and pillow:
 from __future__ import annotations
 
 import csv
+import json
 import re
 from pathlib import Path
 
@@ -545,14 +546,19 @@ def load_script_notes() -> dict[int, str]:
         slide_no = int(match.group(1))
         title_and_time = match.group(2).strip()
         spoken_lines = []
+        sources = []
         for line in section.splitlines()[1:]:
             if line.startswith("> "):
                 spoken_lines.append(line[2:].strip())
             elif line.startswith("▶ "):
                 spoken_lines.append("\nHandover: " + line[2:].strip())
+            elif line.startswith("**Sources:** "):
+                sources.append(line.removeprefix("**Sources:** "))
         notes[slide_no] = f"[{title_and_time}]\n" + " ".join(
             l for l in spoken_lines if not l.startswith("\nHandover:")
         ) + "".join(l for l in spoken_lines if l.startswith("\nHandover:"))
+        if sources:
+            notes[slide_no] += "\n\nSources\n" + "\n".join(sources)
     return notes
 
 
@@ -733,7 +739,7 @@ def build_slide_02(prs) -> None:
         ["04", "Correctness & reference verification", "WANG Yashi", "08"],
         ["05", "Datasets, reference audit & provenance", "LIN Zhijian", "09 - 10"],
         ["06", "Results: baseline & 42-setting sweep", "Tao Shen", "11 - 12"],
-        ["07", "Resources, comparison & lessons", "Yihui Li", "13 - 15"],
+        ["07", "Resources, Table 5 replay & conclusions", "Yihui Li", "13 - 15"],
     ]
     highlights = {(i, 0): (ZEBRA if i % 2 == 1 else CARD, CYAN, True) for i in range(1, len(agenda))}
     add_styled_table(
@@ -756,7 +762,7 @@ def build_slide_02(prs) -> None:
     add_card(slide, 0.65, 6.18, 12.03, 0.56, fill=BLUE_SOFT, border=BORDER_BLUE)
     add_text(
         slide,
-        "15 slides   |   5 presenters   |   7:20 total (one turn per member)   |   4 short handovers",
+        "15 slides   |   5 presenters   |   9:00 rehearsal target",
         x=0.85,
         y=6.22,
         w=11.63,
@@ -1497,62 +1503,44 @@ def build_slide_13(prs) -> None:
 
 
 def build_slide_14(prs) -> None:
-    """Slide 14: Comparison with Paper & Limitations (Yihui Li)."""
-    slide = new_slide(prs, "Comparison with Paper & Limitations", "Yihui Li", "~/dsc5003/slides/14-comparison.md", 14)
+    """Slide 14: Abt-Buy Table 5 replay and shared-neighborhood comparison."""
+    slide = new_slide(prs, "Abt-Buy Table 5 Replay", "Yihui Li",
+                      "~/dsc5003/results/abt_buy_table5", 14)
+    experiment = ROOT / "results" / "abt_buy_table5"
+    manifest = json.loads((experiment / "manifest.json").read_text())
+    metrics = read_csv("results/abt_buy_table5/metrics.csv")
+    comparisons = read_csv("results/abt_buy_table5/order_comparison.csv")
+    budget = manifest["ground_truth_pairs"]
+    first_budget_auc = {
+        (row["variant"], row["strategy"]): float(row["pyjedai_auc"])
+        for row in metrics if int(row["budget"]) == budget
+    }
+    variants = ("upstream_bilateral", "upstream_abt_neighborhood", "course_abt_neighborhood")
+    auc_gap = max(manifest["maximum_absolute_legacy_auc_delta_vs_published"].values()) * 100
+    identical = next(int(row["identical_positions"]) for row in comparisons
+                     if row["reference"] == "upstream_abt_neighborhood" and row["strategy"] == "BFS")
+    shared_gap = (first_budget_auc[variants[2], "Hybrid"] -
+                  first_budget_auc[variants[1], "Hybrid"]) * 100
 
-    # Left card: Comparison & 7 causes of divergence
-    add_card(slide, 0.65, 1.28, 6.75, 5.36, fill=CARD, border=BORDER, accent_color=BLUE, accent_side="top", accent_thickness=0.07)
-    add_text(slide, "COMPARISON WITH PAPER SEC. 7.3", 0.94, 1.50, 6.15, 0.30, size=11.5, font=MONO, bold=True, color=BLUE)
-    add_rich_bullets(
-        slide,
-        [
-            ("Compatible behavior: ", "strong Join-family BFS on Abt-Buy (D2); different best ordering on Restaurants (D1), where the paper tunes per scheduler."),
-            ("No exact-number claim: ", "qualitative trends align, but exact numerical reproduction is intentionally not claimed."),
-        ],
-        x=0.94,
-        y=1.92,
-        w=6.18,
-        h=1.78,
-        size=14.5,
-        space_after=12,
-        line_spacing=1.24,
-    )
-    add_rect(slide, 0.94, 3.84, 6.18, 0.012, RGBColor(0xE2, 0xE8, 0xF0))
-    add_text(slide, "WHY EXACT NUMBERS DIFFER (7 FACTORS)", 0.94, 4.02, 6.15, 0.28, size=10.5, font=MONO, bold=True, color=CYAN)
-
-    factors = [
-        "Input dataset versions",
-        "IDF smoothing formula",
-        "Similarity function",
-        "Tie-breaking rules",
-        "Hybrid specification",
-        "AUC integration rule",
-        "Dependency revision",
-    ]
-    # Render as neat 2-column tag list inside left card
-    for idx, fac in enumerate(factors):
-        col = idx % 2
-        row = idx // 2
-        fx = 0.94 + col * 3.12
-        fy = 4.42 + row * 0.50
-        add_card(slide, fx, fy, 2.94, 0.38, fill=ZEBRA, border=BORDER_BLUE)
-        add_text(slide, f"> {fac}", fx + 0.12, fy + 0.04, 2.72, 0.30, size=11.5, font=MONO, color=BODY, valign=MSO_ANCHOR.MIDDLE)
-
-    # Right card: Explicit Limitations
-    add_card(slide, 7.68, 1.28, 5.00, 5.36, fill=AMBER_SOFT, border=RGBColor(0xFC, 0xD3, 0x4D), accent_color=AMBER, accent_side="top", accent_thickness=0.07)
-    add_text(slide, "STUDY LIMITATIONS", 7.96, 1.50, 4.44, 0.30, size=11.5, font=MONO, bold=True, color=AMBER_DARK)
-    limits = [
-        ("3 benchmarks only", "Covers D1, D2, and Cora (mirror variant) rather than all 18 paper datasets."),
-        ("Perfect oracle verifier", "Ground-truth labels simulate error-free verification; real learned matchers introduce noise."),
-        ("No significance tests", "42 grid settings are correlated conditions, not independent random trials."),
-        ("Single-machine profiling", "Runtime and RSS measurements are bounded to one hardware/OS environment."),
-    ]
-    for idx, (head, desc) in enumerate(limits):
-        ly = 1.98 + idx * 1.12
-        add_card(slide, 7.96, ly, 4.44, 0.96, fill=CARD, border=RGBColor(0xFD, 0xE6, 0x8A))
-        add_text(slide, head, 8.16, ly + 0.10, 4.04, 0.28, size=14, font=SANS, bold=True, color=INK)
-        add_text(slide, desc, 8.16, ly + 0.40, 4.04, 0.50, size=12, font=SANS, color=MUTED, line_spacing=1.18)
-    add_notes(slide, "Be honest and precise about what did and did not reproduce. This is a replication course: documenting deviations is part of the grade.")
+    add_text(slide, f"Across 10 budgets, the bilateral replay stayed within {auc_gap:.2f} points of published AUC",
+             0.65, 1.23, 12.03, 0.38, size=16, font=SANS, color=BODY)
+    add_text(slide, f"AUC at {budget:,} comparisons",
+             0.65, 1.84, 12.03, 0.30, size=13, font=SANS, bold=True, color=INK)
+    rows = [["Scheduler", "Bilateral replay", "Reference, shared Abt", "Ours, shared Abt"]]
+    for strategy in ("BFS", "Hybrid"):
+        rows.append([strategy, *(f"{first_budget_auc[variant, strategy]:.5f}" for variant in variants)])
+    add_styled_table(
+        slide, rows, x=0.65, y=2.22, w=12.03, col_widths=[2.05, 2.85, 3.55, 3.58],
+        header_h=0.52, row_h=0.56, size=14, mono_cols=(1, 2, 3), bold_cols=(0,))
+    add_text(slide, "BFS", 0.65, 4.28, 5.60, 0.32, size=17, font=SANS, bold=True, color=BLUE)
+    add_text(slide, f"Both implementations emitted all {identical:,} pairs in the same order on shared Abt neighborhoods.",
+             0.65, 4.74, 5.60, 1.15, size=16, font=SANS, color=BODY, line_spacing=1.22)
+    add_text(slide, "Hybrid", 6.80, 4.28, 5.87, 0.32, size=17, font=SANS, bold=True, color=BLUE)
+    add_text(slide, f"Sorting the strongest edges globally changed the first round. Our first-budget AUC was {shared_gap:.2f} points higher.",
+             6.80, 4.74, 5.87, 1.15, size=16, font=SANS, color=BODY, line_spacing=1.22)
+    add_text(slide, "Source: Maciejewski et al., Table 5, and our Abt-Buy replay. Original dependency versions are unknown.",
+             0.65, 6.31, 12.03, 0.30, size=11, font=SANS, color=MUTED)
+    add_notes(slide, "Compare the published replay and the shared-neighborhood check.", slide_no=14)
 
 
 def build_slide_15(prs) -> None:

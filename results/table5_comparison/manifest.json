@@ -1,0 +1,531 @@
+{
+  "inputs": {
+    "pyjedai/src/pyjedai/datamodel.py": {
+      "git_blob": "71ee798c8139ffd702b30cf173d4d0dde4f365d0",
+      "sha256": "99bf8a45c43a26c20243c76c070baf7c16d6fe66d42823ec0bd14a1fc8c2710c"
+    },
+    "pyjedai/src/pyjedai/utils.py": {
+      "git_blob": "92dab8040edbc2af519c6cf52c5b72c92e2b73cd",
+      "sha256": "cbe46ce9b5ac4a024c1b12c4fbc04c1194b2155a815977a6af9824031d49ae2e"
+    },
+    "pyjedai/src/pyjedai/joins.py": {
+      "git_blob": "7069c4feb6c294f30c80f0ec56c0899cebff1238",
+      "sha256": "a2ec8325e6f8b53495689b85feb8e7a525aa72fd8bc3061934d48f10420a0028"
+    },
+    "pyjedai/src/pyjedai/prioritization.py": {
+      "git_blob": "9d9422ad0dd0a0cd71c3030c07f575d9f1f46dcf",
+      "sha256": "a6bdc2c8051a519fc7969331c4083744d1ccbc02f8a819d13f1c7aded493575e"
+    },
+    "pyjedai/src/pyjedai/evaluation.py": {
+      "git_blob": "5a86891a3172979ab25f3b65cfd56271696ffaa8",
+      "sha256": "a2dae4f4916f46bc67417ddc611bc4f82beaba05e75a819bb679eee6315d659a"
+    },
+    "author/grid_config/join_experiments_top_3.json": {
+      "git_blob": "d229f6a6a5a157d641b87588f37d83c37d25e67c",
+      "sha256": "8cda9c73b4ae342eae41798c5b2d2f59155a9f94e0b1e4e59c02f4801f0147fc"
+    },
+    "author/run_workflow_setup.py": {
+      "git_blob": "45faa44a584c99c4072c7912b52e3d90a63347dd",
+      "sha256": "2a2c196530a58b89fca90137fedf0c23c04625cb9ae119ef3b2fee9e179f524f"
+    },
+    "author/datasets/D1/rest1.csv": {
+      "git_blob": "0beee91f268abd7f755d57c1250da5f77913016a",
+      "sha256": "4df1eb78090fc879c5beb2c7ae115752e72774af8df49627b1a15ca2ffdbb819"
+    },
+    "author/datasets/D1/rest2.csv": {
+      "git_blob": "d2068fa901eb7b8446ccb9c9f6d07f39d3b99914",
+      "sha256": "460c36accffd6b6656fc85a056fc3d1abda105f1de64df11f33899125e610396"
+    },
+    "author/datasets/D1/gt.csv": {
+      "git_blob": "9ecd1eb1a4f5611c5a6a1ce98e7105814b651f59",
+      "sha256": "3c2338d6e2d94cf1fce20d060cce7fe8a699d6ee8fd0b1950740a9611fd4c880"
+    },
+    "author/results/PER.csv": {
+      "git_blob": "e309831bc784017fb32849bcbc5860482c7369d9",
+      "sha256": "53ee51b87a38116fd12ed4a9ccd21582a86ff410a0bea679d538b0f75b5af8a4"
+    },
+    "author/grid_config/join_experiments_top_1.json": {
+      "git_blob": "d407cf49c41d243a8798e45791b64052bf501793",
+      "sha256": "c9672a945c6809c873ac68fdb557a93be1e86fea89c4c2e43b7fd5e0b5d50469"
+    },
+    "author/grid_config/join_experiments_top_2.json": {
+      "git_blob": "866ccfd56454767db9cd81d3e46730bf4f38863f",
+      "sha256": "61f5161b9ba127d4fba96cad8eaab9f0d2161c3df23b40c5f60290f78b8e5e52"
+    },
+    "author/grid_config/join_experiments_top_4.json": {
+      "git_blob": "dab4535c800d44f8eb45caf1f1906a37c78b0b72",
+      "sha256": "41bcce6c463b468a553b9a7479bc6f82d32e4cdec4c49e389d6ed15a9f7bb2fa"
+    },
+    "author/datasets/D2/abt.csv": {
+      "git_blob": "4ec60c8f535d1beb556734d83f385e0f08b1ddd7",
+      "sha256": "81c8b52933dd259f4dc3502455bda6dade367271df85434ccd319b6002ae75a9"
+    },
+    "author/datasets/D2/buy.csv": {
+      "git_blob": "a3f9b49348d74586b2b93da5a6942a7aec3ef058",
+      "sha256": "b9ce843c196f40f46e7bb550f9393b49c2f61bd6c016426ae0628b09d4c89814"
+    },
+    "author/datasets/D2/gt.csv": {
+      "git_blob": "69c96b270b37174c9af9e1e18d245944f16fc65f",
+      "sha256": "c922ba366523a6942cba134eac9675deea4defeb85d629d3556063b84d062c6c"
+    },
+    "author/datasets/D4/dblp.csv": {
+      "git_blob": "0858554a3ce1a4cc4df03b5857f8af50e367ea94",
+      "sha256": "f596737a61b7a356c300b4e2c23777aa5cbf6e770814b4d35df9546bf2693e1e"
+    },
+    "author/datasets/D4/acm.csv": {
+      "git_blob": "00b3be6d221f97509c0340c333ee7f170c6a44f9",
+      "sha256": "99c3819320b534e55443a771a5e41ec220f28235c6864aad27fc799de0d17080"
+    },
+    "author/datasets/D4/gt.csv": {
+      "git_blob": "1fa0b27aa97fa4354f7373dab376f67a94c59aaa",
+      "sha256": "79ce215671d79cbe2c28151add52592f2f30abee0686cc1e9cff011f88a641c0"
+    }
+  },
+  "runs": [
+    {
+      "benchmark": "D1",
+      "workflow": "ec",
+      "parser_mode": "author parser",
+      "environment": {
+        "python": "3.12.16",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "scipy": "1.15.2",
+        "numpy": "2.4.6",
+        "networkx": "3.4.2"
+      },
+      "configuration": {
+        "weighting_scheme": "tfidf",
+        "tokenizer": "word_tokenizer",
+        "qgram": 1,
+        "similarity_function": "cosine",
+        "number_of_nearest_neighbors": 10,
+        "indexing": "reverse"
+      },
+      "attributes": {
+        "left": [
+          "id",
+          "http://www.okkam.org/ontology_restaurant1.owl#name",
+          "http://www.okkam.org/ontology_restaurant1.owl#phone_number",
+          "http://www.okkam.org/ontology_restaurant1.owl#street",
+          "aggregate value"
+        ],
+        "right": [
+          "id",
+          "http://www.okkam.org/ontology_restaurant2.owl#name",
+          "http://www.okkam.org/ontology_restaurant2.owl#phone_number",
+          "http://www.okkam.org/ontology_restaurant2.owl#street",
+          "aggregate value"
+        ]
+      },
+      "ground_truth_pairs": 89,
+      "candidates": {
+        "inorder": 0,
+        "reverse": 3390,
+        "union": 3390,
+        "overlap": 0,
+        "maximum_shared_score_difference": 0.0,
+        "true_candidates": 89,
+        "candidate_recall": 1.0,
+        "canonical_ordered_graph_sha256": "31fdf0adfe7bb633f6ddf69fb74db454d308f256b6047c63a3ae1a96f75647ec"
+      }
+    },
+    {
+      "benchmark": "D1",
+      "workflow": "bfs-hybrid",
+      "parser_mode": "author parser",
+      "environment": {
+        "python": "3.12.16",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "scipy": "1.15.2",
+        "numpy": "2.4.6",
+        "networkx": "3.4.2"
+      },
+      "configuration": {
+        "weighting_scheme": "tfidf",
+        "tokenizer": "char_tokenizer",
+        "qgram": 5,
+        "similarity_function": "sqeuclidean",
+        "number_of_nearest_neighbors": 5,
+        "indexing": "bilateral"
+      },
+      "attributes": {
+        "left": [
+          "id",
+          "http://www.okkam.org/ontology_restaurant1.owl#name",
+          "http://www.okkam.org/ontology_restaurant1.owl#phone_number",
+          "http://www.okkam.org/ontology_restaurant1.owl#street",
+          "aggregate value"
+        ],
+        "right": [
+          "id",
+          "http://www.okkam.org/ontology_restaurant2.owl#name",
+          "http://www.okkam.org/ontology_restaurant2.owl#phone_number",
+          "http://www.okkam.org/ontology_restaurant2.owl#street",
+          "aggregate value"
+        ]
+      },
+      "ground_truth_pairs": 89,
+      "candidates": {
+        "inorder": 11280,
+        "reverse": 1695,
+        "union": 11967,
+        "overlap": 1008,
+        "maximum_shared_score_difference": 1.2212453270876722e-15,
+        "true_candidates": 89,
+        "candidate_recall": 1.0,
+        "canonical_ordered_graph_sha256": "9e3ca56d6a09990ba0ae585e6f65d9f5f7b0fd81a8ec47d131a5d69c98aef5bf"
+      }
+    },
+    {
+      "benchmark": "D1",
+      "workflow": "dfs",
+      "parser_mode": "author parser",
+      "environment": {
+        "python": "3.12.16",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "scipy": "1.15.2",
+        "numpy": "2.4.6",
+        "networkx": "3.4.2"
+      },
+      "configuration": {
+        "weighting_scheme": "tfidf",
+        "tokenizer": "word_tokenizer",
+        "qgram": 1,
+        "similarity_function": "cosine",
+        "number_of_nearest_neighbors": 1,
+        "indexing": "bilateral"
+      },
+      "attributes": {
+        "left": [
+          "id",
+          "http://www.okkam.org/ontology_restaurant1.owl#name",
+          "http://www.okkam.org/ontology_restaurant1.owl#phone_number",
+          "http://www.okkam.org/ontology_restaurant1.owl#street",
+          "aggregate value"
+        ],
+        "right": [
+          "id",
+          "http://www.okkam.org/ontology_restaurant2.owl#name",
+          "http://www.okkam.org/ontology_restaurant2.owl#phone_number",
+          "http://www.okkam.org/ontology_restaurant2.owl#street",
+          "aggregate value"
+        ]
+      },
+      "ground_truth_pairs": 89,
+      "candidates": {
+        "inorder": 2256,
+        "reverse": 339,
+        "union": 2364,
+        "overlap": 231,
+        "maximum_shared_score_difference": 3.3306690738754696e-16,
+        "true_candidates": 89,
+        "candidate_recall": 1.0,
+        "canonical_ordered_graph_sha256": "a7e7442d03534aa6a03e57fdf853556844afc64bdb32536fdd929a0ec89c4c85"
+      }
+    },
+    {
+      "benchmark": "D2",
+      "workflow": "ec",
+      "parser_mode": "author parser",
+      "environment": {
+        "python": "3.12.16",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "scipy": "1.15.2",
+        "numpy": "2.4.6",
+        "networkx": "3.4.2"
+      },
+      "configuration": {
+        "weighting_scheme": "tfidf",
+        "tokenizer": "word_tokenizer",
+        "qgram": 1,
+        "similarity_function": "cosine",
+        "number_of_nearest_neighbors": 10,
+        "indexing": "reverse"
+      },
+      "attributes": {
+        "left": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "aggregate value"
+        ],
+        "right": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "aggregate value"
+        ]
+      },
+      "ground_truth_pairs": 1076,
+      "candidates": {
+        "inorder": 0,
+        "reverse": 10760,
+        "union": 10760,
+        "overlap": 0,
+        "maximum_shared_score_difference": 0.0,
+        "true_candidates": 1043,
+        "candidate_recall": 0.9693308550185874,
+        "canonical_ordered_graph_sha256": "d6d93253b7bb0c2797da88ac865116229ef5971877d1eea95108ee1df9cbac16"
+      }
+    },
+    {
+      "benchmark": "D2",
+      "workflow": "bfs-hybrid",
+      "parser_mode": "author parser",
+      "environment": {
+        "python": "3.12.16",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "scipy": "1.15.2",
+        "numpy": "2.4.6",
+        "networkx": "3.4.2"
+      },
+      "configuration": {
+        "weighting_scheme": "tfidf",
+        "tokenizer": "char_tokenizer",
+        "qgram": 5,
+        "similarity_function": "sqeuclidean",
+        "number_of_nearest_neighbors": 5,
+        "indexing": "bilateral"
+      },
+      "attributes": {
+        "left": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "aggregate value"
+        ],
+        "right": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "aggregate value"
+        ]
+      },
+      "ground_truth_pairs": 1076,
+      "candidates": {
+        "inorder": 5380,
+        "reverse": 5380,
+        "union": 7371,
+        "overlap": 3389,
+        "maximum_shared_score_difference": 2.1094237467877974e-15,
+        "true_candidates": 1053,
+        "candidate_recall": 0.9786245353159851,
+        "canonical_ordered_graph_sha256": "30545f7746b8e5063fa489016fa7b870592e637864c76ec1b47166fa7d2a3bd6"
+      }
+    },
+    {
+      "benchmark": "D2",
+      "workflow": "dfs",
+      "parser_mode": "author parser",
+      "environment": {
+        "python": "3.12.16",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "scipy": "1.15.2",
+        "numpy": "2.4.6",
+        "networkx": "3.4.2"
+      },
+      "configuration": {
+        "weighting_scheme": "tfidf",
+        "tokenizer": "word_tokenizer",
+        "qgram": 1,
+        "similarity_function": "cosine",
+        "number_of_nearest_neighbors": 1,
+        "indexing": "bilateral"
+      },
+      "attributes": {
+        "left": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "aggregate value"
+        ],
+        "right": [
+          "id",
+          "name",
+          "description",
+          "price",
+          "aggregate value"
+        ]
+      },
+      "ground_truth_pairs": 1076,
+      "candidates": {
+        "inorder": 1076,
+        "reverse": 1076,
+        "union": 1412,
+        "overlap": 740,
+        "maximum_shared_score_difference": 3.3306690738754696e-16,
+        "true_candidates": 898,
+        "candidate_recall": 0.8345724907063197,
+        "canonical_ordered_graph_sha256": "6f56026432bcd7145dc39fb5ae98f7241bf5441d90f5209820b3a7785082e8d9"
+      }
+    },
+    {
+      "benchmark": "D4",
+      "workflow": "ec",
+      "parser_mode": "percent delimiter, literal double quotes",
+      "environment": {
+        "python": "3.12.16",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "scipy": "1.15.2",
+        "numpy": "2.4.6",
+        "networkx": "3.4.2"
+      },
+      "configuration": {
+        "weighting_scheme": "tfidf",
+        "tokenizer": "word_tokenizer",
+        "qgram": 1,
+        "similarity_function": "cosine",
+        "number_of_nearest_neighbors": 10,
+        "indexing": "reverse"
+      },
+      "attributes": {
+        "left": [
+          "id",
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "aggregate value"
+        ],
+        "right": [
+          "id",
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "aggregate value"
+        ]
+      },
+      "ground_truth_pairs": 2224,
+      "candidates": {
+        "inorder": 0,
+        "reverse": 26160,
+        "union": 26160,
+        "overlap": 0,
+        "maximum_shared_score_difference": 0.0,
+        "true_candidates": 2224,
+        "candidate_recall": 1.0,
+        "canonical_ordered_graph_sha256": "e8441094a4c2f5205c23f1c190766c0a0d4408502d15223033ed8c9a91392de4"
+      }
+    },
+    {
+      "benchmark": "D4",
+      "workflow": "bfs-hybrid",
+      "parser_mode": "percent delimiter, literal double quotes",
+      "environment": {
+        "python": "3.12.16",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "scipy": "1.15.2",
+        "numpy": "2.4.6",
+        "networkx": "3.4.2"
+      },
+      "configuration": {
+        "weighting_scheme": "tfidf",
+        "tokenizer": "char_tokenizer",
+        "qgram": 5,
+        "similarity_function": "sqeuclidean",
+        "number_of_nearest_neighbors": 5,
+        "indexing": "bilateral"
+      },
+      "attributes": {
+        "left": [
+          "id",
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "aggregate value"
+        ],
+        "right": [
+          "id",
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "aggregate value"
+        ]
+      },
+      "ground_truth_pairs": 2224,
+      "candidates": {
+        "inorder": 11470,
+        "reverse": 13080,
+        "union": 17061,
+        "overlap": 7489,
+        "maximum_shared_score_difference": 6.106226635438361e-15,
+        "true_candidates": 2224,
+        "candidate_recall": 1.0,
+        "canonical_ordered_graph_sha256": "28c84206e74a6a2c9a42f45d2d8e5d01dfb28b2aa8576db09023e23efe032d92"
+      }
+    },
+    {
+      "benchmark": "D4",
+      "workflow": "dfs",
+      "parser_mode": "percent delimiter, literal double quotes",
+      "environment": {
+        "python": "3.12.16",
+        "pandas": "2.2.3",
+        "scikit_learn": "1.6.1",
+        "scipy": "1.15.2",
+        "numpy": "2.4.6",
+        "networkx": "3.4.2"
+      },
+      "configuration": {
+        "weighting_scheme": "tfidf",
+        "tokenizer": "word_tokenizer",
+        "qgram": 1,
+        "similarity_function": "cosine",
+        "number_of_nearest_neighbors": 1,
+        "indexing": "bilateral"
+      },
+      "attributes": {
+        "left": [
+          "id",
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "aggregate value"
+        ],
+        "right": [
+          "id",
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "aggregate value"
+        ]
+      },
+      "ground_truth_pairs": 2224,
+      "candidates": {
+        "inorder": 2294,
+        "reverse": 2616,
+        "union": 2715,
+        "overlap": 2195,
+        "maximum_shared_score_difference": 9.992007221626409e-16,
+        "true_candidates": 2218,
+        "candidate_recall": 0.9973021582733813,
+        "canonical_ordered_graph_sha256": "8a4957c8434da86b8ae5c1511bf92fe6ba5959c459224fcf3313738e70a406f1"
+      }
+    }
+  ],
+  "author_commit": "09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd",
+  "pyjedai_commit": "eb446095f921af3207bbefd570cc65e818194419",
+  "course_module_sha256": {
+    "candidates.py": "ad7d7ca13c5160228947b60a8d99139a30147a4a0ab630cbc40211b75319586e",
+    "evaluation.py": "81f43f68ba588e19ed2cd8753357976712a5310240f050af947532218e60f80d",
+    "scheduling.py": "00a0988b272339d16d5c6a91398b46dd319dd8823244f4116ca41dc7b8c90062"
+  }
+}

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from run import AUTHOR_COMMIT, PYJEDAI_COMMIT
+from run import AUTHOR_COMMIT, DATASETS, PYJEDAI_COMMIT
 
 
 def get(endpoint, *arguments):
@@ -20,10 +20,10 @@ def main():
     args = parser.parse_args()
     args.destination.mkdir(parents=True, exist_ok=True)
     sources = (
-        ("author", "JacobMaciejewski/PER-Design-Space-Exploration", AUTHOR_COMMIT, (
-            "datasets/D2/abt.csv", "datasets/D2/buy.csv", "datasets/D2/gt.csv",
-            "grid_config/join_experiments_top_1.json", "grid_config/join_experiments_top_2.json",
-            "results/PER.csv", "run_workflow_setup.py")),
+        ("author", "JacobMaciejewski/PER-Design-Space-Exploration", AUTHOR_COMMIT,
+         tuple(f"datasets/{key}/{name}.csv" for key, (names, _) in DATASETS.items() for name in names)
+         + tuple(f"grid_config/join_experiments_top_{i}.json" for i in range(1, 5))
+         + ("results/PER.csv", "run_workflow_setup.py")),
         ("pyjedai", "AI-team-UoA/pyJedAI", PYJEDAI_COMMIT, tuple(
             f"src/pyjedai/{name}.py" for name in
             ("datamodel", "utils", "joins", "prioritization", "evaluation"))),

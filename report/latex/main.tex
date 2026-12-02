@@ -1,0 +1,41 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx,amsmath,booktabs,longtable,array}
+\usepackage{hyperref}
+
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\setmonofont{lmmono10-regular.otf}
+\hypersetup{
+  pdftitle={Progressive Entity Matching: A Focused Replication},
+  pdfsubject={DSC-5003 Track 2 technical report},
+  hidelinks
+}
+\urlstyle{same}
+\setcounter{secnumdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\newlength{\ReportTableWidth}
+\newcommand{\ReportNote}[1]{\par\smallskip{\small #1\par}\smallskip}
+\newcommand{\ReportReference}[1]{%
+  \par{\raggedright\hangindent=0.5in\hangafter=1\relax
+    \def\UrlBigBreaks{\do\/}%
+    #1\par}%
+}
+\newcommand{\ReportKeepTableWithHeading}{%
+  \par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax<9\baselineskip
+    \newpage
+  \fi
+}
+\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\input{content}
+\end{document}

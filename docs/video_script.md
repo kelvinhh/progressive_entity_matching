@@ -12,7 +12,7 @@ The course introduction (page 7) specifies an **8–10 minute** screencast on th
 | 5:10–6:40 | Tao Shen | Baseline results and the 42-setting sweep |
 | 6:40–9:00 | Yihui Li | Runtime, Abt–Buy Table 5 replay, and conclusions |
 
-Keep the results visible as they are explained. On slide 14, distinguish the authors' bilateral workflow from the comparison on shared Abt neighborhoods. Use the recorded AUC values on the slide and the [experiment notes](../results/abt_buy_table5/README.md) if anyone asks about the metric or historical environment.
+Keep the results visible as they are explained. On slide 14, distinguish the published workflow replay from the comparison on shared candidates. The [experiment notes](../results/table5_comparison/README.md) describe the metric and data limitations.
 
 For the implementation section, prepare the [scheduler source](../src/pem/scheduling.py) and the existing test command if you want to show code or a verification run alongside the slides. Time the complete recording, including screen changes, before exporting.
 

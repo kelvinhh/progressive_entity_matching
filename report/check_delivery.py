@@ -27,11 +27,19 @@ def normalized(text):
 def main():
     pdf = HERE / "DSC5003-report.pdf"
     reader = PdfReader(pdf)
-    text = "\n".join(page.extract_text() or "" for page in reader.pages)
-    canonical = normalized(text)
     document = json.loads((HERE / "report.json").read_text())
     ledger = json.loads((HERE / "evidence_registry.json").read_text())
     layout = json.loads((HERE / "layout_validation.json").read_text())
+    pages = []
+    for number, page in enumerate(reader.pages, start=1):
+        text = page.extract_text() or ""
+        if layout["renderer"].startswith("LaTeX"):
+            lines = text.splitlines()
+            if lines and lines[-1] == str(number):
+                lines.pop()
+            text = "\n".join(lines)
+        pages.append(text)
+    canonical = normalized("\n".join(pages))
     if layout["overflow_warnings"] or layout["pages"] != len(reader.pages):
         raise AssertionError("PDF layout warnings or page-count mismatch")
     tested_cells = 0

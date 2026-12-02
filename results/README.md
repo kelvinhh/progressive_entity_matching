@@ -17,6 +17,7 @@ Additional completed outputs:
 - [Stage-two analysis](stage2_analysis.md): all-grid sensitivity, diagnostic cases, measured resources, and limitations.
 - [Parameter sweep](sweep_metrics.csv): 1,680 metric rows from 42 settings, with [provenance](sweep_manifest.json).
 - [Resource trials](resource_measurements.csv): 75 measured fresh-process jobs, plus [summary](resource_summary.csv) and [protocol/environment](resource_manifest.json).
+- [Three-dataset Table 5 replay](table5_comparison/README.md): all four Join schedulers, 120 measured rows, and shared-candidate alignment.
 - [Abt–Buy Table 5 comparison](abt_buy_table5/README.md): independent replay against the published Join results, plus a shared-candidate BFS and Hybrid audit.
 - [Figures](figures/): four plots, each exported to PNG, SVG, and PDF; [plotting metadata](figures/metadata.json) records software and input hashes.
 - [Fresh-environment check](reproduction_verification.json): baseline quality reproduction using cached pinned data, with explicit verification limits.

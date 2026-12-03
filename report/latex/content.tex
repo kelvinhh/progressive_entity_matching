@@ -4,7 +4,7 @@
 
 \ReportSubtitle{DSC-5003 · Technical report}
 
-\ReportAuthors{\mbox{PAN Haonian (60029039)}\quad \mbox{WANG Yashi (60926887)}\quad \mbox{LIN Zhijian (60506371)}\quad \mbox{SHEN Tao (60797526)}\quad \mbox{LI Yihui (60451042)}}
+\ReportAuthors{\mbox{PAN Haonian (60029039)}\quad \mbox{WANG Yashi (60926887)}\quad \mbox{LIN Zhijian (60506371)}\quad \mbox{LI Yihui (60451042)}\quad \mbox{SHEN Tao (60797526)}}
 
 \begin{ReportAbstract}{Abstract}
 
@@ -425,8 +425,8 @@ Replication repository: \url{https://github.com/kelvinhh/progressive_entity_matc
 PAN Haonian & 60029039 & Mathematics \\
 WANG Yashi & 60926887 & Network Engineering \\
 LIN Zhijian & 60506371 & Electronic Business \\
-SHEN Tao & 60797526 & Computer Science \\
 LI Yihui & 60451042 & Mathematics and Applied Mathematics \\
+SHEN Tao & 60797526 & Computer Science \\
 \end{longtable}
 \endgroup
 
@@ -443,11 +443,11 @@ LI Yihui & 60451042 & Mathematics and Applied Mathematics \\
 \endhead
 \bottomrule
 \endlastfoot
-PAN Haonian & Core pipeline implementation: CSV loading and normalization, sparse character n-gram TF-IDF cosine candidate generation and weighting, and the corresponding correctness tests. \\
-WANG Yashi & Core algorithm implementation: EC, BFS, DFS, and Hybrid scheduling strategies, evaluation metrics and recall curves, and the scheduling/evaluation test suite. \\
-LIN Zhijian & Benchmark data acquisition and preparation: checksum-pinned dataset conversion scripts and configurations, plus reference verification and the executable component audit against the pinned pyJedAI library. \\
-SHEN Tao & Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures. \\
-LI Yihui & Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation. \\
+PAN Haonian & System architecture and candidate-generation pipeline: protocol design, CSV ingestion and text normalization (src/pem/data.py), sparse character n-gram TF-IDF cosine top-k join (src/pem/candidates.py), linkage/deduplication support, and unit tests. \\
+WANG Yashi & Core scheduling and evaluation algorithms: independent implementation of EC, BFS, DFS, and Hybrid schedulers (src/pem/scheduling.py), fixed-budget progressive recall and pyJedAI-compatible AUC evaluators (src/pem/evaluation.py), and the core correctness test suite (tests/test\_core.py). \\
+LIN Zhijian & Benchmark pipeline and reference component audit: checksum-pinned dataset acquisition and conversion (scripts/prepare\_benchmarks.py, configs/benchmark\_sources.json), reference verification (scripts/verify\_reference.py), and executable component audit against pinned pyJedAI (scripts/audit\_reference.py). \\
+LI Yihui & Experimental evaluation and Table 5 workflow replay: experiment runner (scripts/run\_experiment.py), 42-setting parameter sensitivity sweep (scripts/run\_sweep.py), three-dataset Table 5 Join workflow replay and alignment analysis (results/table5\_comparison/), result summarization, and effectiveness figures (scripts/plot\_results.py). \\
+SHEN Tao & Resource profiling and reproducibility checks: isolated subprocess runtime/RSS benchmarking (scripts/benchmark\_resources.py), clean-environment reproduction verification (scripts/verify\_reproduction.py), and provenance/delivery checks (src/pem/provenance.py, report/check\_delivery.py). \\
 \end{longtable}
 \endgroup
 

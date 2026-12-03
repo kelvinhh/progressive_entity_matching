@@ -1,0 +1,307 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1052" width="1180" height="1052" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#166534"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#71717A"/>
+    </marker>
+    <marker id="arrow-crimson" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+    </marker>
+    <style>
+      .title { font: 700 18px "Georgia", "Cambria", serif; fill: #111111; }
+      .subtitle { font: 400 12px "Arial", "Helvetica Neue", sans-serif; fill: #52525B; }
+      .col-hdr { font: 700 13.5px "Arial", "Helvetica Neue", sans-serif; fill: #111111; }
+      .col-sub { font: 400 11px "Arial", "Helvetica Neue", sans-serif; fill: #52525B; }
+      .stage-num { font: 700 17px "Arial", "Helvetica Neue", sans-serif; }
+      .stage-lbl { font: 700 10px "Arial", "Helvetica Neue", sans-serif; letter-spacing: 0.4px; }
+      .card-title { font: 700 13px "Arial", "Helvetica Neue", sans-serif; }
+      .card-sub { font: 400 10.5px "Menlo", "Consolas", monospace; fill: #52525B; }
+      .card-body { font: 400 11.5px "Arial", "Helvetica Neue", sans-serif; fill: #1F2328; }
+      .legend { font: 400 11px "Arial", "Helvetica Neue", sans-serif; fill: #52525B; }
+    </style>
+  </defs>
+
+  <!-- Crisp white canvas (legible in both GitHub light and dark themes) -->
+  <rect x="0" y="0" width="1180" height="1052" rx="8" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1"/>
+  <rect x="0" y="0" width="1180" height="4" rx="2" fill="#991B1B"/>
+
+  <!-- Header -->
+  <text x="20" y="34" class="title">End-to-End Workflow Comparison &amp; Module-Level Differences</text>
+  <text x="20" y="54" class="subtitle">Aligned 1-to-1 across six stages: SIGMOD 2025 paper / pinned pyJedAI (eb446095) vs. this independent stdlib replication</text>
+  <line x1="20" y1="66" x2="1160" y2="66" stroke="#E4E4E7" stroke-width="1"/>
+
+  <!-- Column headers -->
+  <rect x="102" y="78" width="336" height="42" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <rect x="102" y="78" width="336" height="3" rx="1.5" fill="#475569"/>
+  <text x="114" y="98" class="col-hdr">1. Original Paper &amp; Authors' Repo</text>
+  <text x="114" y="113" class="col-sub">PER-Design-Space-Exploration / pyJedAI</text>
+
+  <rect x="460" y="78" width="336" height="42" rx="4" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1"/>
+  <rect x="460" y="78" width="336" height="3" rx="1.5" fill="#166534"/>
+  <text x="472" y="98" class="col-hdr">2. This Replication</text>
+  <text x="472" y="113" class="col-sub">progressive_entity_matching (Python Stdlib)</text>
+
+  <rect x="824" y="78" width="336" height="42" rx="4" fill="#FAFAF9" stroke="#D6D3D1" stroke-width="1"/>
+  <rect x="824" y="78" width="336" height="3" rx="1.5" fill="#991B1B"/>
+  <text x="836" y="98" class="col-hdr">3. Module-Level Differences &amp; Impact</text>
+  <text x="836" y="113" class="col-sub">Aligned per stage (crimson = core algorithmic split)</text>
+
+  <!-- Stage 1 -->
+  <rect x="20" y="136" width="68" height="124" rx="4" fill="#F7F7F5" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="54" y="194" text-anchor="middle" class="stage-num" fill="#3F3F46">01</text>
+  <text x="54" y="211" text-anchor="middle" class="stage-lbl" fill="#3F3F46">STAGE 1</text>
+  <rect x="102" y="136" width="336" height="124" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+  <rect x="102" y="136" width="4" height="124" rx="2" fill="#64748B"/>
+  <text x="116" y="159" class="card-title" fill="#111111">Data Ingestion &amp; Schema</text>
+  <text x="116" y="176" class="card-sub">run_workflow_setup.py · pyJedAI Data</text>
+  <line x1="116" y1="185" x2="426" y2="185" stroke="#CBD5E1" stroke-width="0.8"/>
+  <circle cx="120" cy="200" r="2.1" fill="#64748B"/>
+  <text x="129" y="204" class="card-body">18 datasets (10 CCER linkage + 8 DER dedup)</text>
+  <circle cx="120" cy="220" r="2.1" fill="#64748B"/>
+  <text x="129" y="224" class="card-body">D1/D2 repo CSVs add &#x27;aggregate value&#x27; column</text>
+  <circle cx="120" cy="240" r="2.1" fill="#64748B"/>
+  <text x="129" y="244" class="card-body">Default passes all cols via columns.tolist()</text>
+  <line x1="440" y1="198" x2="458" y2="198" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <rect x="460" y="136" width="336" height="124" rx="4" fill="#F8FEFA" stroke="#BBF7D0" stroke-width="1.0"/>
+  <rect x="460" y="136" width="4" height="124" rx="2" fill="#166534"/>
+  <text x="474" y="159" class="card-title" fill="#111111">Pinned Ingestion &amp; Normalization</text>
+  <text x="474" y="176" class="card-sub">prepare_benchmarks.py · pem/data.py</text>
+  <line x1="474" y1="185" x2="784" y2="185" stroke="#BBF7D0" stroke-width="0.8"/>
+  <circle cx="478" cy="200" r="2.1" fill="#166534"/>
+  <text x="487" y="204" class="card-body">3 benchmarks: D1, D2, and Cora mirror variant</text>
+  <circle cx="478" cy="220" r="2.1" fill="#166534"/>
+  <text x="487" y="224" class="card-body">SHA-256 &amp; Git blob checks on pinned pyJedAI</text>
+  <circle cx="478" cy="240" r="2.1" fill="#166534"/>
+  <text x="487" y="244" class="card-body">Explicitly drops id/label; NFKC + casefold</text>
+  <line x1="798" y1="198" x2="819" y2="198" stroke="#71717A" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-muted)"/>
+  <rect x="824" y="136" width="336" height="124" rx="4" fill="#FAFAF9" stroke="#D6D3D1" stroke-width="1.0"/>
+  <rect x="824" y="136" width="4" height="124" rx="2" fill="#52525B"/>
+  <text x="838" y="159" class="card-title" fill="#111111">Scope &amp; Input Byte Differences</text>
+  <text x="838" y="176" class="card-sub">3 / 18 benchmarks · explicit variant label</text>
+  <line x1="838" y1="185" x2="1148" y2="185" stroke="#D6D3D1" stroke-width="0.8"/>
+  <circle cx="842" cy="200" r="2.1" fill="#52525B"/>
+  <text x="851" y="204" class="card-body">Cora: 1,879 / 62,891 vs paper 1,878 / 62,892</text>
+  <circle cx="842" cy="220" r="2.1" fill="#52525B"/>
+  <text x="851" y="224" class="card-body">Original D1/D2 CSVs ~2x larger (agg col)</text>
+  <circle cx="842" cy="240" r="2.1" fill="#52525B"/>
+  <text x="851" y="244" class="card-body">Raw data stays out of Git; rebuilt by script</text>
+  <line x1="270" y1="262" x2="270" y2="279" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <line x1="628" y1="262" x2="628" y2="279" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <!-- Stage 2 -->
+  <rect x="20" y="284" width="68" height="124" rx="4" fill="#F7F7F5" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="54" y="342" text-anchor="middle" class="stage-num" fill="#3F3F46">02</text>
+  <text x="54" y="359" text-anchor="middle" class="stage-lbl" fill="#3F3F46">STAGE 2</text>
+  <rect x="102" y="284" width="336" height="124" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+  <rect x="102" y="284" width="4" height="124" rx="2" fill="#64748B"/>
+  <text x="116" y="307" class="card-title" fill="#111111">Filtering &amp; Candidate Generation</text>
+  <text x="116" y="324" class="card-sub">4 Design-Space Families + 4 SOTA · PETopKJoin</text>
+  <line x1="116" y1="333" x2="426" y2="333" stroke="#CBD5E1" stroke-width="0.8"/>
+  <circle cx="120" cy="348" r="2.1" fill="#64748B"/>
+  <text x="129" y="352" class="card-body">Covers NN (FAISS), Join, Blocking, Sorting + SOTA</text>
+  <circle cx="120" cy="368" r="2.1" fill="#64748B"/>
+  <text x="129" y="372" class="card-body">PETopKJoin indexes single chars (0-score pairs)</text>
+  <circle cx="120" cy="388" r="2.1" fill="#64748B"/>
+  <text x="129" y="392" class="card-body">Boundary ties can exceed k; linkage-only API</text>
+  <line x1="440" y1="346" x2="458" y2="346" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <rect x="460" y="284" width="336" height="124" rx="4" fill="#F8FEFA" stroke="#BBF7D0" stroke-width="1.0"/>
+  <rect x="460" y="284" width="4" height="124" rx="2" fill="#166534"/>
+  <text x="474" y="307" class="card-title" fill="#111111">Controlled Sparse Top-k Join</text>
+  <text x="474" y="324" class="card-sub">src/pem/candidates.py (Join family only)</text>
+  <line x1="474" y1="333" x2="784" y2="333" stroke="#BBF7D0" stroke-width="0.8"/>
+  <circle cx="478" cy="348" r="2.1" fill="#166534"/>
+  <text x="487" y="352" class="card-body">Stdlib inverted index over full char n-grams</text>
+  <circle cx="478" cy="368" r="2.1" fill="#166534"/>
+  <text x="487" y="372" class="card-body">Emits positive-overlap pairs only; strict &lt;= k</text>
+  <circle cx="478" cy="388" r="2.1" fill="#166534"/>
+  <text x="487" y="392" class="card-body">Supports linkage (L/R/both) &amp; native dedup</text>
+  <line x1="798" y1="346" x2="819" y2="346" stroke="#71717A" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-muted)"/>
+  <rect x="824" y="284" width="336" height="124" rx="4" fill="#FAFAF9" stroke="#D6D3D1" stroke-width="1.0"/>
+  <rect x="824" y="284" width="4" height="124" rx="2" fill="#52525B"/>
+  <text x="838" y="307" class="card-title" fill="#111111">Narrower Scope &amp; Cleaner Join Rules</text>
+  <text x="838" y="324" class="card-sub">Join family only · no neural / SOTA baselines</text>
+  <line x1="838" y1="333" x2="1148" y2="333" stroke="#D6D3D1" stroke-width="0.8"/>
+  <circle cx="842" cy="348" r="2.1" fill="#52525B"/>
+  <text x="851" y="352" class="card-body">Full n-gram index prevents 0-score candidates</text>
+  <circle cx="842" cy="368" r="2.1" fill="#52525B"/>
+  <text x="851" y="372" class="card-body">Deterministic (-score, target_id) top-k cutoff</text>
+  <circle cx="842" cy="388" r="2.1" fill="#52525B"/>
+  <text x="851" y="392" class="card-body">Single-source dedup drops self-pairs natively</text>
+  <line x1="270" y1="410" x2="270" y2="427" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <line x1="628" y1="410" x2="628" y2="427" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <!-- Stage 3 -->
+  <rect x="20" y="432" width="68" height="124" rx="4" fill="#F7F7F5" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="54" y="490" text-anchor="middle" class="stage-num" fill="#3F3F46">03</text>
+  <text x="54" y="507" text-anchor="middle" class="stage-lbl" fill="#3F3F46">STAGE 3</text>
+  <rect x="102" y="432" width="336" height="124" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+  <rect x="102" y="432" width="4" height="124" rx="2" fill="#64748B"/>
+  <text x="116" y="455" class="card-title" fill="#111111">Weighting &amp; Similarity</text>
+  <text x="116" y="472" class="card-sub">Paper Sec. 5.2 · 270 Join Configs (sklearn)</text>
+  <line x1="116" y1="481" x2="426" y2="481" stroke="#CBD5E1" stroke-width="0.8"/>
+  <circle cx="120" cy="496" r="2.1" fill="#64748B"/>
+  <text x="129" y="500" class="card-body">Weights: BW, max-norm TF, sklearn TF-IDF</text>
+  <circle cx="120" cy="516" r="2.1" fill="#64748B"/>
+  <text x="129" y="520" class="card-body">Word 1–2 / char 3–5 grams; cosine &amp; Euclidean</text>
+  <circle cx="120" cy="536" r="2.1" fill="#64748B"/>
+  <text x="129" y="540" class="card-body">Each scheduler tuned with its own front-end</text>
+  <line x1="440" y1="494" x2="458" y2="494" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <rect x="460" y="432" width="336" height="124" rx="4" fill="#F8FEFA" stroke="#BBF7D0" stroke-width="1.0"/>
+  <rect x="460" y="432" width="4" height="124" rx="2" fill="#166534"/>
+  <text x="474" y="455" class="card-title" fill="#111111">Fixed Smoothed TF-IDF Cosine</text>
+  <text x="474" y="472" class="card-sub">src/pem/candidates.py (vectorize)</text>
+  <line x1="474" y1="481" x2="784" y2="481" stroke="#BBF7D0" stroke-width="0.8"/>
+  <circle cx="478" cy="496" r="2.1" fill="#166534"/>
+  <text x="487" y="500" class="card-body">Joint-corpus smoothed IDF + L2-norm cosine</text>
+  <circle cx="478" cy="516" r="2.1" fill="#166534"/>
+  <text x="487" y="520" class="card-body">42-setting grid: char 3/5-grams, k in {1,5,10}</text>
+  <circle cx="478" cy="536" r="2.1" fill="#166534"/>
+  <text x="487" y="540" class="card-body">All 4 schedulers share one frozen candidate graph</text>
+  <line x1="798" y1="494" x2="819" y2="494" stroke="#71717A" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-muted)"/>
+  <rect x="824" y="432" width="336" height="124" rx="4" fill="#FAFAF9" stroke="#D6D3D1" stroke-width="1.0"/>
+  <rect x="824" y="432" width="4" height="124" rx="2" fill="#52525B"/>
+  <text x="838" y="455" class="card-title" fill="#111111">Controlled Ablation vs. Joint Tuning</text>
+  <text x="838" y="472" class="card-sub">Isolates ordering from upstream front-end</text>
+  <line x1="838" y1="481" x2="1148" y2="481" stroke="#D6D3D1" stroke-width="0.8"/>
+  <circle cx="842" cy="496" r="2.1" fill="#52525B"/>
+  <text x="851" y="500" class="card-body">Omits word n-grams, BW/TF, and sqeuclidean</text>
+  <circle cx="842" cy="516" r="2.1" fill="#52525B"/>
+  <text x="851" y="520" class="card-body">Frozen graph removes front-end confounds</text>
+  <circle cx="842" cy="536" r="2.1" fill="#52525B"/>
+  <text x="851" y="540" class="card-body">Table 5 replay tests authors&#x27; own front-end</text>
+  <line x1="270" y1="558" x2="270" y2="575" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <line x1="628" y1="558" x2="628" y2="575" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <!-- Stage 4 -->
+  <rect x="20" y="580" width="68" height="124" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1"/>
+  <text x="54" y="638" text-anchor="middle" class="stage-num" fill="#991B1B">04</text>
+  <text x="54" y="655" text-anchor="middle" class="stage-lbl" fill="#991B1B">STAGE 4</text>
+  <rect x="102" y="580" width="336" height="124" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+  <rect x="102" y="580" width="4" height="124" rx="2" fill="#64748B"/>
+  <text x="116" y="603" class="card-title" fill="#111111">Static Scheduling (pyJedAI Code)</text>
+  <text x="116" y="620" class="card-sub">DatasetScheduler._emit_pairs (TOP/BFS/DFS/HB)</text>
+  <line x1="116" y1="629" x2="426" y2="629" stroke="#CBD5E1" stroke-width="0.8"/>
+  <circle cx="120" cy="644" r="2.1" fill="#64748B"/>
+  <text x="129" y="648" class="card-body">HB emits 1st-round best edges in node-mean order</text>
+  <circle cx="120" cy="664" r="2.1" fill="#64748B"/>
+  <text x="129" y="668" class="card-body">Ties follow numeric row IDs or insertion order</text>
+  <circle cx="120" cy="684" r="2.1" fill="#64748B"/>
+  <text x="129" y="688" class="card-body">Dedup inserts each edge into smaller node only</text>
+  <line x1="440" y1="642" x2="458" y2="642" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <rect x="460" y="580" width="336" height="124" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
+  <rect x="460" y="580" width="4" height="124" rx="2" fill="#991B1B"/>
+  <text x="474" y="603" class="card-title" fill="#991B1B">Static Scheduling (Paper Sec. 6)</text>
+  <text x="474" y="620" class="card-sub">src/pem/scheduling.py (EC/BFS/DFS/Hybrid)</text>
+  <line x1="474" y1="629" x2="784" y2="629" stroke="#FCA5A5" stroke-width="0.8"/>
+  <circle cx="478" cy="644" r="2.1" fill="#991B1B"/>
+  <text x="487" y="648" class="card-body">Hybrid globally sorts 1st-round best edges first</text>
+  <circle cx="478" cy="664" r="2.1" fill="#991B1B"/>
+  <text x="487" y="668" class="card-body">Deterministic string-ID tie-breaking everywhere</text>
+  <circle cx="478" cy="684" r="2.1" fill="#991B1B"/>
+  <text x="487" y="688" class="card-body">Dedup inserts both endpoints; dedups on emit</text>
+  <line x1="798" y1="642" x2="819" y2="642" stroke="#991B1B" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-crimson)"/>
+  <rect x="824" y="580" width="336" height="124" rx="4" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3"/>
+  <rect x="824" y="580" width="4" height="124" rx="2" fill="#991B1B"/>
+  <text x="838" y="603" class="card-title" fill="#991B1B">Core Algorithm Divergence (Audited)</text>
+  <text x="838" y="620" class="card-sub">1,888 audit cases · 174 Hybrid divergences</text>
+  <line x1="838" y1="629" x2="1148" y2="629" stroke="#FCA5A5" stroke-width="0.8"/>
+  <circle cx="842" cy="644" r="2.1" fill="#991B1B"/>
+  <text x="851" y="648" class="card-body">D1 (B=89): Hybrid Recall 0.0899 vs 0.0112</text>
+  <circle cx="842" cy="664" r="2.1" fill="#991B1B"/>
+  <text x="851" y="668" class="card-body">D2 (B=1,076): PR 0.4515 vs upstream 0.4139</text>
+  <circle cx="842" cy="684" r="2.1" fill="#991B1B"/>
+  <text x="851" y="688" class="card-body">Cora diverges: bidirectional vs one-sided graph</text>
+  <line x1="270" y1="706" x2="270" y2="723" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <line x1="628" y1="706" x2="628" y2="723" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <!-- Stage 5 -->
+  <rect x="20" y="728" width="68" height="124" rx="4" fill="#F7F7F5" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="54" y="786" text-anchor="middle" class="stage-num" fill="#3F3F46">05</text>
+  <text x="54" y="803" text-anchor="middle" class="stage-lbl" fill="#3F3F46">STAGE 5</text>
+  <rect x="102" y="728" width="336" height="124" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+  <rect x="102" y="728" width="4" height="124" rx="2" fill="#64748B"/>
+  <text x="116" y="751" class="card-title" fill="#111111">Oracle Matching &amp; Evaluation</text>
+  <text x="116" y="768" class="card-sub">Evaluation._generate_auc_data · DFT Ranking</text>
+  <line x1="116" y1="777" x2="426" y2="777" stroke="#CBD5E1" stroke-width="0.8"/>
+  <circle cx="120" cy="792" r="2.1" fill="#64748B"/>
+  <text x="129" y="796" class="card-body">Perfect oracle across 10 budgets B = i * |GT|</text>
+  <circle cx="120" cy="812" r="2.1" fill="#64748B"/>
+  <text x="129" y="816" class="card-body">AUC divides by L+1 actual emissions (no tail)</text>
+  <circle cx="120" cy="832" r="2.1" fill="#64748B"/>
+  <text x="129" y="836" class="card-body">Ranks settings by DFT = 1 - PR / PR_max</text>
+  <line x1="440" y1="790" x2="458" y2="790" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <rect x="460" y="728" width="336" height="124" rx="4" fill="#F8FEFA" stroke="#BBF7D0" stroke-width="1.0"/>
+  <rect x="460" y="728" width="4" height="124" rx="2" fill="#166534"/>
+  <text x="474" y="751" class="card-title" fill="#111111">Dual-Metric Oracle Evaluation</text>
+  <text x="474" y="768" class="card-sub">src/pem/evaluation.py</text>
+  <line x1="474" y1="777" x2="784" y2="777" stroke="#BBF7D0" stroke-width="0.8"/>
+  <circle cx="478" cy="792" r="2.1" fill="#166534"/>
+  <text x="487" y="796" class="card-body">Same oracle &amp; 10 budgets B = i * |GT|</text>
+  <circle cx="478" cy="812" r="2.1" fill="#166534"/>
+  <text x="487" y="816" class="card-body">Reports PR@B (denom B + tail) &amp; pyjedai_auc</text>
+  <circle cx="478" cy="832" r="2.1" fill="#166534"/>
+  <text x="487" y="836" class="card-body">Separately tracks candidate_recall ceiling</text>
+  <line x1="798" y1="790" x2="819" y2="790" stroke="#71717A" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-muted)"/>
+  <rect x="824" y="728" width="336" height="124" rx="4" fill="#FAFAF9" stroke="#D6D3D1" stroke-width="1.0"/>
+  <rect x="824" y="728" width="4" height="124" rx="2" fill="#52525B"/>
+  <text x="838" y="751" class="card-title" fill="#111111">Metric Convention &amp; Error Diagnosis</text>
+  <text x="838" y="768" class="card-sub">40 AUC cases verified within &lt; 1e-12</text>
+  <line x1="838" y1="777" x2="1148" y2="777" stroke="#D6D3D1" stroke-width="0.8"/>
+  <circle cx="842" cy="792" r="2.1" fill="#52525B"/>
+  <text x="851" y="796" class="card-body">Avoids silent AUC gap when emitted pairs L &lt; B</text>
+  <circle cx="842" cy="812" r="2.1" fill="#52525B"/>
+  <text x="851" y="816" class="card-body">D1: 100% candidate recall (ordering failure)</text>
+  <circle cx="842" cy="832" r="2.1" fill="#52525B"/>
+  <text x="851" y="836" class="card-body">Cora: 16.09% candidate cap (filtering ceiling)</text>
+  <line x1="270" y1="854" x2="270" y2="871" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow-slate)"/>
+  <line x1="628" y1="854" x2="628" y2="871" stroke="#166534" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <!-- Stage 6 -->
+  <rect x="20" y="876" width="68" height="124" rx="4" fill="#F7F7F5" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="54" y="934" text-anchor="middle" class="stage-num" fill="#3F3F46">06</text>
+  <text x="54" y="951" text-anchor="middle" class="stage-lbl" fill="#3F3F46">STAGE 6</text>
+  <rect x="102" y="876" width="336" height="124" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+  <rect x="102" y="876" width="4" height="124" rx="2" fill="#64748B"/>
+  <text x="116" y="899" class="card-title" fill="#111111">Orchestration &amp; Environment</text>
+  <text x="116" y="916" class="card-sub">run_workflow_setup.py · requirements.txt</text>
+  <line x1="116" y1="925" x2="426" y2="925" stroke="#CBD5E1" stroke-width="0.8"/>
+  <circle cx="120" cy="940" r="2.1" fill="#64748B"/>
+  <text x="129" y="944" class="card-body">Single-process loop over grid &amp; 10 iterations</text>
+  <circle cx="120" cy="960" r="2.1" fill="#64748B"/>
+  <text x="129" y="964" class="card-body">Reports DFT-selected top1–top4 in PER.csv</text>
+  <circle cx="120" cy="980" r="2.1" fill="#64748B"/>
+  <text x="129" y="984" class="card-body">Unpinned deps (pyjedai, fasttext, sparkly, etc.)</text>
+  <line x1="440" y1="938" x2="458" y2="938" stroke="#CBD5E1" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <rect x="460" y="876" width="336" height="124" rx="4" fill="#F8FEFA" stroke="#BBF7D0" stroke-width="1.0"/>
+  <rect x="460" y="876" width="4" height="124" rx="2" fill="#166534"/>
+  <text x="474" y="899" class="card-title" fill="#111111">Isolated Profiling &amp; Provenance</text>
+  <text x="474" y="916" class="card-sub">run_sweep · benchmark_resources · audit</text>
+  <line x1="474" y1="925" x2="784" y2="925" stroke="#BBF7D0" stroke-width="0.8"/>
+  <circle cx="478" cy="940" r="2.1" fill="#166534"/>
+  <text x="487" y="944" class="card-body">Reports all 42 settings without label selection</text>
+  <circle cx="478" cy="960" r="2.1" fill="#166534"/>
+  <text x="487" y="964" class="card-body">5 randomized blocks in fresh subprocesses (RSS)</text>
+  <circle cx="478" cy="980" r="2.1" fill="#166534"/>
+  <text x="487" y="984" class="card-body">Stdlib-only core + SHA-256 logs + Table 5 replay</text>
+  <line x1="798" y1="938" x2="819" y2="938" stroke="#71717A" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-muted)"/>
+  <rect x="824" y="876" width="336" height="124" rx="4" fill="#FAFAF9" stroke="#D6D3D1" stroke-width="1.0"/>
+  <rect x="824" y="876" width="4" height="124" rx="2" fill="#52525B"/>
+  <text x="838" y="899" class="card-title" fill="#111111">Reproducibility Engineering</text>
+  <text x="838" y="916" class="card-sub">Clean-env rerun error: 0.0 (120+1680+75)</text>
+  <line x1="838" y1="925" x2="1148" y2="925" stroke="#D6D3D1" stroke-width="0.8"/>
+  <circle cx="842" cy="940" r="2.1" fill="#52525B"/>
+  <text x="851" y="944" class="card-body">Zero 3rd-party core deps; SHA-256 provenance</text>
+  <circle cx="842" cy="960" r="2.1" fill="#52525B"/>
+  <text x="851" y="964" class="card-body">Separates stage wall time vs whole-worker RSS</text>
+  <circle cx="842" cy="980" r="2.1" fill="#52525B"/>
+  <text x="851" y="984" class="card-body">Candidates (66ms–8.3s) vs sched (1.5–23.5ms)</text>
+  <line x1="20" y1="1014" x2="1160" y2="1014" stroke="#E4E4E7" stroke-width="1"/>
+  <rect x="20" y="1023" width="10" height="10" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+  <text x="36" y="1032" class="legend">Original Paper / pyJedAI</text>
+  <rect x="200" y="1023" width="10" height="10" rx="2" fill="#F8FEFA" stroke="#166534" stroke-width="1.2"/>
+  <text x="216" y="1032" class="legend">This Replication (Controlled Join)</text>
+  <rect x="430" y="1023" width="10" height="10" rx="2" fill="#FAFAF9" stroke="#52525B" stroke-width="1.2"/>
+  <text x="446" y="1032" class="legend">Module-Level Difference</text>
+  <rect x="615" y="1023" width="10" height="10" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.4"/>
+  <text x="631" y="1032" class="legend" fill="#991B1B">Core Algorithmic Divergence (Hybrid 1st Round &amp; Dedup Neighborhoods)</text>
+</svg>

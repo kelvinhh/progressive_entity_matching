@@ -1,11 +1,10 @@
 # Presentation script
 
-14 slides, five presenters, and a **7:00 rehearsal target** (within the
-course's 5–8 minute window; 873 spoken words at ~125 words/min including slide
-transitions and four handovers). All five presenters stay within **1:25**
-(`1:25` each for the first four presenters, `1:20` for the closing segment).
-The standalone roadmap slide was removed; section headers track progress across
-the presentation.
+14 slides, five presenters, and a **7:05 rehearsal target** (within the
+course's 5–8 minute window; 873 spoken words at ~123 words/min including slide
+transitions and four handovers). All five presenters are evenly balanced at
+**1:25** each. The standalone roadmap slide was removed; section headers track
+progress across the presentation.
 
 ## Presenter schedule
 
@@ -15,7 +14,7 @@ the presentation.
 | WANG Yashi | 6–7 | Scheduling and correctness checks | 1:25–2:50 | 1:25 |
 | LIN Zhijian | 8–10 | Datasets, reference audit, and baseline results | 2:50–4:15 | 1:25 |
 | LI Yihui | 11–12 | Sensitivity sweep and Table 5 replay | 4:15–5:40 | 1:25 |
-| SHEN Tao | 13–14 | Runtime, memory, and conclusions | 5:40–7:00 | 1:20 |
+| SHEN Tao | 13–14 | Runtime, memory, and conclusions | 5:40–7:05 | 1:25 |
 
 ---
 
@@ -176,7 +175,7 @@ the presentation.
 > exist. Note the two measurement boundaries: the stage timer excludes input
 > loading, while peak resident memory covers the full worker lifetime.
 
-## SHEN Tao - Slide 14: Conclusions & Key Takeaways (6:20-7:00, 40 s)
+## SHEN Tao - Slide 14: Conclusions & Key Takeaways (6:20-7:05, 45 s)
 
 **On slide:** 3 numbered takeaways (`01`, `02`, `03`) + clean-environment reproduction summary box & GitHub link.
 

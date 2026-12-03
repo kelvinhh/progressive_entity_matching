@@ -202,7 +202,7 @@ def main():
         add("paragraph", "Video demonstration: " + team["video_url"], evidence=["E12"], url=team["video_url"])
 
     page()
-    h("9. Author information and contributions")
+    h("Author information and contributions")
     if team["members"]:
         member_rows = [["Name", "Student number", "Undergraduate major"]]
         member_rows += [[m["name"], m.get("student_id") or "", m["undergraduate_major"]]
@@ -213,7 +213,7 @@ def main():
         contribution_rows += [[m["name"], m["actual_contribution"]] for m in team["contributions"]]
         table(contribution_rows, [1, 2.5], "E12")
 
-    h("10. References")
+    h("References")
     references = [
         ("AI Team – University of Athens. (2026). *pyJedAI* (Commit eb44609) [Computer software]. GitHub.",
          "https://github.com/AI-team-UoA/pyJedAI/tree/eb446095f921af3207bbefd570cc65e818194419", "E14"),

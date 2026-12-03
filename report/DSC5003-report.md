@@ -265,7 +265,7 @@ Replication repository: https://github.com/kelvinhh/progressive_entity_matching
 
 <!-- pagebreak -->
 
-## 9. Author information and contributions
+## Author information and contributions
 
 | Name | Student number | Undergraduate major |
 | --- | --- | --- |
@@ -283,7 +283,7 @@ Replication repository: https://github.com/kelvinhh/progressive_entity_matching
 | SHEN Tao | Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures. |
 | LI Yihui | Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation. |
 
-## 10. References
+## References
 
 AI Team – University of Athens. (2026). *pyJedAI* (Commit eb44609) [Computer software]. GitHub. <https://github.com/AI-team-UoA/pyJedAI/tree/eb446095f921af3207bbefd570cc65e818194419>
 

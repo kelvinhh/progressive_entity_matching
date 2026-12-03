@@ -77,7 +77,11 @@ def render(block):
         command = "section" if kind == "heading" else "subsection"
         if numbered:
             return rf"\{command}{{{tex(numbered.group(2))}}}"
-        return rf"\{command}*{{{tex(text)}}}"
+        title = tex(text)
+        return "\n".join([
+            rf"\{command}*{{{title}}}",
+            rf"\addcontentsline{{toc}}{{{command}}}{{{title}}}",
+        ])
     if kind == "paragraph":
         if reference := block.get("reference"):
             parts = [tex(part) for part in reference.split("*")]

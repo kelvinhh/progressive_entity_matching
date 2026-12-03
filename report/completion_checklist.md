@@ -4,15 +4,15 @@ Current scope: finish report and reproducibility materials; record the video, in
 
 | Course requirement | Report location | Status |
 | --- | --- | --- |
-| Group names and undergraduate majors | §9 | Filled for all five members |
+| Group names and undergraduate majors | Author information and contributions | Filled for all five members |
 | Names and student numbers on the first page | Title page | Filled: names followed by student numbers in parentheses |
-| Actual contribution statement | §9 | Drafted from recorded work items in team_metadata.json; wording to be confirmed by the team |
+| Actual contribution statement | Author information and contributions | Drafted from recorded work items in team_metadata.json; wording to be confirmed by the team |
 | Paper details and selection motivation | §1 | Written and referenced |
 | Technical design and deviations | §2 and §6 | Written, including scope and paper/code differences |
 | Algorithms, data structures, and correctness | §2–3 | Written with formulas, complexity, tests, and reference checks |
 | Setup, datasets, metrics, results, and comparison | §3–6 | Written from measured CSVs; four figures included |
 | Challenges and lessons learned | §7 | Discussed with conclusions |
-| References | §10 | Included; paper metadata checked against supplied PDF |
+| References | References | Included; paper metadata checked against supplied PDF |
 | Repository link | §8 | Public GitHub repository |
 | Video link | §8 when available | 9-minute script at ../presentation/script.md (8–10 minute requirement); link pending recording and upload |
 | Submission | Not performed | Deadline and later course instructions not supplied |

@@ -1,55 +1,48 @@
 % Editable LaTeX. Regenerate from report.json with python3 report/export_latex.py.
 
-{\centering\bfseries\LARGE Progressive Entity Matching:\\A Focused Replication\par}
+\ReportTitle{Progressive Entity Matching:}{A Focused Replication}
 
-{\centering DSC-5003 · Track 2 · Technical report\par}\medskip
+\ReportSubtitle{DSC-5003 · Track 2 · Technical report}
 
+\begin{ReportAuthors}
 \begingroup\small
 \setlength{\ReportTableWidth}{\dimexpr\linewidth-2\tabcolsep\relax}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.5625000\ReportTableWidth}>{\raggedright\arraybackslash}p{0.4375000\ReportTableWidth}@{}}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.5625000\ReportTableWidth}>{\raggedright\arraybackslash}p{0.4375000\ReportTableWidth}@{}}
 \toprule
 \textbf{Group member} & \textbf{Student number} \\
 \midrule
-\endfirsthead
-\toprule
-\textbf{Group member} & \textbf{Student number} \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
 Pan Haonian & 60029039 \\
 WANG Yashi & 60926887 \\
 LIN Zhijian & 60506371 \\
 Tao Shen & 60797526 \\
 Yihui Li & 60451042 \\
-\end{longtable}
+\bottomrule
+\end{tabular}\par
 \endgroup
+\end{ReportAuthors}
 
-\section*{Abstract}
+\begin{ReportAbstract}{Abstract}
 
 This project independently implements a controlled subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025). We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.
 
 The controlled baseline covers two linkage benchmarks and a Cora deduplication mirror. A fixed baseline produces 120 metric rows; the complete 42-setting sensitivity grid produces 1,680 rows. Resource measurements comprise 75 fresh-process trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85\% of true pairs while BFS and Hybrid recall 84.76\%. Cora’s top-10 candidate recall is 16.09\%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.
 
+\medskip
 \begingroup\small
 \setlength{\ReportTableWidth}{\dimexpr\linewidth-2\tabcolsep\relax}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.2941176\ReportTableWidth}>{\raggedright\arraybackslash}p{0.7058824\ReportTableWidth}@{}}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.3333333\ReportTableWidth}>{\raggedright\arraybackslash}p{0.6666667\ReportTableWidth}@{}}
 \toprule
 \textbf{Completed evidence} & \textbf{Coverage} \\
 \midrule
-\endfirsthead
-\toprule
-\textbf{Completed evidence} & \textbf{Coverage} \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-Fixed baseline & 3 datasets \ensuremath{\times} 4 schedulers \ensuremath{\times} 10 budgets = 120 rows \\*
-Sensitivity grid & 42 settings \ensuremath{\times} 4 schedulers \ensuremath{\times} 10 budgets = 1,680 rows \\*
-Resource trials & 15 dataset/stage groups \ensuremath{\times} 5 measured trials = 75 jobs \\*
+Fixed baseline & 3 datasets \ensuremath{\times} 4 schedulers \ensuremath{\times} 10 budgets = 120 rows \\
+Sensitivity grid & 42 settings \ensuremath{\times} 4 schedulers \ensuremath{\times} 10 budgets = 1,680 rows \\
+Resource trials & 15 dataset/stage groups \ensuremath{\times} 5 measured trials = 75 jobs \\
 Correctness and reproduction & 29 tests; 40 upstream AUC checks; complete grid reproduced \\
-\end{longtable}
+\bottomrule
+\end{tabular}\par
 \endgroup
+
+\end{ReportAbstract}
 
 \clearpage
 
@@ -283,7 +276,7 @@ B=62,891 & 0.1609 & 0.1609 & 0.1609 & 0.1609 \\
 \end{longtable}
 \endgroup
 
-\ReportNote{Table 1. Recall@B at B equal to all unique true pairs. All schedulers use identical candidates and weights within each dataset. These are measured values, not values copied from the paper.}
+\ReportNote{\textbf{Table 1.} Recall@B at B equal to all unique true pairs. All schedulers use identical candidates and weights within each dataset. These are measured values, not values copied from the paper.}
 
 Abt–Buy shows a clear ordering effect in this fixed configuration: BFS and Hybrid find 84.76\% of the 1,076 matches by budget 1,076, compared with EC's 63.85\% and DFS's 9.94\%. Hybrid has higher fixed-budget PR than BFS at this first budget (0.4515 versus 0.4139). This does not establish a universal ranking or statistical significance.
 
@@ -294,9 +287,9 @@ Cora's candidate recall is 0.1609 with 13,079 retained pairs. Even the smallest 
 \clearpage
 
 \begin{center}
-\includegraphics[width=0.94\linewidth,height=0.73\textheight,keepaspectratio]{figures/baseline.pdf}
+\includegraphics[width=0.98\linewidth,height=0.77\textheight,keepaspectratio]{figures/baseline.pdf}
 \par\medskip
-\parbox{0.94\linewidth}{\small Figure 1. Fixed-baseline progression. Rows correspond to D1, D2, and the Cora mirror variant; columns show Recall@B and fixed-budget PR@B. Dashed gray lines in the recall panels mark the candidate-recall ceilings. Recall is held constant after candidates are exhausted. The budget axis is normalized by the number of all unique true pairs.}
+\parbox{0.96\linewidth}{\small\raggedright \textbf{Figure 1.} Fixed-baseline progression. Rows correspond to D1, D2, and the Cora mirror variant; columns show Recall@B and fixed-budget PR@B. Dashed gray lines in the recall panels mark the candidate-recall ceilings. Recall is held constant after candidates are exhausted. The budget axis is normalized by the number of all unique true pairs.}
 \end{center}
 
 \clearpage
@@ -331,16 +324,16 @@ Cora mirror variant & Hybrid & 6 & 0.0876 & 0.0206–0.1567 \\
 \end{longtable}
 \endgroup
 
-\ReportNote{Table 2. Each setting first averages fixed-budget PR across ten budgets. Medians and ranges summarize those setting-level averages. The settings and budgets are correlated deterministic conditions, not independent sampling replicates.}
+\ReportNote{\textbf{Table 2.} Each setting first averages fixed-budget PR across ten budgets. Medians and ranges summarize those setting-level averages. The settings and budgets are correlated deterministic conditions, not independent sampling replicates.}
 
 The sweep confirms that candidate construction matters. For Abt–Buy with 3-grams and k=10, bilateral indexing raises candidate recall from 0.9870 to 0.9954 while expanding the candidate graph from 10,760 to 14,808 edges. The trade-off includes more candidate and scheduling work; it is not an isolated improvement in a scheduling rule. On Cora, increasing k from one to five to ten raises candidate recall from 0.0208 to 0.0894 to 0.1609. At k=10, using 5-grams instead yields 0.1590 and does not remove the candidate ceiling.
 
 \clearpage
 
 \begin{center}
-\includegraphics[width=0.94\linewidth,height=0.73\textheight,keepaspectratio]{figures/candidates.pdf}
+\includegraphics[width=0.98\linewidth,height=0.77\textheight,keepaspectratio]{figures/candidates.pdf}
 \par\medskip
-\parbox{0.94\linewidth}{\small Figure 2. Candidate-generation sensitivity. Rows are datasets; columns are 3-gram and 5-gram representations. Linkage lines distinguish indexing direction. Cora uses one shared index and undirected top-k union. The vertical scale is shared so that the low Cora ceiling remains visible.}
+\parbox{0.96\linewidth}{\small\raggedright \textbf{Figure 2.} Candidate-generation sensitivity. Rows are datasets; columns are 3-gram and 5-gram representations. Linkage lines distinguish indexing direction. Cora uses one shared index and undirected top-k union. The vertical scale is shared so that the low Cora ceiling remains visible.}
 \end{center}
 
 \clearpage
@@ -348,9 +341,9 @@ The sweep confirms that candidate construction matters. For Abt–Buy with 3-gra
 \clearpage
 
 \begin{center}
-\includegraphics[width=0.94\linewidth,height=0.73\textheight,keepaspectratio]{figures/scheduling.pdf}
+\includegraphics[width=0.98\linewidth,height=0.77\textheight,keepaspectratio]{figures/scheduling.pdf}
 \par\medskip
-\parbox{0.94\linewidth}{\small Figure 3. Scheduling sensitivity. Each dot is one predeclared setting's mean fixed-budget PR across ten budgets; the black segment is the median across settings. D1 and D2 have 18 settings each; Cora has six. These dots are not independent repeats, and the median segments are not confidence intervals.}
+\parbox{0.96\linewidth}{\small\raggedright \textbf{Figure 3.} Scheduling sensitivity. Each dot is one predeclared setting's mean fixed-budget PR across ten budgets; the black segment is the median across settings. D1 and D2 have 18 settings each; Cora has six. These dots are not independent repeats, and the median segments are not confidence intervals.}
 \end{center}
 
 \clearpage
@@ -388,16 +381,16 @@ Cora mirror variant & Hybrid & 21.76 & 20.45–23.82 & 28.59 \\
 \end{longtable}
 \endgroup
 
-\ReportNote{Table 3. Five fresh-process trials per row. Time is measured stage work only. Memory is median full-worker lifetime peak RSS, including interpreter and input loading; it is not additional memory allocated solely by the algorithm. Complete raw ranges and standard deviations are retained in the result CSVs.}
+\ReportNote{\textbf{Table 3.} Five fresh-process trials per row. Time is measured stage work only. Memory is median full-worker lifetime peak RSS, including interpreter and input loading; it is not additional memory allocated solely by the algorithm. Complete raw ranges and standard deviations are retained in the result CSVs.}
 
 On this machine and fixed baseline, candidate generation dominates measured stage time: median construction takes about 66 ms on Restaurants, 983 ms on Abt–Buy, and 8.31 seconds on Cora. Median scheduler times range from about 1.5–1.9 ms, 5.1–8.2 ms, and 13.7–23.5 ms respectively. Changing a scheduler can alter early recall substantially even when its own time is small; total preprocessing cost still has to be considered.
 
 \clearpage
 
 \begin{center}
-\includegraphics[width=0.94\linewidth,height=0.73\textheight,keepaspectratio]{figures/resources.pdf}
+\includegraphics[width=0.98\linewidth,height=0.77\textheight,keepaspectratio]{figures/resources.pdf}
 \par\medskip
-\parbox{0.94\linewidth}{\small Figure 4. Resource measurements for the fixed baseline. Left: measured stage duration on a logarithmic scale, excluding input loading and worker startup. Right: whole-worker lifetime peak RSS including interpreter and inputs. Markers are medians; whiskers are observed minima and maxima across five trials. Candidate and scheduling workers have different input baselines.}
+\parbox{0.96\linewidth}{\small\raggedright \textbf{Figure 4.} Resource measurements for the fixed baseline. Left: measured stage duration on a logarithmic scale, excluding input loading and worker startup. Right: whole-worker lifetime peak RSS including interpreter and inputs. Markers are medians; whiskers are observed minima and maxima across five trials. Candidate and scheduling workers have different input baselines.}
 \end{center}
 
 \clearpage
@@ -431,7 +424,7 @@ DBLP–ACM & 0.27 & 10/10 \\
 \end{longtable}
 \endgroup
 
-\ReportNote{Table 4. Maximum absolute pyJedAI AUC difference across four workflows and ten budgets, in percentage points. The last column counts budgets with the same set of leading schedulers, including ties.}
+\ReportNote{\textbf{Table 4.} Maximum absolute pyJedAI AUC difference across four workflows and ten budgets, in percentage points. The last column counts budgets with the same set of leading schedulers, including ties.}
 
 Abt–Buy and DBLP–ACM came close to the published curves. Restaurants showed larger gaps and fewer agreeing budget winners. These results cover three linkage datasets under published Join configurations.
 

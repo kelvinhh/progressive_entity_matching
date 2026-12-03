@@ -81,11 +81,9 @@ not claim a successful cold network test.
 
 ## Review and provenance
 
-The report includes the original paper, reference repository, course slides, and
-an acknowledgment of the research-writing procedural reference. Bibliographic
-metadata for the replicated paper were checked against its supplied PDF. AI
-assistance is disclosed as work performed in this workspace; individual human
-credit and course policy compliance must be confirmed by the team.
+The report cites the original paper, reference repositories, and course slides.
+Bibliographic metadata for the replicated paper were checked against its supplied
+PDF. The team must confirm the individual contributions.
 
 Machine provenance and layout checks are not human verification. Dataset-specific
 usage terms and the exact original data/software revision remain the documented

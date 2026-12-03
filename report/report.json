@@ -201,15 +201,6 @@
       ]
     },
     {
-      "type": "paragraph",
-      "text": "ChatGPT/Codex assisted implementation, testing, experimental execution, figure generation, and report drafting in this workspace. Research-writing procedures from Scientific Agent Skills (Kassis et al., 2026) were consulted. Human authors must review the work, verify claims, confirm the contribution statement, and adapt any AI-use disclosure to the course's actual requirements. No course-specific AI policy has been supplied.",
-      "evidence": [
-        "E9",
-        "E12",
-        "E13"
-      ]
-    },
-    {
       "type": "heading",
       "text": "2. Paper overview and selection motivation"
     },
@@ -1184,15 +1175,6 @@
       "text": "AI Team – University of Athens. (2026). pyJedAI (Commit eb44609) [Computer software]. GitHub. https://github.com/AI-team-UoA/pyJedAI/tree/eb446095f921af3207bbefd570cc65e818194419",
       "evidence": [
         "E14"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "reference": "Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific agent skills: A library of procedural knowledge for research agents*. arXiv.",
-      "url": "https://doi.org/10.48550/arXiv.2609.00065",
-      "text": "Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). Scientific agent skills: A library of procedural knowledge for research agents. arXiv. https://doi.org/10.48550/arXiv.2609.00065",
-      "evidence": [
-        "E13"
       ]
     },
     {

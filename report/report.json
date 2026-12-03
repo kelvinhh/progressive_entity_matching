@@ -14,7 +14,7 @@
     {
       "type": "paragraph",
       "role": "byline",
-      "text": "Pan Haonian (60029039) · WANG Yashi (60926887) · LIN Zhijian (60506371) · Tao Shen (60797526) · Yihui Li (60451042)",
+      "text": "PAN Haonian (60029039) · WANG Yashi (60926887) · LIN Zhijian (60506371) · SHEN Tao (60797526) · LI Yihui (60451042)",
       "evidence": [
         "E12"
       ]
@@ -102,14 +102,14 @@
           "Undergraduate major"
         ],
         [
-          "Pan Haonian",
+          "PAN Haonian",
           "60029039",
           "Mathematics"
         ],
         [
           "WANG Yashi",
           "60926887",
-          "Data Science"
+          "Network Engineering"
         ],
         [
           "LIN Zhijian",
@@ -117,12 +117,12 @@
           "Electronic Business"
         ],
         [
-          "Tao Shen",
+          "SHEN Tao",
           "60797526",
-          "Data Science"
+          "Computer Science"
         ],
         [
-          "Yihui Li",
+          "LI Yihui",
           "60451042",
           "Mathematics and Applied Mathematics"
         ]
@@ -144,7 +144,7 @@
           "Actual contribution"
         ],
         [
-          "Pan Haonian",
+          "PAN Haonian",
           "Core pipeline implementation: CSV loading and normalization, sparse character n-gram TF-IDF cosine candidate generation and weighting, and the corresponding correctness tests."
         ],
         [
@@ -156,11 +156,11 @@
           "Benchmark data acquisition and preparation: checksum-pinned dataset conversion scripts and configurations, plus reference verification and the executable component audit against the pinned pyJedAI library."
         ],
         [
-          "Tao Shen",
+          "SHEN Tao",
           "Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures."
         ],
         [
-          "Yihui Li",
+          "LI Yihui",
           "Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation."
         ]
       ],
@@ -1189,7 +1189,7 @@
         ],
         [
           "Group names and undergraduate majors",
-          "Filled: 5 members — Pan Haonian, WANG Yashi, LIN Zhijian, Tao Shen, Yihui Li"
+          "Filled: 5 members — PAN Haonian, WANG Yashi, LIN Zhijian, SHEN Tao, LI Yihui"
         ],
         [
           "Individual contributions",

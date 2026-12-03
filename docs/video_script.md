@@ -6,11 +6,11 @@ The course introduction (page 7) specifies an **8–10 minute** screencast on th
 
 | Time | Presenter | What to show |
 | --- | --- | --- |
-| 0:00–2:00 | Pan Haonian | Paper, comparison budget, four stages, and candidate generation |
+| 0:00–2:00 | PAN Haonian | Paper, comparison budget, four stages, and candidate generation |
 | 2:00–3:35 | WANG Yashi | Scheduler rules and correctness checks |
 | 3:35–5:10 | LIN Zhijian | Datasets, pinned reference code, and audit |
-| 5:10–6:40 | Tao Shen | Baseline results and the 42-setting sweep |
-| 6:40–9:00 | Yihui Li | Runtime, Abt–Buy Table 5 replay, and conclusions |
+| 5:10–6:40 | SHEN Tao | Baseline results and the 42-setting sweep |
+| 6:40–9:00 | LI Yihui | Runtime, Abt–Buy Table 5 replay, and conclusions |
 
 Keep the results visible as they are explained. On slide 14, distinguish the published workflow replay from the comparison on shared candidates. The [experiment notes](../results/table5_comparison/README.md) describe the metric and data limitations.
 

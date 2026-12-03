@@ -2,7 +2,7 @@
 
 DSC-5003 · Track 2 · Technical report
 
-Pan Haonian (60029039) · WANG Yashi (60926887) · LIN Zhijian (60506371) · Tao Shen (60797526) · Yihui Li (60451042)
+PAN Haonian (60029039) · WANG Yashi (60926887) · LIN Zhijian (60506371) · SHEN Tao (60797526) · LI Yihui (60451042)
 
 ## Abstract
 
@@ -25,19 +25,19 @@ The course slides require all group members' names and undergraduate majors, plu
 
 | Name | Student number | Undergraduate major |
 | --- | --- | --- |
-| Pan Haonian | 60029039 | Mathematics |
-| WANG Yashi | 60926887 | Data Science |
+| PAN Haonian | 60029039 | Mathematics |
+| WANG Yashi | 60926887 | Network Engineering |
 | LIN Zhijian | 60506371 | Electronic Business |
-| Tao Shen | 60797526 | Data Science |
-| Yihui Li | 60451042 | Mathematics and Applied Mathematics |
+| SHEN Tao | 60797526 | Computer Science |
+| LI Yihui | 60451042 | Mathematics and Applied Mathematics |
 
 | Member | Actual contribution |
 | --- | --- |
-| Pan Haonian | Core pipeline implementation: CSV loading and normalization, sparse character n-gram TF-IDF cosine candidate generation and weighting, and the corresponding correctness tests. |
+| PAN Haonian | Core pipeline implementation: CSV loading and normalization, sparse character n-gram TF-IDF cosine candidate generation and weighting, and the corresponding correctness tests. |
 | WANG Yashi | Core algorithm implementation: EC, BFS, DFS, and Hybrid scheduling strategies, evaluation metrics and recall curves, and the scheduling/evaluation test suite. |
 | LIN Zhijian | Benchmark data acquisition and preparation: checksum-pinned dataset conversion scripts and configurations, plus reference verification and the executable component audit against the pinned pyJedAI library. |
-| Tao Shen | Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures. |
-| Yihui Li | Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation. |
+| SHEN Tao | Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures. |
+| LI Yihui | Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation. |
 
 ## 2. Paper overview and selection motivation
 
@@ -303,7 +303,7 @@ Yang, Y. (2026). *DSC5003: Introduction* [PowerPoint slides]. City University of
 
 | Field | Status / action |
 | --- | --- |
-| Group names and undergraduate majors | Filled: 5 members — Pan Haonian, WANG Yashi, LIN Zhijian, Tao Shen, Yihui Li |
+| Group names and undergraduate majors | Filled: 5 members — PAN Haonian, WANG Yashi, LIN Zhijian, SHEN Tao, LI Yihui |
 | Individual contributions | Filled: 5 entries; confirm the draft wording in report/team_metadata.json. |
 | Project code / final filename | Project code DSC5003; filename DSC5003-report.pdf. |
 | Deadline / updated course instructions | Not supplied; supplied project slides are tentative. |

@@ -2,13 +2,7 @@
 
 DSC-5003 · Track 2 · Technical report
 
-| Group member | Student number |
-| --- | --- |
-| Pan Haonian | 60029039 |
-| WANG Yashi | 60926887 |
-| LIN Zhijian | 60506371 |
-| Tao Shen | 60797526 |
-| Yihui Li | 60451042 |
+Pan Haonian (60029039) · WANG Yashi (60926887) · LIN Zhijian (60506371) · Tao Shen (60797526) · Yihui Li (60451042)
 
 ## Abstract
 
@@ -31,11 +25,11 @@ The course slides require all group members' names and undergraduate majors, plu
 
 | Name | Student number | Undergraduate major |
 | --- | --- | --- |
-| Pan Haonian | 60029039 | Data Science |
+| Pan Haonian | 60029039 | Mathematics |
 | WANG Yashi | 60926887 | Data Science |
-| LIN Zhijian | 60506371 | Data Science |
+| LIN Zhijian | 60506371 | Electronic Business |
 | Tao Shen | 60797526 | Data Science |
-| Yihui Li | 60451042 | Data Science |
+| Yihui Li | 60451042 | Mathematics and Applied Mathematics |
 
 | Member | Actual contribution |
 | --- | --- |

@@ -117,9 +117,9 @@ def render(block):
 def render_front_matter(blocks):
     abstract = next(i for i, block in enumerate(blocks) if block["type"] == "heading")
     for block in blocks[:abstract]:
-        if block["type"] == "table":
-            yield "\n".join([r"\begin{ReportAuthors}", table(block, compact=True),
-                             r"\end{ReportAuthors}"])
+        if block.get("role") == "byline":
+            names = r"\quad ".join(rf"\mbox{{{tex(name)}}}" for name in block["text"].split(" · "))
+            yield rf"\ReportAuthors{{{names}}}"
         else:
             yield render(block)
     yield rf"\begin{{ReportAbstract}}{{{tex(blocks[abstract]['text'])}}}"

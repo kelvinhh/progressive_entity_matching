@@ -3,11 +3,11 @@
   "track": "Track 2: Research Paper Replication",
   "project_code": "DSC5003",
   "members": [
-    {"name": "Pan Haonian", "student_id": "60029039", "undergraduate_major": "Data Science"},
+    {"name": "Pan Haonian", "student_id": "60029039", "undergraduate_major": "Mathematics"},
     {"name": "WANG Yashi", "student_id": "60926887", "undergraduate_major": "Data Science"},
-    {"name": "LIN Zhijian", "student_id": "60506371", "undergraduate_major": "Data Science"},
+    {"name": "LIN Zhijian", "student_id": "60506371", "undergraduate_major": "Electronic Business"},
     {"name": "Tao Shen", "student_id": "60797526", "undergraduate_major": "Data Science"},
-    {"name": "Yihui Li", "student_id": "60451042", "undergraduate_major": "Data Science"}
+    {"name": "Yihui Li", "student_id": "60451042", "undergraduate_major": "Mathematics and Applied Mathematics"}
   ],
   "contributions": [
     {"name": "Pan Haonian", "actual_contribution": "Core pipeline implementation: CSV loading and normalization, sparse character n-gram TF-IDF cosine candidate generation and weighting, and the corresponding correctness tests."},

@@ -70,9 +70,9 @@ def main():
     if not team["members"] or not team["contributions"]:
         note("TECHNICAL DRAFT — Group identities, actual individual contributions, and human review remain to be completed.", "E12", "E15")
     if team["members"]:
-        first_page_rows = [["Group member", "Student number"]]
-        first_page_rows += [[m["name"], m.get("student_id") or "Not supplied"] for m in team["members"]]
-        table(first_page_rows, [1.8, 1.4], "E12")
+        byline = " · ".join(f"{m['name']} ({m.get('student_id') or 'Not supplied'})"
+                            for m in team["members"])
+        add("paragraph", byline, evidence=["E12"], role="byline")
     h("Abstract")
     p("This project independently implements a controlled subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025). We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.", "E1", "E9")
     p("The controlled baseline covers two linkage benchmarks and a Cora deduplication mirror. A fixed baseline produces 120 metric rows; the complete 42-setting sensitivity grid produces 1,680 rows. Resource measurements comprise 75 fresh-process trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.", "E3", "E4", "E5", "E14", "E19")

@@ -4,8 +4,8 @@ Current scope: finish report and reproducibility materials; record the video, in
 
 | Course requirement | Report location | Status |
 | --- | --- | --- |
-| Group names and undergraduate majors | §1 and administrative appendix | Filled: five members, all Data Science |
-| Names and student numbers on the first page | Title page | Filled: member table directly under the title |
+| Group names and undergraduate majors | §1 and administrative appendix | Filled for all five members |
+| Names and student numbers on the first page | Title page | Filled: names followed by student numbers in parentheses |
 | Actual contribution statement | §1 | Drafted from recorded work items in team_metadata.json; wording to be confirmed by the team |
 | Paper details and selection motivation | §2 | Written and referenced |
 | Technical design and deviations | §3 and §7 | Written, including scope and paper/code differences |

@@ -331,8 +331,9 @@ See [implementation decisions](docs/implementation_plan.md) for current conventi
 - Add correctness checks alongside algorithm implementations.
 - Record each member's actual contributions for the final report.
 
-Team members (all Data Science): Pan Haonian, WANG Yashi, LIN Zhijian, Tao Shen, and Yihui Li.
-Individual contribution wording is drafted in `report/team_metadata.json`; confirm it before submission.
+Team members: Pan Haonian, WANG Yashi, LIN Zhijian, Tao Shen, and Yihui Li.
+Undergraduate majors and draft individual contributions are recorded in
+[team metadata](report/team_metadata.json). Confirm the contributions before submission.
 
 ## Course Deliverables
 

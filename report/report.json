@@ -12,37 +12,9 @@
       "text": "DSC-5003 · Track 2 · Technical report"
     },
     {
-      "type": "table",
-      "rows": [
-        [
-          "Group member",
-          "Student number"
-        ],
-        [
-          "Pan Haonian",
-          "60029039"
-        ],
-        [
-          "WANG Yashi",
-          "60926887"
-        ],
-        [
-          "LIN Zhijian",
-          "60506371"
-        ],
-        [
-          "Tao Shen",
-          "60797526"
-        ],
-        [
-          "Yihui Li",
-          "60451042"
-        ]
-      ],
-      "widths": [
-        1.8,
-        1.4
-      ],
+      "type": "paragraph",
+      "role": "byline",
+      "text": "Pan Haonian (60029039) · WANG Yashi (60926887) · LIN Zhijian (60506371) · Tao Shen (60797526) · Yihui Li (60451042)",
       "evidence": [
         "E12"
       ]
@@ -132,7 +104,7 @@
         [
           "Pan Haonian",
           "60029039",
-          "Data Science"
+          "Mathematics"
         ],
         [
           "WANG Yashi",
@@ -142,7 +114,7 @@
         [
           "LIN Zhijian",
           "60506371",
-          "Data Science"
+          "Electronic Business"
         ],
         [
           "Tao Shen",
@@ -152,7 +124,7 @@
         [
           "Yihui Li",
           "60451042",
-          "Data Science"
+          "Mathematics and Applied Mathematics"
         ]
       ],
       "widths": [

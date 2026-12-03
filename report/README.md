@@ -23,8 +23,8 @@ Edit [team_metadata.json](team_metadata.json) to provide the actual data:
 }
 ```
 
-The schema is filled with the five group members (all Data Science) and a
-contribution draft built from the recorded work items. Confirm the contribution
+The schema is filled with the five group members and their undergraduate majors,
+plus a contribution draft built from the recorded work items. Confirm the contribution
 wording before submission. The submission deadline and any updated course
 instructions were not provided; the supplied project slides are labeled
 tentative.

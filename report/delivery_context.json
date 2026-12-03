@@ -14,7 +14,6 @@
     "download_verified": false
   },
   "bibliography_check": {
-    "replicated_paper": "Metadata checked against the supplied paper's ACM Reference Format on PDF page 1; publisher and Crossref web access did not succeed in this environment.",
-    "scientific_agent_skills": "Title, five authors, year, and unversioned DOI checked at https://arxiv.org/abs/2609.00065 on 2026-11-22; a preprint, not cited as entity matching evidence."
+    "replicated_paper": "Metadata checked against the supplied paper's ACM Reference Format on PDF page 1; publisher and Crossref web access did not succeed in this environment."
   }
 }

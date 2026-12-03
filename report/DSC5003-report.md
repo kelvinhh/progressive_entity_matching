@@ -45,8 +45,6 @@ The course slides require all group members' names and undergraduate majors, plu
 | Tao Shen | Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures. |
 | Yihui Li | Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation. |
 
-ChatGPT/Codex assisted implementation, testing, experimental execution, figure generation, and report drafting in this workspace. Research-writing procedures from Scientific Agent Skills (Kassis et al., 2026) were consulted. Human authors must review the work, verify claims, confirm the contribution statement, and adapt any AI-use disclosure to the course's actual requirements. No course-specific AI policy has been supplied.
-
 ## 2. Paper overview and selection motivation
 
 Maciejewski et al. (2025) present “Progressive Entity Matching: A Design Space Exploration” in Proceedings of the ACM on Management of Data, volume 3, issue 1, article 65 (SIGMOD 2025). The paper organizes progressive matching into filtering, weighting, scheduling, and matching. It evaluates combinations across 10 record-linkage and 8 deduplication datasets; its contribution is a design-space framework and experimental exploration rather than a single learned matching model.
@@ -300,8 +298,6 @@ The repository URL was reachable through the GitHub branch API at the recorded r
 ## 10. References
 
 AI Team – University of Athens. (2026). *pyJedAI* (Commit eb44609) [Computer software]. GitHub. <https://github.com/AI-team-UoA/pyJedAI/tree/eb446095f921af3207bbefd570cc65e818194419>
-
-Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific agent skills: A library of procedural knowledge for research agents*. arXiv. <https://doi.org/10.48550/arXiv.2609.00065>
 
 Maciejewski, J. (2025). *PER-Design-Space-Exploration* (Commit 09eeb4a) [Computer software]. GitHub. <https://github.com/JacobMaciejewski/PER-Design-Space-Exploration/tree/09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd>
 

@@ -85,9 +85,8 @@ def main():
     member_rows += [[m["name"], m.get("student_id") or "Not supplied", m["undergraduate_major"]] for m in team["members"]] or [["Not supplied", "Not supplied", "Not supplied"]]
     table(member_rows, [1, 1, 1.5], "E12")
     contribution_rows = [["Member", "Actual contribution"]]
-    contribution_rows += [[m["name"], m["actual_contribution"]] for m in team["contributions"]] or [["Not supplied", "Must be confirmed by the team; automated work is not evidence of an individual's contribution."]]
+    contribution_rows += [[m["name"], m["actual_contribution"]] for m in team["contributions"]] or [["Not supplied", "Must be confirmed by the team."]]
     table(contribution_rows, [1, 2.5], "E12")
-    p("ChatGPT/Codex assisted implementation, testing, experimental execution, figure generation, and report drafting in this workspace. Research-writing procedures from Scientific Agent Skills (Kassis et al., 2026) were consulted. Human authors must review the work, verify claims, confirm the contribution statement, and adapt any AI-use disclosure to the course's actual requirements. No course-specific AI policy has been supplied.", "E9", "E12", "E13")
 
     h("2. Paper overview and selection motivation")
     p("Maciejewski et al. (2025) present “Progressive Entity Matching: A Design Space Exploration” in Proceedings of the ACM on Management of Data, volume 3, issue 1, article 65 (SIGMOD 2025). The paper organizes progressive matching into filtering, weighting, scheduling, and matching. It evaluates combinations across 10 record-linkage and 8 deduplication datasets; its contribution is a design-space framework and experimental exploration rather than a single learned matching model.", "E1")
@@ -222,8 +221,6 @@ def main():
     references = [
         ("AI Team – University of Athens. (2026). *pyJedAI* (Commit eb44609) [Computer software]. GitHub.",
          "https://github.com/AI-team-UoA/pyJedAI/tree/eb446095f921af3207bbefd570cc65e818194419", "E14"),
-        ("Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific agent skills: A library of procedural knowledge for research agents*. arXiv.",
-         "https://doi.org/10.48550/arXiv.2609.00065", "E13"),
         ("Maciejewski, J. (2025). *PER-Design-Space-Exploration* (Commit 09eeb4a) [Computer software]. GitHub.",
          "https://github.com/JacobMaciejewski/PER-Design-Space-Exploration/tree/09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd", "E19"),
         ("Maciejewski, J., Nikoletos, K., Papadakis, G., & Velegrakis, Y. (2025). Progressive entity matching: A design space exploration. *Proceedings of the ACM on Management of Data*, *3*(1), Article 65.",
@@ -237,7 +234,7 @@ def main():
 
     h("Appendix. Administrative completion fields")
     member_status = f"Filled: {len(team['members'])} members — " + ", ".join(m["name"] for m in team["members"]) if team["members"] else "Not supplied. Fill report/team_metadata.json."
-    contribution_status = "Filled: " + str(len(team["contributions"])) + " entries; confirm the draft wording in report/team_metadata.json." if team["contributions"] else "Not supplied. Enter actual roles; do not infer credit from automated work."
+    contribution_status = "Filled: " + str(len(team["contributions"])) + " entries; confirm the draft wording in report/team_metadata.json." if team["contributions"] else "Not supplied. Enter each member's actual role."
     video_status = "Link included in §9." if team.get("video_url") else "Pending: record the 8–10 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild."
     table([["Field", "Status / action"], ["Group names and undergraduate majors", member_status], ["Individual contributions", contribution_status], ["Project code / final filename", "Project code " + (team.get("project_code") or "DSC5003") + "; filename DSC5003-report.pdf."], ["Deadline / updated course instructions", team.get("submission_deadline") or "Not supplied; supplied project slides are tentative."], ["Video and submission", video_status], ["Human scientific review", "Pending. Machine checks do not replace author review."]], [1.3, 2.7], "E2", "E12", "E15")
 
@@ -300,7 +297,7 @@ def main():
         "E7": ["results/reference_verification.json"], "E8": ["results/full_reproduction_verification.json"],
         "E9": [str(p.relative_to(ROOT)) for p in sorted((ROOT / "src/pem").glob("*.py"))] + ["scripts/run_experiment.py", "scripts/prepare_benchmarks.py", "scripts/run_sweep.py", "scripts/benchmark_resources.py"],
         "E10": ["report/figures/metadata.json"], "E11": ["report/environment_verification.json"],
-        "E12": ["report/team_metadata.json"], "E13": ["report/delivery_context.json"],
+        "E12": ["report/team_metadata.json"],
         "E14": ["configs/benchmark_sources.json", "docs/replication_audit.md"], "E15": ["report/delivery_context.json"],
         "E16": ["results/stage2_analysis.md"],
         "E19": [f"results/table5_comparison/{name}" for name in

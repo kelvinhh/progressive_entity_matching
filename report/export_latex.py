@@ -18,13 +18,14 @@ def tex(text):
     return "".join(ESCAPES.get(char, char) for char in text)
 
 
-def table(block):
+def table(block, *, compact=False, widths=None):
     rows = block["rows"]
     num_cols = len(rows[0])
-    width = sum(block["widths"])
+    widths = widths if widths is not None else block["widths"]
+    width = sum(widths)
     columns = "".join(
         rf">{{\raggedright\arraybackslash}}p{{{amount / width:.7f}\ReportTableWidth}}"
-        for amount in block["widths"]
+        for amount in widths
     )
 
     def row(values, header=False):
@@ -33,11 +34,20 @@ def table(block):
 
     header = row(rows[0], header=True)
     body = [row(values) for values in rows[1:]]
+    setup = [
+        r"\begingroup\small",
+        rf"\setlength{{\ReportTableWidth}}{{\dimexpr\linewidth-{2 * (num_cols - 1)}\tabcolsep\relax}}",
+    ]
+    if compact:
+        return "\n".join([
+            *setup, rf"\noindent\begin{{tabular}}{{@{{}}{columns}@{{}}}}",
+            r"\toprule", header, r"\midrule", *body, r"\bottomrule",
+            r"\end{tabular}\par", r"\endgroup",
+        ])
     if len(rows) <= 5:
         body[:-1] = [line + "*" for line in body[:-1]]
     return "\n".join([
-        r"\begingroup\small",
-        rf"\setlength{{\ReportTableWidth}}{{\dimexpr\linewidth-{2 * (num_cols - 1)}\tabcolsep\relax}}",
+        *setup,
         rf"\begin{{longtable}}{{@{{}}{columns}@{{}}}}",
         r"\toprule", header, r"\midrule", r"\endfirsthead",
         r"\toprule", header, r"\midrule", r"\endhead",
@@ -47,14 +57,21 @@ def table(block):
     ])
 
 
+def caption(text):
+    label, separator, description = text.partition(". ")
+    if separator and re.fullmatch(r"(?:Figure|Table) \d+", label):
+        return rf"\textbf{{{tex(label)}.}} {tex(description)}"
+    return tex(text)
+
+
 def render(block):
     kind = block["type"]
     text = block.get("text", "")
     if kind == "title":
-        lines = r"\\".join(tex(line) for line in text.splitlines())
-        return rf"{{\centering\bfseries\LARGE {lines}\par}}"
+        title, _, subtitle = text.partition("\n")
+        return rf"\ReportTitle{{{tex(title)}}}{{{tex(subtitle)}}}"
     if kind == "subtitle":
-        return rf"{{\centering {tex(text)}\par}}\medskip"
+        return rf"\ReportSubtitle{{{tex(text)}}}"
     if kind in ("heading", "subheading"):
         numbered = re.fullmatch(r"(\d+\.(?:\d+\s|\s))(.+)", text)
         command = "section" if kind == "heading" else "subsection"
@@ -75,7 +92,7 @@ def render(block):
             return rf"\href{{{tex(url)}}}{{{tex(text)}}}"
         return tex(text)
     if kind == "note":
-        return rf"\ReportNote{{{tex(text)}}}"
+        return rf"\ReportNote{{{caption(text)}}}"
     if kind == "code":
         return "\n".join([r"\begingroup\small", r"\begin{verbatim}", text, r"\end{verbatim}", r"\endgroup"])
     if kind == "table":
@@ -89,20 +106,39 @@ def render(block):
         shutil.copyfile(original, asset)
         return "\n".join([
             r"\begin{center}",
-            rf"\includegraphics[width=0.94\linewidth,height=0.73\textheight,keepaspectratio]{{figures/{name}}}",
+            rf"\includegraphics[width=0.98\linewidth,height=0.77\textheight,keepaspectratio]{{figures/{name}}}",
             r"\par\medskip",
-            rf"\parbox{{0.94\linewidth}}{{\small {tex(block['caption'])}}}",
+            rf"\parbox{{0.96\linewidth}}{{\small\raggedright {caption(block['caption'])}}}",
             r"\end{center}",
         ])
     raise ValueError(f"Unsupported report block: {kind}")
+
+
+def render_front_matter(blocks):
+    abstract = next(i for i, block in enumerate(blocks) if block["type"] == "heading")
+    for block in blocks[:abstract]:
+        if block["type"] == "table":
+            yield "\n".join([r"\begin{ReportAuthors}", table(block, compact=True),
+                             r"\end{ReportAuthors}"])
+        else:
+            yield render(block)
+    yield rf"\begin{{ReportAbstract}}{{{tex(blocks[abstract]['text'])}}}"
+    for block in blocks[abstract + 1:]:
+        if block["type"] == "table":
+            yield r"\medskip" + "\n" + table(block, compact=True, widths=(1, 2))
+        else:
+            yield render(block)
+    yield r"\end{ReportAbstract}"
 
 
 def main():
     report = json.loads((HERE / "report.json").read_text(encoding="utf-8"))
     (PROJECT / "figures").mkdir(parents=True, exist_ok=True)
     blocks = report["blocks"]
-    rendered = []
-    for index, block in enumerate(blocks):
+    first_break = next(i for i, block in enumerate(blocks) if block["type"] == "pagebreak")
+    rendered = list(render_front_matter(blocks[:first_break]))
+    for index in range(first_break, len(blocks)):
+        block = blocks[index]
         next_block = blocks[index + 1] if index + 1 < len(blocks) else {}
         if (block["type"] in ("heading", "subheading")
                 and next_block.get("type") == "table" and len(next_block["rows"]) <= 5):

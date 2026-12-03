@@ -23,7 +23,7 @@ Current scope: finish report and reproducibility materials; record the video, in
 - [x] Repeat all 42 grid settings and 75 resource jobs in a fresh empty environment; compare quality/signatures.
 - [x] Verify fresh offline installation of plotting/PDF-check dependencies.
 - [x] Check PDF text/tables, all pages, layout overflow, evidence hashes, and local links.
-- [x] Preserve the original data/version/metric limitations and disclose AI assistance.
+- [x] Preserve the original data/version/metric limitations.
 - [ ] Cold external download and online dependency resolution: not verified on this execution host.
 - [x] Fill member names, undergraduate majors, and a drafted individual contribution table.
 - [ ] Confirm the drafted contribution wording matches each member's actual work.

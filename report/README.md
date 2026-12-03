@@ -81,7 +81,7 @@ not claim a successful cold network test.
 
 ## Review and provenance
 
-The report cites the original paper, reference repositories, and course slides.
+The report cites the original paper and reference repositories.
 Bibliographic metadata for the replicated paper were checked against its supplied
 PDF. The team must confirm the individual contributions.
 

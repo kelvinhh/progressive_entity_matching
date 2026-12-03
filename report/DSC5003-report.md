@@ -1,16 +1,16 @@
 # Progressive Entity Matching: A Focused Replication
 
-DSC-5003 · Track 2 · Technical report
+DSC-5003 · Technical report
 
 PAN Haonian (60029039) · WANG Yashi (60926887) · LIN Zhijian (60506371) · SHEN Tao (60797526) · LI Yihui (60451042)
 
 ## Abstract
 
-This project independently implements a controlled subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025). We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.
+We independently implement a subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025) to study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.
 
-The controlled baseline covers two linkage benchmarks and a Cora deduplication mirror. A fixed baseline produces 120 metric rows; the complete 42-setting sensitivity grid produces 1,680 rows. Resource measurements comprise 75 fresh-process trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.
+The controlled evaluation uses two linkage benchmarks and a Cora deduplication mirror. It includes a fixed baseline, a sensitivity analysis over 42 configurations, and 75 fresh-process resource trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.
 
-| Completed evidence | Coverage |
+| Evaluation component | Coverage |
 | --- | --- |
 | Fixed baseline | 3 datasets × 4 schedulers × 10 budgets = 120 rows |
 | Sensitivity grid | 42 settings × 4 schedulers × 10 budgets = 1,680 rows |
@@ -19,35 +19,15 @@ The controlled baseline covers two linkage benchmarks and a Cora deduplication m
 
 <!-- pagebreak -->
 
-## 1. Group information and contributions
+## 1. Introduction
 
-The course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions (Yang, 2026, slides 5–9). The tables below list the five group members and their roles.
+Progressive entity matching aims to identify matching record pairs early when only a limited number of pairs can be verified. Maciejewski et al. (2025) organize this problem into filtering, weighting, scheduling, and matching in “Progressive Entity Matching: A Design Space Exploration,” published in Proceedings of the ACM on Management of Data (SIGMOD 2025). They evaluate workflow configurations across 10 record-linkage and 8 deduplication datasets.
 
-| Name | Student number | Undergraduate major |
-| --- | --- | --- |
-| PAN Haonian | 60029039 | Mathematics |
-| WANG Yashi | 60926887 | Network Engineering |
-| LIN Zhijian | 60506371 | Electronic Business |
-| SHEN Tao | 60797526 | Computer Science |
-| LI Yihui | 60451042 | Mathematics and Applied Mathematics |
+We study how scheduling affects early recall when candidate pairs and similarity weights are held fixed. The scheduling layer offers a controlled comparison because each strategy orders the same weighted candidate graph. We also evaluate the published Join configurations separately to compare with the original numerical results.
 
-| Member | Actual contribution |
-| --- | --- |
-| PAN Haonian | Core pipeline implementation: CSV loading and normalization, sparse character n-gram TF-IDF cosine candidate generation and weighting, and the corresponding correctness tests. |
-| WANG Yashi | Core algorithm implementation: EC, BFS, DFS, and Hybrid scheduling strategies, evaluation metrics and recall curves, and the scheduling/evaluation test suite. |
-| LIN Zhijian | Benchmark data acquisition and preparation: checksum-pinned dataset conversion scripts and configurations, plus reference verification and the executable component audit against the pinned pyJedAI library. |
-| SHEN Tao | Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures. |
-| LI Yihui | Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation. |
+The independent implementation combines a sparse Join-family candidate generator with four static schedulers. Its output is a ranked list of candidate pairs. The scope excludes neural embeddings, learned verification, the full Blocking and Sorting design space, streaming ingestion, and entity clustering.
 
-## 2. Paper overview and selection motivation
-
-Maciejewski et al. (2025) present “Progressive Entity Matching: A Design Space Exploration” in Proceedings of the ACM on Management of Data, volume 3, issue 1, article 65 (SIGMOD 2025). The paper organizes progressive matching into filtering, weighting, scheduling, and matching. It evaluates combinations across 10 record-linkage and 8 deduplication datasets; its contribution is a design-space framework and experimental exploration rather than a single learned matching model.
-
-We selected the paper because its scheduling layer supports a focused, testable course replication. Our question is: for a fixed candidate graph and similarity weights, which ordering discovers true pairs earlier? This isolates ordering quality from candidate-generation changes. It differs from selecting the best end-to-end configuration separately for each method, as done in parts of the original study.
-
-The scope includes one lightweight Join-family variant and four static schedulers. It excludes neural embeddings, learned verification, the full Blocking/Sorting design space, streaming ingestion, and entity clustering. A result is a ranked list of candidate pairs, not a deployed matching classifier or an entity-resolution product.
-
-## 3. Technical design and implementation
+## 2. Methods
 
 | Stage | Representation | Implementation |
 | --- | --- | --- |
@@ -58,7 +38,7 @@ The scope includes one lightweight Join-family variant and four static scheduler
 
 The code separates CSV validation, candidate generation, scheduling, and evaluation under src/pem/. Experiment scripts save configurations, source/input hashes, ranked pairs, and curves. Raw datasets and reference-library sources remain outside version control. No upstream scheduling or candidate-generation source is copied into the core implementation; reference methods are used only in checksum-verified comparison scripts.
 
-### 3.1 Candidate generation and weighting
+### 2.1 Candidate generation and weighting
 
 Record attributes are concatenated without using column names. IDs are excluded, as is Cora's identifier-like label field. Unicode NFKC normalization, case folding, and whitespace compression are applied consistently. Character n-grams are counted; empty or short texts may yield no candidates rather than fabricated zero-score neighbors.
 
@@ -73,7 +53,7 @@ For linkage, IDF is fitted on the union of both record sources. An inverted inde
 
 Candidate construction uses sparse dictionaries rather than a dense Cartesian-product matrix. Its work depends on term postings visited by each query and can still approach quadratic behavior on common n-grams. Selecting k targets per query uses a heap-based top-k operation. Vector and graph storage depend on represented terms and retained edges; the implementation does not claim a new asymptotic improvement over the original approach.
 
-### 3.2 Scheduling algorithms and data structures
+### 2.2 Scheduling algorithms and data structures
 
 | Method | Ordering rule |
 | --- | --- |
@@ -86,7 +66,7 @@ EC uses a full sort, costing O(E log E); it does not implement the paper's bound
 
 These BFS and DFS names describe scheduling of candidate neighborhoods, not ordinary traversal of connected components. The ranking is static: verification outcomes do not update it. The implemented Hybrid follows the global first-edge sort (Maciejewski et al., 2025, Section 6). The pinned pyJedAI HB routine emits first edges in node-mean order (AI Team – University of Athens, 2026). Our audit records this implementation difference.
 
-## 4. Correctness validation and metrics
+## 3. Validation and metrics
 
 The local suite has 29 passing tests. It checks hand-computed strategy orders, input-order invariance under ties, budget prefixes, undirected duplicate removal, sparse joins against exhaustive cosine calculation, empty/invalid inputs, ID and label isolation, dataset preparation, grid coverage, resource signatures, and end-to-end demos. These checks support implementation correctness on the covered cases; they are not a proof of equivalence to every upstream workflow.
 
@@ -106,7 +86,7 @@ An expanded source audit checks 1,888 strategy/budget cases on 100 random bipart
 
 Candidate construction also differs: upstream's vectorizer path indexes individual characters, permitting zero-score pairs without shared q-grams. Its no-neighborhood-cache selection path can retain more than k tied neighbors, whereas our join always keeps at most k positive-overlap neighbors per query. Upstream selection favors numeric target IDs; ours uses string IDs. Exact upstream vectorization and full end-to-end equivalence remain unverified. Existing experiments evaluate the declared independent variant.
 
-## 5. Experimental setup
+## 4. Experimental setup
 
 | Dataset | Records | Unique true pairs | Relation to paper |
 | --- | --- | --- | --- |
@@ -131,11 +111,9 @@ Timing excludes process startup, imports, input loading, hashing, and output ser
 | Plotting environment | Python 3.12; Matplotlib 3.11.2; NumPy 2.5.5 |
 | Resource stage budget | Largest configured budget, measured separately from input loading |
 
-<!-- pagebreak -->
+## 5. Results
 
-## 6. Results
-
-### 6.1 Fixed baseline and early effectiveness
+### 5.1 Fixed baseline and early effectiveness
 
 | Dataset / budget | EC | BFS | DFS | Hybrid |
 | --- | --- | --- | --- | --- |
@@ -143,7 +121,7 @@ Timing excludes process startup, imports, input loading, hashing, and output ser
 | Abt–Buy (D2) / B=1,076 | 0.6385 | 0.8476 | 0.0994 | 0.8476 |
 | Cora mirror variant / B=62,891 | 0.1609 | 0.1609 | 0.1609 | 0.1609 |
 
-Table 1. Recall@B at B equal to all unique true pairs. All schedulers use identical candidates and weights within each dataset. These are measured values, not values copied from the paper.
+Table 1. Fixed-baseline Recall@B at a budget equal to the number of unique true pairs. All schedulers use identical candidates and weights within each dataset.
 
 Abt–Buy shows a clear ordering effect in this fixed configuration: BFS and Hybrid find 84.76% of the 1,076 matches by budget 1,076, compared with EC's 63.85% and DFS's 9.94%. Hybrid has higher fixed-budget PR than BFS at this first budget (0.4515 versus 0.4139). This does not establish a universal ranking or statistical significance.
 
@@ -159,7 +137,7 @@ Figure 1. Fixed-baseline progression. Rows correspond to D1, D2, and the Cora mi
 
 <!-- pagebreak -->
 
-### 6.2 Complete-grid sensitivity
+### 5.2 Complete-grid sensitivity
 
 | Dataset | Strategy | Settings | Median mean PR | Range |
 | --- | --- | --- | --- | --- |
@@ -196,7 +174,7 @@ Figure 3. Scheduling sensitivity. Each dot is one predeclared setting's mean fix
 
 <!-- pagebreak -->
 
-### 6.3 Resource measurements
+### 5.3 Resource measurements
 
 | Dataset | Stage | Median ms | Observed ms range | Peak RSS MiB |
 | --- | --- | --- | --- | --- |
@@ -228,13 +206,13 @@ Figure 4. Resource measurements for the fixed baseline. Left: measured stage dur
 
 <!-- pagebreak -->
 
-## 7. Comparison with the paper and limitations
+## 6. Comparison with the original study
 
 Maciejewski et al. (2025, Section 7.3) report strong Join-family BFS results on D2 and a different best-method ordering on D1, using per-scheduler selected configurations. Their overall best Join workflow uses character 5-grams, TF-IDF, Euclidean similarity, and five neighbors. Our controlled cosine pipeline asks a narrower question. It does not reproduce the original parameter search, all workflow families, model-based comparisons, or exact figures.
 
-Some qualitative behavior is compatible with the paper, but the ranking is not universally reproduced. Our D2 fixed baseline gives Hybrid greater first-budget PR than BFS, while D1 DFS performs poorly at k=10. The report preserves these outcomes. Differences in input versions, IDF smoothing, similarity function, indexing context, tie handling, Hybrid specification, AUC integration, and dependency revision prevent a direct numerical replication claim.
+Under the fixed baseline, Hybrid attains greater first-budget PR than BFS on D2, and DFS performs poorly on D1 at k=10. Comparability with the published experiments depends on input versions, IDF smoothing, similarity function, indexing context, tie handling, Hybrid specification, AUC integration, and the historical dependency revision. The baseline results characterize scheduler behavior under the controlled configuration.
 
-### 7.1 Table 5 replay across three datasets
+### 6.1 Table 5 replay across three datasets
 
 We replayed the published EC, BFS, DFS, and Hybrid Join configurations on D1, D2, and D4 (Maciejewski, 2025). We preserved each workflow’s settings and the driver’s default selection of all fields. For D4, the author driver’s default CSV parser fails on literal quotes in our environment. Using the configured percent delimiter and treating quotes as text preserved all 2,616 and 2,294 records and 2,224 labeled pairs.
 
@@ -250,27 +228,27 @@ Abt–Buy and DBLP–ACM came close to the published curves. Restaurants showed 
 
 A controlled check gives both schedulers identical candidates, weights, and left-side neighborhoods. BFS agrees at all 11,967 Restaurants positions and all 7,371 Abt–Buy positions. DBLP–ACM BFS agrees at 17,051 of 17,061. The ten remaining positions have the same true-match indicators, so all ten recall and AUC values are identical.
 
-Hybrid differs in its first round. The pinned library visits nodes by average weight, while our Hybrid sorts the best edges globally, as described in Section 6. On shared Abt neighborhoods, both versions reach the same first-budget recall. Our order finds matches earlier and gains 2.82 percentage points of AUC in that setting.
+Hybrid differs in its first round. The pinned library visits nodes by average weight, while our Hybrid sorts the best edges globally, following Maciejewski et al. (2025, Section 6). On shared Abt–Buy neighborhoods, both versions reach the same first-budget recall. The global sort finds matches earlier and gains 2.82 percentage points of AUC in that setting.
 
-### 7.2 Limits of the experiments
+### 6.2 Limitations
 
 The controlled evaluation covers two linkage datasets and a Cora mirror. The Table 5 replay covers three linkage datasets. Both use ideal verification, so their curves do not measure errors from a learned matcher. The small parameter grid does not establish an optimal method, and no held-out strategy selector is trained. Resource observations depend on this workstation and background load. Full-worker RSS is not incremental algorithm memory, and all resource timers are measured at the maximum configured budget rather than separately at every budget.
 
-The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The supplied Cora mirror has 1,879 records and 62,891 positive pairs, compared with 1,878 and 62,892 in Table 2. The paper’s exact labels and historical dependency versions remain unverified. We measured resources on one Mac, so the timings cannot validate the paper’s cross-hardware performance.
+The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The Cora mirror has 1,879 records and 62,891 positive pairs, compared with 1,878 and 62,892 in the original paper’s Table 2. The paper’s exact labels and historical dependency versions remain unverified. The resource measurements characterize execution on the tested Mac.
 
-## 8. Challenges and lessons learned
+## 7. Discussion and conclusions
 
-The most important lesson is to separate candidate recall from scheduling effectiveness. A candidate generator may retain every match yet order ambiguous pairs badly, as in D1, or discard most positives before any ordering is attempted, as in Cora. Both checks are necessary before interpreting progressive curves.
+Candidate recall and scheduling effectiveness impose distinct limits on early match discovery. Restaurants retains all true pairs in the fixed baseline, yet ambiguous candidates dominate the early ordering. Cora loses most true pairs during candidate generation, which caps recall for every scheduler. Progressive recall curves are best interpreted alongside the candidate-recall ceiling.
 
-A second lesson is that a metric name does not guarantee the same integration convention. Checking the actual AUC routine exposed a denominator and exhaustion difference. Checking source against the paper also revealed the Hybrid discrepancy. We kept both the paper-based implementation and the version-specific audit rather than changing conventions to obtain a favorable comparison.
+The source audit identifies two implementation details that affect comparability. The pinned AUC routine differs from the fixed-budget metric in its denominator and treatment of candidate exhaustion. The pinned Hybrid routine also orders its first round differently from the description in the original paper. The reported comparisons use the metric and ordering convention appropriate to each experiment.
 
-A third lesson is that reproducibility requires executable preprocessing, explicit input versions, deterministic ordering, and measurement boundaries. The pipeline records hashes and retains every declared setting. Repeated timing runs characterize execution variability; they do not supply new independent matching datasets. These controls make failures and limitations reviewable.
+The three-dataset replay closely matches the published Join results on Abt–Buy and DBLP–ACM, while Restaurants shows larger differences. Reproducibility relies on versioned inputs, deterministic ordering, and explicit measurement boundaries. Repeated resource trials characterize execution variability for the tested configurations.
 
-## 9. Reproducibility and deliverable links
+## 8. Reproducibility and artifact availability
 
 An independent source tree and fresh virtual environment with no installed packages or pip passed 29 tests, re-prepared checksum-verified cached inputs, and reproduced all 120 fixed-baseline quality rows. The full check additionally reproduced 1,680 grid rows and completed 75 resource jobs with matching output signatures. The maximum grid quality difference was 0.0e+00. Timing and RSS values are not required to match across repetitions.
 
-A separate Python 3.12 environment installed the pinned plotting packages and generated the report figures. Benchmark inputs are pinned and checked by file length, Git blob identifier, and SHA-256 before preparation.
+The report figures were generated in a separate Python 3.12 environment with pinned plotting dependencies. Benchmark inputs are verified by file length, Git blob identifier, and SHA-256 before preparation.
 
 ```text
 python3 scripts/prepare_benchmarks.py --download
@@ -281,13 +259,29 @@ python3 scripts/benchmark_resources.py
 python3 scripts/verify_reproduction.py --full
 ```
 
-The repository README gives the fixed-baseline, plotting, and report rebuild commands. Configurations and result CSVs are versioned; raw datasets, virtual environments, and transient runs are excluded. Each report table is generated from saved CSVs, and report/evidence_registry.json binds report blocks to evidence files and hashes. Human verification is explicitly pending rather than represented as completed.
+The repository contains the replication code, configurations, result tables, and instructions for obtaining the pinned inputs and regenerating the figures. Result CSVs and input manifests record the measured outputs and their provenance.
 
-Project repository: https://github.com/kelvinhh/progressive_entity_matching
+Replication repository: https://github.com/kelvinhh/progressive_entity_matching
 
-Video demonstration link pending: the recording guide is at docs/video_script.md and the 9-minute presentation script is at presentation/script.md. After recording and uploading, set video_url in report/team_metadata.json and rebuild this report.
+<!-- pagebreak -->
 
-The repository URL was reachable through the GitHub branch API at the recorded remote revision. Upload status is not determined by the local report builder; check the repository before sharing deliverables.
+## 9. Author information and contributions
+
+| Name | Student number | Undergraduate major |
+| --- | --- | --- |
+| PAN Haonian | 60029039 | Mathematics |
+| WANG Yashi | 60926887 | Network Engineering |
+| LIN Zhijian | 60506371 | Electronic Business |
+| SHEN Tao | 60797526 | Computer Science |
+| LI Yihui | 60451042 | Mathematics and Applied Mathematics |
+
+| Author | Contribution |
+| --- | --- |
+| PAN Haonian | Core pipeline implementation: CSV loading and normalization, sparse character n-gram TF-IDF cosine candidate generation and weighting, and the corresponding correctness tests. |
+| WANG Yashi | Core algorithm implementation: EC, BFS, DFS, and Hybrid scheduling strategies, evaluation metrics and recall curves, and the scheduling/evaluation test suite. |
+| LIN Zhijian | Benchmark data acquisition and preparation: checksum-pinned dataset conversion scripts and configurations, plus reference verification and the executable component audit against the pinned pyJedAI library. |
+| SHEN Tao | Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures. |
+| LI Yihui | Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation. |
 
 ## 10. References
 
@@ -296,16 +290,3 @@ AI Team – University of Athens. (2026). *pyJedAI* (Commit eb44609) [Computer s
 Maciejewski, J. (2025). *PER-Design-Space-Exploration* (Commit 09eeb4a) [Computer software]. GitHub. <https://github.com/JacobMaciejewski/PER-Design-Space-Exploration/tree/09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd>
 
 Maciejewski, J., Nikoletos, K., Papadakis, G., & Velegrakis, Y. (2025). Progressive entity matching: A design space exploration. *Proceedings of the ACM on Management of Data*, *3*(1), Article 65. <https://doi.org/10.1145/3709715>
-
-Yang, Y. (2026). *DSC5003: Introduction* [PowerPoint slides]. City University of Hong Kong.
-
-## Appendix. Administrative completion fields
-
-| Field | Status / action |
-| --- | --- |
-| Group names and undergraduate majors | Filled: 5 members — PAN Haonian, WANG Yashi, LIN Zhijian, SHEN Tao, LI Yihui |
-| Individual contributions | Filled: 5 entries; confirm the draft wording in report/team_metadata.json. |
-| Project code / final filename | Project code DSC5003; filename DSC5003-report.pdf. |
-| Deadline / updated course instructions | Not supplied; supplied project slides are tentative. |
-| Video and submission | Pending: record the 8–10 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild. |
-| Human scientific review | Pending. Machine checks do not replace author review. |

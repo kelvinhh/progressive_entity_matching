@@ -77,7 +77,11 @@ def render(block):
         command = "section" if kind == "heading" else "subsection"
         if numbered:
             return rf"\{command}{{{tex(numbered.group(2))}}}"
-        return rf"\{command}*{{{tex(text)}}}"
+        title = tex(text)
+        return "\n".join([
+            rf"\{command}*{{{title}}}",
+            rf"\addcontentsline{{toc}}{{{command}}}{{{title}}}",
+        ])
     if kind == "paragraph":
         if reference := block.get("reference"):
             parts = [tex(part) for part in reference.split("*")]
@@ -117,9 +121,9 @@ def render(block):
 def render_front_matter(blocks):
     abstract = next(i for i, block in enumerate(blocks) if block["type"] == "heading")
     for block in blocks[:abstract]:
-        if block["type"] == "table":
-            yield "\n".join([r"\begin{ReportAuthors}", table(block, compact=True),
-                             r"\end{ReportAuthors}"])
+        if block.get("role") == "byline":
+            names = r"\quad ".join(rf"\mbox{{{tex(name)}}}" for name in block["text"].split(" · "))
+            yield rf"\ReportAuthors{{{names}}}"
         else:
             yield render(block)
     yield rf"\begin{{ReportAbstract}}{{{tex(blocks[abstract]['text'])}}}"

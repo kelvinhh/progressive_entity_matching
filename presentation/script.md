@@ -8,23 +8,23 @@ recording within the course's 8–10 minute window.
 
 | Presenter | Slides | Topic | Time | Duration |
 | --- | --- | --- | --- | --- |
-| Pan Haonian | 1–6 | Paper, scope, and candidate generation | 0:00–2:00 | 2:00 |
+| PAN Haonian | 1–6 | Paper, scope, and candidate generation | 0:00–2:00 | 2:00 |
 | WANG Yashi | 7–8 | Scheduling and correctness checks | 2:00–3:35 | 1:35 |
 | LIN Zhijian | 9–10 | Datasets and reference audit | 3:35–5:10 | 1:35 |
-| Tao Shen | 11–12 | Baseline and sensitivity results | 5:10–6:40 | 1:30 |
-| Yihui Li | 13–15 | Resources, Table 5 replay, and conclusions | 6:40–9:00 | 2:20 |
+| SHEN Tao | 11–12 | Baseline and sensitivity results | 5:10–6:40 | 1:30 |
+| LI Yihui | 13–15 | Resources, Table 5 replay, and conclusions | 6:40–9:00 | 2:20 |
 
 ---
 
-## Pan Haonian - Slide 1: Progressive Entity Matching (0:00-0:16, 16 s)
+## PAN Haonian - Slide 1: Progressive Entity Matching (0:00-0:16, 16 s)
 
 **On slide:** Cover title, paper citation (SIGMOD 2025), terminal summary card (`3 benchmarks`, `4 schedulers`, `42 settings`, `0.0 diff`), and team list.
 
-> Good morning. I'm Pan Haonian. Our team independently implemented part of
+> Good morning. I'm PAN Haonian. Our team independently implemented part of
 > the SIGMOD 2025 paper Progressive Entity Matching: A Design Space
 > Exploration. We tested whether we could recover its scheduling results.
 
-## Pan Haonian - Slide 2: Presentation Roadmap (0:16-0:30, 14 s)
+## PAN Haonian - Slide 2: Presentation Roadmap (0:16-0:30, 14 s)
 
 **On slide:** 7-row roadmap table mapping sections `01-07` to presenters and slide numbers, plus the `9:00 rehearsal target` summary strip.
 
@@ -32,7 +32,7 @@ recording within the course's 8–10 minute window.
 > datasets, Tao presents the results, and Yihui closes with the direct Abt-Buy
 > replay.
 
-## Pan Haonian - Slide 3: Background & Problem Statement (0:30-0:52, 22 s)
+## PAN Haonian - Slide 3: Background & Problem Statement (0:30-0:52, 22 s)
 
 **On slide:** Left 3 concept cards (Entity Matching, Quadratic Bottleneck, Progressive Matching) + right Core Question card (`Recall@B`, `PR@B`).
 
@@ -41,7 +41,7 @@ recording within the course's 8–10 minute window.
 > Progressive matching checks promising pairs first so we can still find
 > useful matches if the comparison budget runs out.
 
-## Pan Haonian - Slide 4: Paper Design Space (SIGMOD 2025) (0:52-1:14, 22 s)
+## PAN Haonian - Slide 4: Paper Design Space (SIGMOD 2025) (0:52-1:14, 22 s)
 
 **On slide:** 4-stage pipeline flow (`Filtering -> Weighting -> Scheduling -> Matching`) + bottom contribution & replication focus banner.
 
@@ -50,7 +50,7 @@ recording within the course's 8–10 minute window.
 > Matching verifies each pair. We changed one stage at a time where possible,
 > so we could see which choices affected the result.
 
-## Pan Haonian - Slide 5: Controlled Replication Scope (1:14-1:36, 22 s)
+## PAN Haonian - Slide 5: Controlled Replication Scope (1:14-1:36, 22 s)
 
 **On slide:** Left In-Scope card vs. right Out-of-Scope card + bottom rationale banner.
 
@@ -59,7 +59,7 @@ recording within the course's 8–10 minute window.
 > verifier. Recall measures how many matches we find by a given budget.
 > Progressive recall also rewards finding those matches earlier.
 
-## Pan Haonian - Slide 6: Candidate Generation & Weighting (1:36-2:00, 24 s)
+## PAN Haonian - Slide 6: Candidate Generation & Weighting (1:36-2:00, 24 s)
 
 **On slide:** 4-step pipeline (`Normalize -> Character n-grams -> TF-IDF Cosine -> Top-k Pruning`), linkage/dedup details card, and dark weighting formulas card.
 
@@ -68,7 +68,7 @@ recording within the course's 8–10 minute window.
 > neighbors. In a bilateral join we take the union of both directions. For
 > deduplication, we remove self-pairs and keep each pair once.
 
-▶ "Now Wang Yashi will cover scheduling and verification."
+▶ "Now WANG Yashi will cover scheduling and verification."
 
 ---
 
@@ -126,11 +126,11 @@ recording within the course's 8–10 minute window.
 > other checks how closely the public workflow can reproduce the published
 > results.
 
-▶ "Tao Shen will now share our results."
+▶ "SHEN Tao will now share our results."
 
 ---
 
-## Tao Shen - Slide 11: Fixed-Baseline Results (Recall@B = |Truth|) (5:10-5:53, 43 s)
+## SHEN Tao - Slide 11: Fixed-Baseline Results (Recall@B = |Truth|) (5:10-5:53, 43 s)
 
 **On slide:** Baseline Recall@B table (highlighting D2 `0.8476` and DFS lows) + 3 dataset diagnostic cards (Abt-Buy, Restaurants, Cora).
 
@@ -142,7 +142,7 @@ recording within the course's 8–10 minute window.
 > 16.09 percent of its true pairs reach the scheduler, so the remaining
 > matches cannot be recovered by changing the order.
 
-## Tao Shen - Slide 12: Sensitivity Sweep Across 42 Settings (5:53-6:40, 47 s)
+## SHEN Tao - Slide 12: Sensitivity Sweep Across 42 Settings (5:53-6:40, 47 s)
 
 **On slide:** Full-width `scheduling_sensitivity.png` scatter plot + 3 bottom cards (Grid Coverage, Candidate Leverage, Reporting Discipline).
 
@@ -158,7 +158,7 @@ recording within the course's 8–10 minute window.
 
 ---
 
-## Yihui Li - Slide 13: Runtime & Memory Profiling (6:40-7:14, 34 s)
+## LI Yihui - Slide 13: Runtime & Memory Profiling (6:40-7:14, 34 s)
 
 **On slide:** Left `resource_comparison.png` (log-scale runtime + peak RSS) + right 3 metric cards (`66 ms / 983 ms / 8.31 s` vs. `1.5-23.5 ms`).
 
@@ -169,7 +169,7 @@ recording within the course's 8–10 minute window.
 > loading. Peak resident memory covers the full worker, so these are different
 > measurement boundaries.
 
-## Yihui Li - Slide 14: Table 5 Replay Across Three Datasets (7:14-8:23, 69 s)
+## LI Yihui - Slide 14: Table 5 Replay Across Three Datasets (7:14-8:23, 69 s)
 
 **On slide:** Largest AUC gap and agreement on leading methods for four published Join configurations per dataset. Shared-candidate BFS and Hybrid checks below.
 
@@ -187,7 +187,7 @@ recording within the course's 8–10 minute window.
 
 **Sources:** Paper §§6–7 and Table 5. results/table5_comparison/summary.csv and alignment.csv.
 
-## Yihui Li - Slide 15: Lessons Learned & Conclusion (8:23-9:00, 37 s)
+## LI Yihui - Slide 15: Lessons Learned & Conclusion (8:23-9:00, 37 s)
 
 **On slide:** 3 numbered lesson cards (`01`, `02`, `03`) + dark clean-env verification & GitHub closing banner.
 

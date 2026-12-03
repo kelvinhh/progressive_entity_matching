@@ -23,8 +23,8 @@ Edit [team_metadata.json](team_metadata.json) to provide the actual data:
 }
 ```
 
-The schema is filled with the five group members (all Data Science) and a
-contribution draft built from the recorded work items. Confirm the contribution
+The schema is filled with the five group members and their undergraduate majors,
+plus a contribution draft built from the recorded work items. Confirm the contribution
 wording before submission. The submission deadline and any updated course
 instructions were not provided; the supplied project slides are labeled
 tentative.
@@ -81,7 +81,7 @@ not claim a successful cold network test.
 
 ## Review and provenance
 
-The report cites the original paper, reference repositories, and course slides.
+The report cites the original paper and reference repositories.
 Bibliographic metadata for the replicated paper were checked against its supplied
 PDF. The team must confirm the individual contributions.
 

@@ -3,18 +3,18 @@
   "track": "Track 2: Research Paper Replication",
   "project_code": "DSC5003",
   "members": [
-    {"name": "Pan Haonian", "student_id": "60029039", "undergraduate_major": "Data Science"},
-    {"name": "WANG Yashi", "student_id": "60926887", "undergraduate_major": "Data Science"},
-    {"name": "LIN Zhijian", "student_id": "60506371", "undergraduate_major": "Data Science"},
-    {"name": "Tao Shen", "student_id": "60797526", "undergraduate_major": "Data Science"},
-    {"name": "Yihui Li", "student_id": "60451042", "undergraduate_major": "Data Science"}
+    {"name": "PAN Haonian", "student_id": "60029039", "undergraduate_major": "Mathematics"},
+    {"name": "WANG Yashi", "student_id": "60926887", "undergraduate_major": "Network Engineering"},
+    {"name": "LIN Zhijian", "student_id": "60506371", "undergraduate_major": "Electronic Business"},
+    {"name": "SHEN Tao", "student_id": "60797526", "undergraduate_major": "Computer Science"},
+    {"name": "LI Yihui", "student_id": "60451042", "undergraduate_major": "Mathematics and Applied Mathematics"}
   ],
   "contributions": [
-    {"name": "Pan Haonian", "actual_contribution": "Core pipeline implementation: CSV loading and normalization, sparse character n-gram TF-IDF cosine candidate generation and weighting, and the corresponding correctness tests."},
+    {"name": "PAN Haonian", "actual_contribution": "Core pipeline implementation: CSV loading and normalization, sparse character n-gram TF-IDF cosine candidate generation and weighting, and the corresponding correctness tests."},
     {"name": "WANG Yashi", "actual_contribution": "Core algorithm implementation: EC, BFS, DFS, and Hybrid scheduling strategies, evaluation metrics and recall curves, and the scheduling/evaluation test suite."},
     {"name": "LIN Zhijian", "actual_contribution": "Benchmark data acquisition and preparation: checksum-pinned dataset conversion scripts and configurations, plus reference verification and the executable component audit against the pinned pyJedAI library."},
-    {"name": "Tao Shen", "actual_contribution": "Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures."},
-    {"name": "Yihui Li", "actual_contribution": "Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation."}
+    {"name": "SHEN Tao", "actual_contribution": "Experimental execution and analysis: the 42-setting sensitivity sweep, resource benchmarking, result summarization, and the sensitivity/resource figures."},
+    {"name": "LI Yihui", "actual_contribution": "Reproducibility and reporting: fresh-environment reproduction verification, report drafting, evidence registry, report figures, and PDF validation."}
   ],
   "submission_deadline": null,
   "repository_url": "https://github.com/kelvinhh/progressive_entity_matching",

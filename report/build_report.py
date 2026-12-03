@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build the course technical report from measured result tables and explicit team metadata.
+"""Build the replication report from measured result tables and team metadata.
 
 Outputs JSON for the native renderer, editable Markdown, a standalone HTML copy,
-and an evidence ledger. No author identities, contributions, deadlines, or results
-are inferred. The document remains a technical draft pending human review.
+and an evidence ledger.
 """
 from __future__ import annotations
 
@@ -66,49 +65,38 @@ def main():
         page()
 
     add("title", "Progressive Entity Matching:\nA Focused Replication")
-    add("subtitle", "DSC-5003 · Track 2 · Technical report")
-    if not team["members"] or not team["contributions"]:
-        note("TECHNICAL DRAFT — Group identities, actual individual contributions, and human review remain to be completed.", "E12", "E15")
+    add("subtitle", "DSC-5003 · Technical report")
     if team["members"]:
-        first_page_rows = [["Group member", "Student number"]]
-        first_page_rows += [[m["name"], m.get("student_id") or "Not supplied"] for m in team["members"]]
-        table(first_page_rows, [1.8, 1.4], "E12")
+        byline = " · ".join(f"{m['name']} ({m['student_id']})" if m.get("student_id") else m["name"]
+                            for m in team["members"])
+        add("paragraph", byline, evidence=["E12"], role="byline")
     h("Abstract")
-    p("This project independently implements a controlled subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025). We study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.", "E1", "E9")
-    p("The controlled baseline covers two linkage benchmarks and a Cora deduplication mirror. A fixed baseline produces 120 metric rows; the complete 42-setting sensitivity grid produces 1,680 rows. Resource measurements comprise 75 fresh-process trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.", "E3", "E4", "E5", "E14", "E19")
-    table([["Completed evidence", "Coverage"], ["Fixed baseline", "3 datasets × 4 schedulers × 10 budgets = 120 rows"], ["Sensitivity grid", "42 settings × 4 schedulers × 10 budgets = 1,680 rows"], ["Resource trials", "15 dataset/stage groups × 5 measured trials = 75 jobs"], ["Correctness and reproduction", f"{reproduction['tests_passed']} tests; {reference['verified_cases']} upstream AUC checks; complete grid reproduced"]], [1, 2.4], "E3", "E4", "E5", "E7", "E8")
+    p("We independently implement a subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025) to study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.", "E1", "E9")
+    p("The controlled evaluation uses two linkage benchmarks and a Cora deduplication mirror. It includes a fixed baseline, a sensitivity analysis over 42 configurations, and 75 fresh-process resource trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.", "E3", "E4", "E5", "E14", "E19")
+    table([["Evaluation component", "Coverage"], ["Fixed baseline", "3 datasets × 4 schedulers × 10 budgets = 120 rows"], ["Sensitivity grid", "42 settings × 4 schedulers × 10 budgets = 1,680 rows"], ["Resource trials", "15 dataset/stage groups × 5 measured trials = 75 jobs"], ["Correctness and reproduction", f"{reproduction['tests_passed']} tests; {reference['verified_cases']} upstream AUC checks; complete grid reproduced"]], [1, 2.4], "E3", "E4", "E5", "E7", "E8")
 
     page()
-    h("1. Group information and contributions")
-    p("The course slides require all group members' names and undergraduate majors, plus a breakdown of actual contributions (Yang, 2026, slides 5–9). The tables below list the five group members and their roles.", "E2", "E12")
-    member_rows = [["Name", "Student number", "Undergraduate major"]]
-    member_rows += [[m["name"], m.get("student_id") or "Not supplied", m["undergraduate_major"]] for m in team["members"]] or [["Not supplied", "Not supplied", "Not supplied"]]
-    table(member_rows, [1, 1, 1.5], "E12")
-    contribution_rows = [["Member", "Actual contribution"]]
-    contribution_rows += [[m["name"], m["actual_contribution"]] for m in team["contributions"]] or [["Not supplied", "Must be confirmed by the team."]]
-    table(contribution_rows, [1, 2.5], "E12")
+    h("1. Introduction")
+    p("Progressive entity matching aims to identify matching record pairs early when only a limited number of pairs can be verified. Maciejewski et al. (2025) organize this problem into filtering, weighting, scheduling, and matching in “Progressive Entity Matching: A Design Space Exploration,” published in Proceedings of the ACM on Management of Data (SIGMOD 2025). They evaluate workflow configurations across 10 record-linkage and 8 deduplication datasets.", "E1")
+    p("We study how scheduling affects early recall when candidate pairs and similarity weights are held fixed. The scheduling layer offers a controlled comparison because each strategy orders the same weighted candidate graph. We also evaluate the published Join configurations separately to compare with the original numerical results.", "E1", "E3", "E4", "E9", "E19")
+    p("The independent implementation combines a sparse Join-family candidate generator with four static schedulers. Its output is a ranked list of candidate pairs. The scope excludes neural embeddings, learned verification, the full Blocking and Sorting design space, streaming ingestion, and entity clustering.", "E9")
 
-    h("2. Paper overview and selection motivation")
-    p("Maciejewski et al. (2025) present “Progressive Entity Matching: A Design Space Exploration” in Proceedings of the ACM on Management of Data, volume 3, issue 1, article 65 (SIGMOD 2025). The paper organizes progressive matching into filtering, weighting, scheduling, and matching. It evaluates combinations across 10 record-linkage and 8 deduplication datasets; its contribution is a design-space framework and experimental exploration rather than a single learned matching model.", "E1")
-    p("We selected the paper because its scheduling layer supports a focused, testable course replication. Our question is: for a fixed candidate graph and similarity weights, which ordering discovers true pairs earlier? This isolates ordering quality from candidate-generation changes. It differs from selecting the best end-to-end configuration separately for each method, as done in parts of the original study.", "E1", "E9", "E4")
-    p("The scope includes one lightweight Join-family variant and four static schedulers. It excludes neural embeddings, learned verification, the full Blocking/Sorting design space, streaming ingestion, and entity clustering. A result is a ranked list of candidate pairs, not a deployed matching classifier or an entity-resolution product.", "E9")
-
-    h("3. Technical design and implementation")
+    h("2. Methods")
     table([["Stage", "Representation", "Implementation"], ["Filtering", "Sparse per-query overlap scores", "Character n-gram inverted index; retain positive-score top-k neighbors"], ["Weighting", "L2-normalized sparse vectors", "Joint-corpus smoothed TF-IDF and cosine similarity"], ["Scheduling", "Weighted candidate edges / neighborhoods", "EC, BFS, DFS, or Hybrid, truncated by a verification budget"], ["Matching / evaluation", "Positive-pair set", "Oracle membership lookup; labels read only after candidates are generated"]], [0.65, 1.15, 2.2], "E9")
     p("The code separates CSV validation, candidate generation, scheduling, and evaluation under src/pem/. Experiment scripts save configurations, source/input hashes, ranked pairs, and curves. Raw datasets and reference-library sources remain outside version control. No upstream scheduling or candidate-generation source is copied into the core implementation; reference methods are used only in checksum-verified comparison scripts.", "E9", "E7", "E14")
 
-    sh("3.1 Candidate generation and weighting")
+    sh("2.1 Candidate generation and weighting")
     p("Record attributes are concatenated without using column names. IDs are excluded, as is Cora's identifier-like label field. Unicode NFKC normalization, case folding, and whitespace compression are applied consistently. Character n-grams are counted; empty or short texts may yield no candidates rather than fabricated zero-score neighbors.", "E9", "E14")
     code("idf(t) = ln((1 + N) / (1 + df(t))) + 1\nw(t,d) = count(t,d) * idf(t)\nv(d) = w(d) / ||w(d)||_2\nsim(a,b) = dot(v(a), v(b))", "E9")
     p("For linkage, IDF is fitted on the union of both record sources. An inverted index accumulates dot-product scores only for overlapping terms. The top k positive-overlap targets are retained for each query; bilateral indexing unions two directed joins and keeps the maximum score for repeated pairs. For deduplication, each record queries the shared index, self-pairs are excluded, and the undirected top-k lists are canonicalized and unioned. Consequently, final undirected degree can exceed k.", "E9")
     p("Candidate construction uses sparse dictionaries rather than a dense Cartesian-product matrix. Its work depends on term postings visited by each query and can still approach quadratic behavior on common n-grams. Selecting k targets per query uses a heap-based top-k operation. Vector and graph storage depend on represented terms and retained edges; the implementation does not claim a new asymptotic improvement over the original approach.", "E9")
 
-    sh("3.2 Scheduling algorithms and data structures")
+    sh("2.2 Scheduling algorithms and data structures")
     table([["Method", "Ordering rule"], ["EC", "Globally sort edges by decreasing weight, then retain the budget prefix."], ["DFS", "Rank nodes by mean incident-edge weight; exhaust each sorted neighborhood before moving to the next node."], ["BFS", "Use the same node ranking, then emit one neighborhood position per node per round."], ["Hybrid", "Globally sort each neighborhood's best edge; afterward visit remaining edges in node-mean order."]], [0.55, 3.45], "E1", "E9")
     p("EC uses a full sort, costing O(E log E); it does not implement the paper's bounded-heap optimization. Node-centric methods sort nodes and neighborhoods, with O(E + V log V + sum_v degree(v) log degree(v)) work. Lists hold sorted neighborhoods and a set prevents duplicate emissions. Linkage schedules one declared partition (left by default). Deduplication represents both endpoints; duplicate adjacency entries consume their local round position but not a verification-budget slot. Ties use string IDs deterministically.", "E1", "E9")
     p("These BFS and DFS names describe scheduling of candidate neighborhoods, not ordinary traversal of connected components. The ranking is static: verification outcomes do not update it. The implemented Hybrid follows the global first-edge sort (Maciejewski et al., 2025, Section 6). The pinned pyJedAI HB routine emits first edges in node-mean order (AI Team – University of Athens, 2026). Our audit records this implementation difference.", "E1", "E7", "E9", "E14")
 
-    h("4. Correctness validation and metrics")
+    h("3. Validation and metrics")
     p(f"The local suite has {reproduction['tests_passed']} passing tests. It checks hand-computed strategy orders, input-order invariance under ties, budget prefixes, undirected duplicate removal, sparse joins against exhaustive cosine calculation, empty/invalid inputs, ID and label isolation, dataset preparation, grid coverage, resource signatures, and end-to-end demos. These checks support implementation correctness on the covered cases; they are not a proof of equivalence to every upstream workflow.", "E8", "E9")
     p("Let T be the set of all unique true pairs, C the generated candidates, and R(b) the fraction of T found after the first b comparisons. Candidate recall is |C ∩ T| / |T|. Recall@B uses the actually available prefix, so missing candidates remain false negatives. The perfect oracle is an evaluation device; it does not measure the accuracy of a real verification model.", "E1", "E9")
     code("Fixed-budget PR@B = (R(1) + ... + R(B)) / B\nPinned pyJedAI AUC = (R(1) + ... + R(L)) / (L + 1)\nL = min(B, number of available candidates)", "E9", "E7")
@@ -117,7 +105,7 @@ def main():
     p("An expanded source audit checks 1,888 strategy/budget cases on 100 random bipartite graphs, three real shared candidate graphs, 480 real-data AUC values, and nine Join fixtures. With aligned ID ordering, EC/BFS/DFS match the full D1 and D2 sequences. Cora's node-centric sequences differ because our deduplication neighborhoods include both endpoints while the upstream driver inserts only the smaller endpoint. Numeric versus string-ID ties also change some sequences. These are component checks with shared locally generated scores, not a run of the complete original pipeline.", "E17")
     p("Candidate construction also differs: upstream's vectorizer path indexes individual characters, permitting zero-score pairs without shared q-grams. Its no-neighborhood-cache selection path can retain more than k tied neighbors, whereas our join always keeps at most k positive-overlap neighbors per query. Upstream selection favors numeric target IDs; ours uses string IDs. Exact upstream vectorization and full end-to-end equivalence remain unverified. Existing experiments evaluate the declared independent variant.", "E17", "E14")
 
-    h("5. Experimental setup")
+    h("4. Experimental setup")
     dataset_rows = [["Dataset", "Records", "Unique true pairs", "Relation to paper"]]
     labels = {"d1_restaurants": "Restaurants (D1)", "d2_abt_buy": "Abt–Buy (D2)", "cora_large_variant": "Cora mirror variant"}
     for dataset in data_manifest["datasets"]:
@@ -130,22 +118,21 @@ def main():
     p("Timing excludes process startup, imports, input loading, hashing, and output serialization. RSS is the full worker lifetime peak through the measured stage, including interpreter and loaded inputs, converted from the platform's getrusage units. The two measures have different boundaries. Min–max ranges summarize five observations; they are not confidence intervals or evidence of five independent datasets.", "E5", "E6")
     table([["Item", "Recorded environment"], ["Experiment Python", environment["python"].split("\n")[0]], ["Operating system", environment["platform"]], ["Architecture", environment["machine"] + "; resource manifest CPU string: " + environment["cpu"]], ["Core dependencies", "Python standard library only"], ["Plotting environment", "Python 3.12; Matplotlib 3.11.2; NumPy 2.5.5"], ["Resource stage budget", "Largest configured budget, measured separately from input loading"]], [1, 2.4], "E6", "E10", "E11")
 
-    page()
-    h("6. Results")
-    sh("6.1 Fixed baseline and early effectiveness")
+    h("5. Results")
+    sh("5.1 Fixed baseline and early effectiveness")
     main_rows = [["Dataset / budget", "EC", "BFS", "DFS", "Hybrid"]]
     for dataset in data_manifest["datasets"]:
         key, truth = dataset["key"], dataset["expected_counts"][2]
         selected = {r["strategy"]: r for r in baseline if r["dataset"] == key and int(r["budget"]) == truth}
         main_rows.append([labels[key] + f"\nB={truth:,}"] + [f"{float(selected[s]['recall']):.4f}" for s in ["EC", "BFS", "DFS", "Hybrid"]])
     table(main_rows, [1.8, 0.7, 0.7, 0.7, 0.7], "E3")
-    note("Table 1. Recall@B at B equal to all unique true pairs. All schedulers use identical candidates and weights within each dataset. These are measured values, not values copied from the paper.", "E3")
+    note("Table 1. Fixed-baseline Recall@B at a budget equal to the number of unique true pairs. All schedulers use identical candidates and weights within each dataset.", "E3")
     p("Abt–Buy shows a clear ordering effect in this fixed configuration: BFS and Hybrid find 84.76% of the 1,076 matches by budget 1,076, compared with EC's 63.85% and DFS's 9.94%. Hybrid has higher fixed-budget PR than BFS at this first budget (0.4515 versus 0.4139). This does not establish a universal ranking or statistical significance.", "E3")
     p("Restaurants retains all true pairs in the baseline candidate set, but its early ordering is poor. EC finds one true pair in its first 89 comparisons. Of those 89 pairs, 78 have cosine above 0.999999. Repeated sparse profiles therefore create highly ambiguous priorities. This diagnostic shows that high similarity need not imply identity; it does not separately identify a causal effect of preprocessing or tie-breaking.", "E3", "E16")
     p("Cora's candidate recall is 0.1609 with 13,079 retained pairs. Even the smallest configured budget, 62,891, exceeds that candidate count, so final recall is identical for every scheduler across the ten budgets. Fixed-budget PR still reflects how early retained positives appear, followed by the declared constant tail. This is principally a candidate-generation limitation, not evidence that ordering can recover discarded pairs.", "E3")
     figure("baseline", "Figure 1. Fixed-baseline progression. Rows correspond to D1, D2, and the Cora mirror variant; columns show Recall@B and fixed-budget PR@B. Dashed gray lines in the recall panels mark the candidate-recall ceilings. Recall is held constant after candidates are exhausted. The budget axis is normalized by the number of all unique true pairs.", "E3", "E10")
 
-    sh("6.2 Complete-grid sensitivity")
+    sh("5.2 Complete-grid sensitivity")
     grouped = {}
     for row in sweep:
         grouped.setdefault((row["dataset"], row["strategy"], row["setting"]), []).append(float(row["progressive_recall"]))
@@ -161,7 +148,7 @@ def main():
     figure("candidates", "Figure 2. Candidate-generation sensitivity. Rows are datasets; columns are 3-gram and 5-gram representations. Linkage lines distinguish indexing direction. Cora uses one shared index and undirected top-k union. The vertical scale is shared so that the low Cora ceiling remains visible.", "E4", "E10")
     figure("scheduling", "Figure 3. Scheduling sensitivity. Each dot is one predeclared setting's mean fixed-budget PR across ten budgets; the black segment is the median across settings. D1 and D2 have 18 settings each; Cora has six. These dots are not independent repeats, and the median segments are not confidence intervals.", "E4", "E10")
 
-    sh("6.3 Resource measurements")
+    sh("5.3 Resource measurements")
     resource_rows = [["Dataset", "Stage", "Median ms", "Observed ms range", "Peak RSS MiB"]]
     for dataset in data_manifest["datasets"]:
         for stage in ["candidates", "EC", "BFS", "DFS", "Hybrid"]:
@@ -172,10 +159,10 @@ def main():
     p("On this machine and fixed baseline, candidate generation dominates measured stage time: median construction takes about 66 ms on Restaurants, 983 ms on Abt–Buy, and 8.31 seconds on Cora. Median scheduler times range from about 1.5–1.9 ms, 5.1–8.2 ms, and 13.7–23.5 ms respectively. Changing a scheduler can alter early recall substantially even when its own time is small; total preprocessing cost still has to be considered.", "E5")
     figure("resources", "Figure 4. Resource measurements for the fixed baseline. Left: measured stage duration on a logarithmic scale, excluding input loading and worker startup. Right: whole-worker lifetime peak RSS including interpreter and inputs. Markers are medians; whiskers are observed minima and maxima across five trials. Candidate and scheduling workers have different input baselines.", "E5", "E6", "E10")
 
-    h("7. Comparison with the paper and limitations")
+    h("6. Comparison with the original study")
     p("Maciejewski et al. (2025, Section 7.3) report strong Join-family BFS results on D2 and a different best-method ordering on D1, using per-scheduler selected configurations. Their overall best Join workflow uses character 5-grams, TF-IDF, Euclidean similarity, and five neighbors. Our controlled cosine pipeline asks a narrower question. It does not reproduce the original parameter search, all workflow families, model-based comparisons, or exact figures.", "E1", "E9")
-    p("Some qualitative behavior is compatible with the paper, but the ranking is not universally reproduced. Our D2 fixed baseline gives Hybrid greater first-budget PR than BFS, while D1 DFS performs poorly at k=10. The report preserves these outcomes. Differences in input versions, IDF smoothing, similarity function, indexing context, tie handling, Hybrid specification, AUC integration, and dependency revision prevent a direct numerical replication claim.", "E1", "E3", "E4", "E7", "E14")
-    sh("7.1 Table 5 replay across three datasets")
+    p("Under the fixed baseline, Hybrid attains greater first-budget PR than BFS on D2, and DFS performs poorly on D1 at k=10. Comparability with the published experiments depends on input versions, IDF smoothing, similarity function, indexing context, tie handling, Hybrid specification, AUC integration, and the historical dependency revision. The baseline results characterize scheduler behavior under the controlled configuration.", "E1", "E3", "E4", "E7", "E14")
+    sh("6.1 Table 5 replay across three datasets")
     dataset_names = {"D1": "Restaurants", "D2": "Abt–Buy", "D4": "DBLP–ACM"}
     p("We replayed the published EC, BFS, DFS, and Hybrid Join configurations on D1, D2, and D4 (Maciejewski, 2025). We preserved each workflow’s settings and the driver’s default selection of all fields. For D4, the author driver’s default CSV parser fails on literal quotes in our environment. Using the configured percent delimiter and treating quotes as text preserved all 2,616 and 2,294 records and 2,224 labeled pairs.", "E19")
     replay_rows = [["Dataset", "Largest AUC gap (pp)", "Same leaders"]]
@@ -193,31 +180,40 @@ def main():
     auc = {(r["variant"], r["strategy"]): float(r["pyjedai_auc"])
            for r in replay if int(r["budget"]) == replay_budget}
     hybrid_gap = auc["course_abt_neighborhood", "Hybrid"] - auc["upstream_abt_neighborhood", "Hybrid"]
-    p(f"Hybrid differs in its first round. The pinned library visits nodes by average weight, while our Hybrid sorts the best edges globally, as described in Section 6. On shared Abt neighborhoods, both versions reach the same first-budget recall. Our order finds matches earlier and gains {hybrid_gap * 100:.2f} percentage points of AUC in that setting.", "E1", "E18")
+    p(f"Hybrid differs in its first round. The pinned library visits nodes by average weight, while our Hybrid sorts the best edges globally, following Maciejewski et al. (2025, Section 6). On shared Abt–Buy neighborhoods, both versions reach the same first-budget recall. The global sort finds matches earlier and gains {hybrid_gap * 100:.2f} percentage points of AUC in that setting.", "E1", "E18")
 
-    sh("7.2 Limits of the experiments")
+    sh("6.2 Limitations")
     p("The controlled evaluation covers two linkage datasets and a Cora mirror. The Table 5 replay covers three linkage datasets. Both use ideal verification, so their curves do not measure errors from a learned matcher. The small parameter grid does not establish an optimal method, and no held-out strategy selector is trained. Resource observations depend on this workstation and background load. Full-worker RSS is not incremental algorithm memory, and all resource timers are measured at the maximum configured budget rather than separately at every budget.", "E3", "E4", "E5", "E6", "E9", "E19")
-    p("The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The supplied Cora mirror has 1,879 records and 62,891 positive pairs, compared with 1,878 and 62,892 in Table 2. The paper’s exact labels and historical dependency versions remain unverified. We measured resources on one Mac, so the timings cannot validate the paper’s cross-hardware performance.", "E14", "E15")
+    p("The inspected mirror has an Apache-2.0 software license, but a dataset-specific redistribution license was not identified. Raw benchmark data are therefore not bundled in the repository. The Cora mirror has 1,879 records and 62,891 positive pairs, compared with 1,878 and 62,892 in the original paper’s Table 2. The paper’s exact labels and historical dependency versions remain unverified. The resource measurements characterize execution on the tested Mac.", "E6", "E14")
 
-    h("8. Challenges and lessons learned")
-    p("The most important lesson is to separate candidate recall from scheduling effectiveness. A candidate generator may retain every match yet order ambiguous pairs badly, as in D1, or discard most positives before any ordering is attempted, as in Cora. Both checks are necessary before interpreting progressive curves.", "E3", "E4", "E16")
-    p("A second lesson is that a metric name does not guarantee the same integration convention. Checking the actual AUC routine exposed a denominator and exhaustion difference. Checking source against the paper also revealed the Hybrid discrepancy. We kept both the paper-based implementation and the version-specific audit rather than changing conventions to obtain a favorable comparison.", "E1", "E7", "E9")
-    p("A third lesson is that reproducibility requires executable preprocessing, explicit input versions, deterministic ordering, and measurement boundaries. The pipeline records hashes and retains every declared setting. Repeated timing runs characterize execution variability; they do not supply new independent matching datasets. These controls make failures and limitations reviewable.", "E4", "E6", "E8", "E14")
+    h("7. Discussion and conclusions")
+    p("Candidate recall and scheduling effectiveness impose distinct limits on early match discovery. Restaurants retains all true pairs in the fixed baseline, yet ambiguous candidates dominate the early ordering. Cora loses most true pairs during candidate generation, which caps recall for every scheduler. Progressive recall curves are best interpreted alongside the candidate-recall ceiling.", "E3", "E4", "E16")
+    p("The source audit identifies two implementation details that affect comparability. The pinned AUC routine differs from the fixed-budget metric in its denominator and treatment of candidate exhaustion. The pinned Hybrid routine also orders its first round differently from the description in the original paper. The reported comparisons use the metric and ordering convention appropriate to each experiment.", "E1", "E7", "E9")
+    p("The three-dataset replay closely matches the published Join results on Abt–Buy and DBLP–ACM, while Restaurants shows larger differences. Reproducibility relies on versioned inputs, deterministic ordering, and explicit measurement boundaries. Repeated resource trials characterize execution variability for the tested configurations.", "E4", "E6", "E8", "E14", "E19")
 
-    h("9. Reproducibility and deliverable links")
+    h("8. Reproducibility and artifact availability")
     full = reproduction["full_run"]
     p(f"An independent source tree and fresh virtual environment with no installed packages or pip passed {reproduction['tests_passed']} tests, re-prepared checksum-verified cached inputs, and reproduced all 120 fixed-baseline quality rows. The full check additionally reproduced {full['grid_rows_reproduced']:,} grid rows and completed {full['resource_measured_jobs_completed']} resource jobs with matching output signatures. The maximum grid quality difference was {full['grid_maximum_absolute_error']:.1e}. Timing and RSS values are not required to match across repetitions.", "E8")
-    p("A separate Python 3.12 environment installed the pinned plotting packages and generated the report figures. Benchmark inputs are pinned and checked by file length, Git blob identifier, and SHA-256 before preparation.", "E11", "E15")
+    p("The report figures were generated in a separate Python 3.12 environment with pinned plotting dependencies. Benchmark inputs are verified by file length, Git blob identifier, and SHA-256 before preparation.", "E11", "E14")
     code("python3 scripts/prepare_benchmarks.py --download\nPYTHONPATH=src python3 -m unittest discover -s tests -v\npython3 scripts/verify_reference.py\npython3 scripts/run_sweep.py\npython3 scripts/benchmark_resources.py\npython3 scripts/verify_reproduction.py --full", "E9")
-    p("The repository README gives the fixed-baseline, plotting, and report rebuild commands. Configurations and result CSVs are versioned; raw datasets, virtual environments, and transient runs are excluded. Each report table is generated from saved CSVs, and report/evidence_registry.json binds report blocks to evidence files and hashes. Human verification is explicitly pending rather than represented as completed.", "E9", "E12")
-    add("paragraph", "Project repository: " + team["repository_url"], evidence=["E15"], url=team["repository_url"])
+    p("The repository contains the replication code, configurations, result tables, and instructions for obtaining the pinned inputs and regenerating the figures. Result CSVs and input manifests record the measured outputs and their provenance.", "E5", "E9", "E14", "E19")
+    add("paragraph", "Replication repository: " + team["repository_url"], evidence=["E12"], url=team["repository_url"])
     if team.get("video_url"):
         add("paragraph", "Video demonstration: " + team["video_url"], evidence=["E12"], url=team["video_url"])
-    else:
-        note("Video demonstration link pending: the recording guide is at docs/video_script.md and the 9-minute presentation script is at presentation/script.md. After recording and uploading, set video_url in report/team_metadata.json and rebuild this report.", "E12")
-    note("The repository URL was reachable through the GitHub branch API at the recorded remote revision. Upload status is not determined by the local report builder; check the repository before sharing deliverables.", "E15")
 
-    h("10. References")
+    page()
+    h("Author information and contributions")
+    if team["members"]:
+        member_rows = [["Name", "Student number", "Undergraduate major"]]
+        member_rows += [[m["name"], m.get("student_id") or "", m["undergraduate_major"]]
+                        for m in team["members"]]
+        table(member_rows, [1, 1, 1.5], "E12")
+    if team["contributions"]:
+        contribution_rows = [["Author", "Contribution"]]
+        contribution_rows += [[m["name"], m["actual_contribution"]] for m in team["contributions"]]
+        table(contribution_rows, [1, 2.5], "E12")
+
+    h("References")
     references = [
         ("AI Team – University of Athens. (2026). *pyJedAI* (Commit eb44609) [Computer software]. GitHub.",
          "https://github.com/AI-team-UoA/pyJedAI/tree/eb446095f921af3207bbefd570cc65e818194419", "E14"),
@@ -225,22 +221,13 @@ def main():
          "https://github.com/JacobMaciejewski/PER-Design-Space-Exploration/tree/09eeb4a27dacf41eb6db11d9ae898b4ac3e17bbd", "E19"),
         ("Maciejewski, J., Nikoletos, K., Papadakis, G., & Velegrakis, Y. (2025). Progressive entity matching: A design space exploration. *Proceedings of the ACM on Management of Data*, *3*(1), Article 65.",
          "https://doi.org/10.1145/3709715", "E1"),
-        ("Yang, Y. (2026). *DSC5003: Introduction* [PowerPoint slides]. City University of Hong Kong.",
-         None, "E2"),
     ]
     for reference, url, evidence in references:
         text = reference.replace("*", "") + (f" {url}" if url else "")
         add("paragraph", text, evidence=[evidence], reference=reference, url=url)
 
-    h("Appendix. Administrative completion fields")
-    member_status = f"Filled: {len(team['members'])} members — " + ", ".join(m["name"] for m in team["members"]) if team["members"] else "Not supplied. Fill report/team_metadata.json."
-    contribution_status = "Filled: " + str(len(team["contributions"])) + " entries; confirm the draft wording in report/team_metadata.json." if team["contributions"] else "Not supplied. Enter each member's actual role."
-    video_status = "Link included in §9." if team.get("video_url") else "Pending: record the 8–10 minute screencast following docs/video_script.md, then add the link to report/team_metadata.json and rebuild."
-    table([["Field", "Status / action"], ["Group names and undergraduate majors", member_status], ["Individual contributions", contribution_status], ["Project code / final filename", "Project code " + (team.get("project_code") or "DSC5003") + "; filename DSC5003-report.pdf."], ["Deadline / updated course instructions", team.get("submission_deadline") or "Not supplied; supplied project slides are tentative."], ["Video and submission", video_status], ["Human scientific review", "Pending. Machine checks do not replace author review."]], [1.3, 2.7], "E2", "E12", "E15")
-
-    status = "Team details filled · human review pending" if team["members"] and team["contributions"] else "Technical draft · team details and human review pending"
     document = {"title": "Progressive Entity Matching: A Focused Replication",
-                "subtitle": "DSC-5003 Track 2", "status": status,
+                "subtitle": "DSC-5003 · Technical report", "status": "Focused replication",
                 "blocks": blocks}
     (HERE / "report.json").write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n")
     markdown, html_blocks = [], []
@@ -291,14 +278,14 @@ def main():
     (HERE / "DSC5003-report.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><title>Progressive Entity Matching — Technical Report</title><style>' + css + '</style><body>' + "\n".join(html_blocks) + '</body></html>')
 
     source_files = {
-        "E1": ["references/papers/3709715.pdf"], "E2": ["report/course_requirements.json"],
+        "E1": ["references/papers/3709715.pdf"],
         "E3": ["results/fixed_baseline_metrics.csv"], "E4": ["results/sweep_metrics.csv", "configs/experiment_protocol.json"],
         "E5": ["results/resource_summary.csv", "results/resource_measurements.csv"], "E6": ["results/resource_manifest.json"],
         "E7": ["results/reference_verification.json"], "E8": ["results/full_reproduction_verification.json"],
         "E9": [str(p.relative_to(ROOT)) for p in sorted((ROOT / "src/pem").glob("*.py"))] + ["scripts/run_experiment.py", "scripts/prepare_benchmarks.py", "scripts/run_sweep.py", "scripts/benchmark_resources.py"],
         "E10": ["report/figures/metadata.json"], "E11": ["report/environment_verification.json"],
         "E12": ["report/team_metadata.json"],
-        "E14": ["configs/benchmark_sources.json", "docs/replication_audit.md"], "E15": ["report/delivery_context.json"],
+        "E14": ["configs/benchmark_sources.json", "docs/replication_audit.md"],
         "E16": ["results/stage2_analysis.md"],
         "E19": [f"results/table5_comparison/{name}" for name in
                 ("manifest.json", "metrics.csv", "summary.csv", "alignment.csv", "summarize.py")],

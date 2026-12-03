@@ -687,7 +687,7 @@ def build_slide_01(prs) -> None:
     add_card(slide, 0.72, 4.10, 12.04, 2.52, fill=CARD, border=BORDER, accent_color=CYAN, accent_side="left")
     add_text(
         slide,
-        "$ team --list   (Data Science)",
+        "$ team --list",
         x=1.02,
         y=4.28,
         w=6.0,
@@ -701,11 +701,11 @@ def build_slide_01(prs) -> None:
 
     # 5 member tiles in a clean 3 + 2 grid
     members = [
-        ("Pan Haonian", "60029039", 0, 0),
+        ("PAN Haonian", "60029039", 0, 0),
         ("WANG Yashi", "60926887", 0, 1),
         ("LIN Zhijian", "60506371", 0, 2),
-        ("Tao Shen", "60797526", 1, 0),
-        ("Yihui Li", "60451042", 1, 1),
+        ("SHEN Tao", "60797526", 1, 0),
+        ("LI Yihui", "60451042", 1, 1),
     ]
     tile_w, tile_h = 3.64, 0.74
     gap_x, gap_y = 0.26, 0.18
@@ -728,17 +728,17 @@ def build_slide_01(prs) -> None:
 
 def build_slide_02(prs) -> None:
     """Slide 2: Presentation Roadmap / Agenda."""
-    slide = new_slide(prs, "Presentation Roadmap", "Pan Haonian", "~/dsc5003/agenda.md", 2)
+    slide = new_slide(prs, "Presentation Roadmap", "PAN Haonian", "~/dsc5003/agenda.md", 2)
 
     agenda = [
         ["#", "Topic", "Presenter", "Slides"],
-        ["01", "Background, design space & scope", "Pan Haonian", "03 - 05"],
-        ["02", "Candidate generation & weighting", "Pan Haonian", "06"],
+        ["01", "Background, design space & scope", "PAN Haonian", "03 - 05"],
+        ["02", "Candidate generation & weighting", "PAN Haonian", "06"],
         ["03", "Static scheduling algorithms", "WANG Yashi", "07"],
         ["04", "Correctness & reference verification", "WANG Yashi", "08"],
         ["05", "Datasets, reference audit & provenance", "LIN Zhijian", "09 - 10"],
-        ["06", "Results: baseline & 42-setting sweep", "Tao Shen", "11 - 12"],
-        ["07", "Resources, Table 5 replay & conclusions", "Yihui Li", "13 - 15"],
+        ["06", "Results: baseline & 42-setting sweep", "SHEN Tao", "11 - 12"],
+        ["07", "Resources, Table 5 replay & conclusions", "LI Yihui", "13 - 15"],
     ]
     highlights = {(i, 0): (ZEBRA if i % 2 == 1 else CARD, CYAN, True) for i in range(1, len(agenda))}
     add_styled_table(
@@ -777,8 +777,8 @@ def build_slide_02(prs) -> None:
 
 
 def build_slide_03(prs) -> None:
-    """Slide 3: Background & Problem Statement (Pan Haonian)."""
-    slide = new_slide(prs, "Background & Problem Statement", "Pan Haonian", "~/dsc5003/slides/03-background.md", 3)
+    """Slide 3: Background & Problem Statement (PAN Haonian)."""
+    slide = new_slide(prs, "Background & Problem Statement", "PAN Haonian", "~/dsc5003/slides/03-background.md", 3)
 
     # Left column: 3 progressive concept cards
     cards = [
@@ -850,8 +850,8 @@ def build_slide_03(prs) -> None:
 
 
 def build_slide_04(prs) -> None:
-    """Slide 4: Paper Design Space (Pan Haonian)."""
-    slide = new_slide(prs, "Paper Design Space (SIGMOD 2025)", "Pan Haonian", "~/dsc5003/slides/04-paper.py", 4)
+    """Slide 4: Paper Design Space (PAN Haonian)."""
+    slide = new_slide(prs, "Paper Design Space (SIGMOD 2025)", "PAN Haonian", "~/dsc5003/slides/04-paper.py", 4)
 
     # 4-stage visual pipeline flow across the top
     stages = [
@@ -912,8 +912,8 @@ def build_slide_04(prs) -> None:
 
 
 def build_slide_05(prs) -> None:
-    """Slide 5: Replication Scope (Pan Haonian)."""
-    slide = new_slide(prs, "Controlled Replication Scope", "Pan Haonian", "~/dsc5003/slides/05-scope.cfg", 5)
+    """Slide 5: Replication Scope (PAN Haonian)."""
+    slide = new_slide(prs, "Controlled Replication Scope", "PAN Haonian", "~/dsc5003/slides/05-scope.cfg", 5)
 
     # Left Card: In Scope
     add_card(slide, 0.65, 1.28, 7.15, 4.30, fill=CARD, border=BORDER, accent_color=GREEN, accent_side="top", accent_thickness=0.07)
@@ -969,8 +969,8 @@ def build_slide_05(prs) -> None:
 
 
 def build_slide_06(prs) -> None:
-    """Slide 6: Filtering & Weighting Pipeline (Pan Haonian)."""
-    slide = new_slide(prs, "Candidate Generation & Weighting", "Pan Haonian", "~/dsc5003/src/pem/candidates.py", 6)
+    """Slide 6: Filtering & Weighting Pipeline (PAN Haonian)."""
+    slide = new_slide(prs, "Candidate Generation & Weighting", "PAN Haonian", "~/dsc5003/src/pem/candidates.py", 6)
 
     # Top 4-step pipeline
     steps = [
@@ -1303,12 +1303,12 @@ def build_slide_10(prs) -> None:
 
 
 def build_slide_11(prs) -> None:
-    """Slide 11: Fixed-Baseline Results (Tao Shen)."""
+    """Slide 11: Fixed-Baseline Results (SHEN Tao)."""
     d1 = baseline_recall("d1_restaurants")
     d2 = baseline_recall("d2_abt_buy")
     cora = baseline_recall("cora_large_variant")
 
-    slide = new_slide(prs, "Fixed-Baseline Results (Recall@B = |Truth|)", "Tao Shen", "~/dsc5003/results/fixed_baseline_metrics.csv", 11)
+    slide = new_slide(prs, "Fixed-Baseline Results (Recall@B = |Truth|)", "SHEN Tao", "~/dsc5003/results/fixed_baseline_metrics.csv", 11)
 
     rows = [
         ["Dataset / Budget B", "EC", "BFS", "DFS", "Hybrid"],
@@ -1376,8 +1376,8 @@ def build_slide_11(prs) -> None:
 
 
 def build_slide_12(prs) -> None:
-    """Slide 12: 42-Setting Sensitivity Sweep (Tao Shen) - Full-width top figure + 3 bottom takeaway cards."""
-    slide = new_slide(prs, "Sensitivity Sweep Across 42 Settings", "Tao Shen", "~/dsc5003/results/sweep_metrics.csv", 12)
+    """Slide 12: 42-Setting Sensitivity Sweep (SHEN Tao) - Full-width top figure + 3 bottom takeaway cards."""
+    slide = new_slide(prs, "Sensitivity Sweep Across 42 Settings", "SHEN Tao", "~/dsc5003/results/sweep_metrics.csv", 12)
 
     # Wide panoramic figure (aspect ratio 3.02:1) gets full width on top!
     add_picture_in_card(
@@ -1418,8 +1418,8 @@ def build_slide_12(prs) -> None:
 
 
 def build_slide_13(prs) -> None:
-    """Slide 13: Resource Profiling (Yihui Li) - Large left figure + structured right metric cards."""
-    slide = new_slide(prs, "Runtime & Memory Profiling", "Yihui Li", "~/dsc5003/results/resource_summary.csv", 13)
+    """Slide 13: Resource Profiling (LI Yihui) - Large left figure + structured right metric cards."""
+    slide = new_slide(prs, "Runtime & Memory Profiling", "LI Yihui", "~/dsc5003/results/resource_summary.csv", 13)
 
     # Left: crisp figure card (aspect ratio 1.94:1) with subtle bottom caption bar
     fig_x, fig_y, fig_w, fig_h = 0.55, 1.22, 8.20, 5.52
@@ -1503,7 +1503,7 @@ def build_slide_13(prs) -> None:
 
 def build_slide_14(prs) -> None:
     """Slide 14: Table 5 Join replay and scheduler alignment."""
-    slide = new_slide(prs, "Table 5 Replay Across Three Datasets", "Yihui Li",
+    slide = new_slide(prs, "Table 5 Replay Across Three Datasets", "LI Yihui",
                       "~/dsc5003/results/table5_comparison", 14)
     summary = read_csv("results/table5_comparison/summary.csv")
     alignment = read_csv("results/table5_comparison/alignment.csv")
@@ -1536,8 +1536,8 @@ def build_slide_14(prs) -> None:
 
 
 def build_slide_15(prs) -> None:
-    """Slide 15: Lessons Learned & Conclusion (Yihui Li)."""
-    slide = new_slide(prs, "Lessons Learned & Conclusion", "Yihui Li", "~/dsc5003/slides/15-lessons.md", 15)
+    """Slide 15: Lessons Learned & Conclusion (LI Yihui)."""
+    slide = new_slide(prs, "Lessons Learned & Conclusion", "LI Yihui", "~/dsc5003/slides/15-lessons.md", 15)
 
     # Top row: 3 numbered takeaway lesson cards
     lessons = [

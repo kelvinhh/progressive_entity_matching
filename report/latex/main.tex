@@ -9,7 +9,7 @@
 \setmonofont{lmmono10-regular.otf}
 \hypersetup{
   pdftitle={Progressive Entity Matching: A Focused Replication},
-  pdfsubject={DSC-5003 Track 2 technical report},
+  pdfsubject={Reproducibility study of progressive entity matching},
   hidelinks
 }
 \urlstyle{same}
@@ -33,11 +33,10 @@
   \vspace{9pt}%
   {\centering\small #1\par}%
 }
-\newenvironment{ReportAuthors}{%
-  \par\vspace{14pt}%
-  \noindent\hfill\begin{minipage}{0.57\linewidth}%
-  \setlength{\heavyrulewidth}{0.05em}%
-}{%
+\newcommand{\ReportAuthors}[1]{%
+  \par\vspace{18pt}%
+  \noindent\hfill\begin{minipage}{0.88\linewidth}%
+  \centering #1\par
   \end{minipage}\hfill\null\par
 }
 \newenvironment{ReportAbstract}[1]{%

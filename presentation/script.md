@@ -20,7 +20,7 @@ progress across the presentation.
 
 ## PAN Haonian - Slide 1: Progressive Entity Matching (0:00-0:15, 15 s)
 
-**On slide:** Classic academic cover title, SIGMOD 2025 citation, five group members with student IDs, and bottom summary bar (`3 + 1 Benchmarks`, `4 Static Schedulers`, `42-Setting Grid + Table 5 Replay`, `Clean-Env Error: 0.0`).
+**On slide:** Classic academic cover title, SIGMOD 2025 citation, five group members with student IDs, and bottom summary bar (`3 + 1 Benchmarks`, `4 Static Schedulers`, `42-Setting Grid + Table 5 Replay`, `Grid Metric Error: 0.0`).
 
 > Good morning. I'm PAN Haonian. Our team independently implemented part of
 > the SIGMOD 2025 paper Progressive Entity Matching: A Design Space
@@ -164,16 +164,16 @@ progress across the presentation.
 
 ## SHEN Tao - Slide 13: Runtime & Memory Profiling (5:40-6:20, 40 s)
 
-**On slide:** Left `resource_comparison.png` (log-scale runtime + peak RSS) + right 3 metric blocks (`66 ms / 983 ms / 8.31 s` vs. `1.5-23.5 ms`).
+**On slide:** Left `resource_comparison.png` (log-scale runtime + peak RSS) + right 3 metric blocks (candidate runtimes and median scheduler times).
 
 > For runtime and memory, we ran five fresh isolated processes per stage in
 > randomized order and verified matching output signatures. Candidate
-> generation dominates both wall time and peak memory, taking 66 milliseconds
-> on Restaurants, 983 milliseconds on Abt-Buy, and 8.31 seconds on Cora. By
-> contrast, all four schedulers finish in 1.5 to 23.5 milliseconds, so
-> switching scheduling strategies adds negligible overhead once candidates
-> exist. Note the two measurement boundaries: the stage timer excludes input
-> loading, while peak resident memory covers the full worker lifetime.
+> generation accounts for most of the measured runtime and has the highest
+> whole-worker peak memory. It takes 66 milliseconds on Restaurants, 983
+> milliseconds on Abt-Buy, and 8.31 seconds on Cora. Median scheduler times
+> range from 1.5 to 23.5 milliseconds across the tested configurations. The
+> stage timer excludes input loading, while peak resident memory covers the
+> full worker lifetime.
 
 ## SHEN Tao - Slide 14: Conclusions & Key Takeaways (6:20-7:05, 45 s)
 
@@ -183,7 +183,8 @@ progress across the presentation.
 > scheduling quality, as Restaurants and Cora fail in opposite ways. Second,
 > verify rules in code rather than names, since labels like AUC and Hybrid can
 > hide different definitions. Third, engineer for reproducibility with pinned
-> hashes, explicit timing boundaries, and bounded claims. Our clean rerun
-> reproduced 120 baseline rows, 1,680 grid rows, and 75 resource jobs with
-> zero error. The Table 5 replay covers four Join settings on three datasets
-> only. Code and report are on GitHub. Thank you!
+> hashes, explicit timing boundaries, and bounded claims. The clean rerun
+> reproduced the metrics for 120 baseline rows and 1,680 grid rows exactly.
+> All 75 resource jobs produced matching output signatures. The Table 5 replay
+> covers four Join settings on three datasets. Code and report are on GitHub.
+> Thank you!

@@ -607,7 +607,7 @@ def build_slide_01(prs) -> None:
         ("3 + 1 Benchmarks", INK),
         ("4 Static Schedulers", INK),
         ("42-Setting Grid + Table 5 Replay", CRIMSON),
-        ("Clean-Env Error: 0.0", GREEN),
+        ("Grid Metric Error: 0.0", GREEN),
     ]
     sw = 11.13 / 4
     for idx, (label, col) in enumerate(summary_items):
@@ -983,7 +983,7 @@ def build_slide_08(prs) -> None:
     slide = new_slide(prs, "Datasets & Benchmark Preparation", "3. DATASETS & AUDIT", "LIN Zhijian", 8)
 
     rows = [
-        ["Dataset", "Task", "Records", "True Pairs", "Relation to Paper (Table 1)"],
+        ["Dataset", "Task", "Records", "True Pairs", "Relation to the original paper"],
         ["Restaurants (D1)", "Linkage", "339 / 2,256", "89", "Exact count match"],
         ["Abt-Buy (D2)", "Linkage", "1,076 / 1,076", "1,076", "Exact count match"],
         ["Cora mirror variant", "Dedup", "1,879", "62,891", "Variant (paper: 1,878 / 62,892)"],
@@ -1317,7 +1317,7 @@ def build_slide_13(prs) -> None:
     rx, rw = 9.05, 3.63
     items = [
         (1.40, CRIMSON, "Candidate Generation Dominates", "66 ms (D1)  |  983 ms (D2)  |  8.31 s (Cora)", "Preprocessing dominates wall time and peak memory across all three benchmarks."),
-        (3.26, GREEN, "Schedulers Are Millisecond-Fast", "D1: 1.5-1.9 ms   |   D2: 5.1-8.2 ms\nCora: 13.7-23.5 ms", "Switching schedulers adds negligible overhead once candidates exist."),
+        (3.26, GREEN, "Median Scheduler Times", "D1: 1.5-1.9 ms   |   D2: 5.1-8.2 ms\nCora: 13.7-23.5 ms", "Medians across five trials per scheduler and dataset."),
         (5.16, INK, "Measurement Boundaries", "5 fresh processes / stage  (randomized)", "Output signatures verified. Stage timer excludes loading; RSS covers full worker lifetime."),
     ]
     for idx, (cy, color, label, metric, note) in enumerate(items):
@@ -1367,7 +1367,7 @@ def build_slide_14(prs) -> None:
     add_text(slide, "CLEAN-ENVIRONMENT REPRODUCTION SUMMARY", 0.98, 5.14, 7.0, 0.26, size=10.5, font=SANS, bold=True, color=CRIMSON)
     add_text(
         slide,
-        "Reproduced 120 baseline rows, 1,680 sensitivity grid rows, and 75 isolated resource jobs with 0.0 error.",
+        "120 baseline and 1,680 grid rows reproduced. Output signatures matched for all 75 resource jobs.",
         x=0.98,
         y=5.48,
         w=11.35,

@@ -8,13 +8,18 @@ import json
 import os
 import platform
 import random
-import resource
 import statistics
 import subprocess
 import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+
+# The resource module is POSIX-only; Windows reports through GetProcessMemoryInfo.
+try:
+    import resource
+except ImportError:  # pragma: no cover - platform dependent
+    resource = None
 
 from run_experiment import write_csv
 
@@ -40,23 +45,63 @@ def signature(edges: list[Candidate]) -> str:
     return digest.hexdigest()
 
 
+def _windows_peak_working_set() -> int:
+    """Peak resident working set in bytes, the Windows analogue of ru_maxrss.
+
+    Like ru_maxrss, PeakWorkingSetSize is a monotonic high-water mark, so the
+    pre-stage and post-stage readings describe the same measurement boundary.
+    """
+    import ctypes
+    from ctypes import wintypes
+
+    class ProcessMemoryCounters(ctypes.Structure):
+        _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                    ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                    ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                    ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+
+    counters = ProcessMemoryCounters()
+    counters.cb = ctypes.sizeof(counters)
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+    try:  # psapi.dll on every supported Windows version; kernel32 only from Vista on.
+        query = ctypes.WinDLL("psapi", use_last_error=True).GetProcessMemoryInfo
+    except (AttributeError, OSError):
+        query = kernel32.K32GetProcessMemoryInfo
+    query.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD]
+    query.restype = wintypes.BOOL
+    if not query(kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+        raise OSError(ctypes.get_last_error(), "GetProcessMemoryInfo failed")
+    return int(counters.PeakWorkingSetSize)
+
+
+RSS_METHOD = ("getrusage(RUSAGE_SELF).ru_maxrss" if resource is not None
+              else "GetProcessMemoryInfo(PeakWorkingSetSize)")
+
+
 def peak_rss_bytes() -> int:
-    value = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return int(value if sys.platform == "darwin" else value * 1024)
+    """Peak resident memory of the calling process in bytes, on any platform."""
+    if resource is not None:
+        value = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return int(value if sys.platform == "darwin" else value * 1024)
+    if sys.platform == "win32":
+        return _windows_peak_working_set()
+    raise RuntimeError(f"No peak-RSS measurement is available for platform {sys.platform!r}")
 
 
 def worker(job: dict) -> dict:
     start = time.perf_counter()
     if job["stage"] == "candidates":
         config_path = Path(job["config_path"])
-        config = json.loads(config_path.read_text())
+        config = json.loads(config_path.read_text(encoding="utf-8"))
         left, right = load_records(config, config_path.parent)
         load_seconds = time.perf_counter() - start
         pre_stage_peak = peak_rss_bytes()
         start = time.perf_counter()
         edges = generate_candidates(left, right, **config["candidates"])
     else:
-        raw = json.loads(Path(job["candidate_snapshot"]).read_text())
+        raw = json.loads(Path(job["candidate_snapshot"]).read_text(encoding="utf-8"))
         candidates = [Candidate(*entry) for entry in raw]
         del raw
         load_seconds = time.perf_counter() - start
@@ -92,16 +137,16 @@ def main() -> None:
     parser.add_argument("--protocol", type=Path, default=ROOT / "configs/experiment_protocol.json")
     args = parser.parse_args()
     if args.worker:
-        print(json.dumps(worker(json.loads(args.worker.read_text()))))
+        print(json.dumps(worker(json.loads(args.worker.read_text(encoding="utf-8")))))
         return
-    protocol = json.loads(args.protocol.read_text())
+    protocol = json.loads(args.protocol.read_text(encoding="utf-8"))
     settings = protocol["resources"]
     work = ROOT / "outputs/resources"
     work.mkdir(parents=True, exist_ok=True)
     jobs, provenance = [], []
     for dataset in protocol["datasets"]:
         config_path = ROOT / "configs/benchmarks" / f"{dataset}.json"
-        config = json.loads(config_path.read_text())
+        config = json.loads(config_path.read_text(encoding="utf-8"))
         left, right = load_records(config, config_path.parent)
         candidates = generate_candidates(left, right, **config["candidates"])
         snapshot = work / f"{dataset}_candidate_snapshot.json"
@@ -163,7 +208,7 @@ def main() -> None:
         "python": sys.version, "executable": Path(sys.executable).name, "platform": platform.platform(),
         "machine": platform.machine(), "cpu": platform.processor(),
         "completed_at_utc": datetime.now(timezone.utc).isoformat(),
-        "rss_units": "bytes after platform conversion", "datasets": provenance,
+        "rss_units": "bytes after platform conversion", "rss_method": RSS_METHOD, "datasets": provenance,
         "execution_order": execution_order,
         "measurement_boundary": "Fresh worker per trial. Stage timer excludes input loading, hashing, result serialization and process startup. "
                                 "RSS is the full worker lifetime peak through the stage, including imports and input loading. "

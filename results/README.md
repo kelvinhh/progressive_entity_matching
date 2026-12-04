@@ -18,7 +18,8 @@ Additional completed outputs:
 - [Parameter sweep](sweep_metrics.csv): 1,680 metric rows from 42 settings, with [provenance](sweep_manifest.json).
 - [Resource trials](resource_measurements.csv): 75 measured fresh-process jobs, plus [summary](resource_summary.csv) and [protocol/environment](resource_manifest.json).
 - [Three-dataset Table 5 replay](table5_comparison/README.md): all four Join schedulers, 120 measured rows, and shared-candidate alignment.
-- [Abt–Buy Table 5 comparison](abt_buy_table5/README.md): independent replay against the published Join results, plus a shared-candidate BFS and Hybrid audit.
+- [Abt–Buy Table 5 comparison](abt_buy_table5/README.md): the earlier single-dataset study, kept for its controlled shared-neighborhood variants; its bilateral rows are reproduced by the D2 rows of the three-dataset replay.
+- [Ranking diagnostics](ranking_diagnostics.md): score separation, the within-query rank of each true match, and recall at budgets scaled to the candidate graph; [JSON](ranking_diagnostics.json).
 - [Figures](figures/): four plots, each exported to PNG, SVG, and PDF; [plotting metadata](figures/metadata.json) records software and input hashes.
 - [Fresh-environment check](reproduction_verification.json): baseline quality reproduction using cached pinned data, with explicit verification limits.
 - [Full fresh-environment check](full_reproduction_verification.json): complete 1,680-row grid reproduction and 75 resource jobs with matching signatures; timing/RSS values are not expected to match exactly.

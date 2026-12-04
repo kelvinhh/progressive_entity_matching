@@ -26,7 +26,7 @@ from pem.data import Record, read_records, read_truth
 from pem.evaluation import evaluate
 from pem.scheduling import STRATEGIES, schedule
 
-MANIFEST = json.loads((ROOT / "configs/benchmark_sources.json").read_text())
+MANIFEST = json.loads((ROOT / "configs/benchmark_sources.json").read_text(encoding="utf-8"))
 SOURCES = {}
 
 
@@ -181,7 +181,7 @@ def main():
     for dataset in MANIFEST["datasets"]:
         name = dataset["key"]
         cp = ROOT / "configs/benchmarks" / f"{name}.json"
-        config = json.loads(cp.read_text())
+        config = json.loads(cp.read_text(encoding="utf-8"))
         def records(spec):
             return read_records(cp.parent / spec["path"], spec["id_column"], spec["text_columns"])
         left = records(config["left"])

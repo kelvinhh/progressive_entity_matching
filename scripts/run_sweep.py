@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def make_configs(protocol: dict):
     for dataset in protocol["datasets"]:
         path = ROOT / "configs/benchmarks" / f"{dataset}.json"
-        base = json.loads(path.read_text())
+        base = json.loads(path.read_text(encoding="utf-8"))
         for side in ("left", "right"):
             if side in base:
                 base[side]["path"] = str((path.parent / base[side]["path"]).resolve())
@@ -42,7 +42,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protocol", type=Path, default=ROOT / "configs/experiment_protocol.json")
     args = parser.parse_args()
-    protocol = json.loads(args.protocol.read_text())
+    protocol = json.loads(args.protocol.read_text(encoding="utf-8"))
     output = ROOT / "outputs/sweep"
     output.mkdir(parents=True, exist_ok=True)
     metrics, provenance = [], []
@@ -58,7 +58,7 @@ def main() -> None:
             row.update(setting=identifier, ngram=config["candidates"]["ngram"],
                        top_k=config["candidates"]["top_k"], indexing=config["candidates"]["indexing"], **counts)
         metrics.extend(rows)
-        metadata = json.loads((destination / "metadata.json").read_text())
+        metadata = json.loads((destination / "metadata.json").read_text(encoding="utf-8"))
         provenance.append({"setting": identifier, "config": config, "metadata": metadata})
         print(f"[{number}/{len(configs)}] {identifier}: candidate recall {rows[0]['candidate_recall']:.4f}", flush=True)
     write_csv(ROOT / "results/sweep_metrics.csv", metrics)

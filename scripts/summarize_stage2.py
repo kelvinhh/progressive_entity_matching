@@ -19,7 +19,7 @@ def read(name):
 def main():
     sweep = read("sweep_metrics.csv")
     resources = read("resource_summary.csv")
-    protocol = json.loads((ROOT / "configs/experiment_protocol.json").read_text())
+    protocol = json.loads((ROOT / "configs/experiment_protocol.json").read_text(encoding="utf-8"))
     groups = defaultdict(list)
     for row in sweep:
         groups[(row["dataset"], row["strategy"], row["setting"])].append(float(row["progressive_recall"]))
@@ -148,7 +148,7 @@ def main():
         "uv pip install --python .venv_plot/bin/python -r requirements_plotting.txt",
         ".venv_plot/bin/python scripts/plot_results.py", "python3 scripts/summarize_stage2.py", "```", "",
     ])
-    (ROOT / "results/stage2_analysis.md").write_text("\n".join(lines))
+    (ROOT / "results/stage2_analysis.md").write_text("\n".join(lines), encoding="utf-8")
     print("Saved stage-two analysis")
 
 

@@ -19,7 +19,7 @@ class RunnerTests(unittest.TestCase):
                 runner.resolve_budgets(config, 3)
 
     def test_untraced_run_and_resolved_budgets(self):
-        config = json.loads((ROOT / "configs/demo_linkage.json").read_text())
+        config = json.loads((ROOT / "configs/demo_linkage.json").read_text(encoding="utf-8"))
         for key in ("left", "right"):
             config[key]["path"] = str((ROOT / "configs" / config[key]["path"]).resolve())
         config["ground_truth"] = str((ROOT / "configs" / config["ground_truth"]).resolve())
@@ -31,7 +31,7 @@ class RunnerTests(unittest.TestCase):
             path.write_text(json.dumps(config))
             rows = runner.run(path, Path(directory) / "output")
             self.assertEqual({r["budget"] for r in rows}, {6, 12})
-            metadata = json.loads((Path(directory) / "output/metadata.json").read_text())
+            metadata = json.loads((Path(directory) / "output/metadata.json").read_text(encoding="utf-8"))
             self.assertEqual(metadata["ground_truth_pairs"], 6)
             self.assertIsNone(metadata["traced_python_peak_bytes_entire_run"])
 
@@ -47,7 +47,7 @@ class RunnerTests(unittest.TestCase):
                     self.assertLessEqual(row["comparisons"], row["budget"])
                 final = [row for row in rows if row["budget"] == 60]
                 self.assertEqual(len({row["recall"] for row in final}), 1)
-                metadata = json.loads((output / "metadata.json").read_text())
+                metadata = json.loads((output / "metadata.json").read_text(encoding="utf-8"))
                 self.assertEqual(len(metadata["input_sha256"]), 3 if mode == "linkage" else 2)
                 self.assertTrue((output / "curves.csv").exists())
                 self.assertTrue((output / "orders.csv").exists())

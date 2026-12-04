@@ -24,7 +24,7 @@ from pem.scheduling import schedule
 
 
 def main() -> None:
-    manifest = json.loads((ROOT / "configs/benchmark_sources.json").read_text())
+    manifest = json.loads((ROOT / "configs/benchmark_sources.json").read_text(encoding="utf-8"))
     path = "src/pyjedai/evaluation.py"
     source = (ROOT / "data/raw/pyjedai" / path).read_bytes()
     expected = next(row["sha256"] for row in manifest["files"] if row["path"] == path)

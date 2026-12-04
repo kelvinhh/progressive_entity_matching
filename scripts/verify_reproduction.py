@@ -25,7 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="Also repeat the complete grid and isolated resource benchmark in the clean environment")
     args = parser.parse_args()
-    manifest = json.loads((ROOT / "configs/benchmark_sources.json").read_text())
+    manifest = json.loads((ROOT / "configs/benchmark_sources.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory(prefix="pem_clean_reproduction_") as temporary:
         clean = Path(temporary)
         for folder in ("src", "scripts", "tests", "configs"):
@@ -49,7 +49,7 @@ def main():
             return result
 
         command([sys.executable, "-m", "venv", str(clean / "venv"), "--without-pip"])
-        python = str(clean / "venv/bin/python")
+        python = str(clean / ("venv/Scripts/python.exe" if os.name == "nt" else "venv/bin/python"))
         runtime = json.loads(command([python, "-c", "import json,sys,importlib.metadata; print(json.dumps({'python':sys.version,'distributions':[d.metadata['Name'] for d in importlib.metadata.distributions()]}))"]).stdout)
         if runtime["distributions"]:
             raise AssertionError(f"Expected empty fresh environment: {runtime['distributions']}")

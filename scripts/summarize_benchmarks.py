@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
-    manifest = json.loads((ROOT / "configs/benchmark_sources.json").read_text())
+    manifest = json.loads((ROOT / "configs/benchmark_sources.json").read_text(encoding="utf-8"))
     rows = []
     metadata_dir = ROOT / "results/fixed_baseline_metadata"
     metadata_dir.mkdir(parents=True, exist_ok=True)
@@ -38,7 +38,7 @@ def main() -> None:
     ]
     for dataset in manifest["datasets"]:
         key = dataset["key"]
-        metadata = json.loads((metadata_dir / f"{key}.json").read_text())
+        metadata = json.loads((metadata_dir / f"{key}.json").read_text(encoding="utf-8"))
         lines.append(f"| {key} | {metadata['left_records']} | {metadata['right_records'] or '—'} | "
                      f"{metadata['ground_truth_pairs']} | {metadata['candidate_count']} | {metadata['candidate_recall']:.4f} |")
     lines.extend([
@@ -78,7 +78,7 @@ def main() -> None:
                   "Full ten-budget results: [fixed_baseline_metrics.csv](fixed_baseline_metrics.csv).",
                   "Input and source hashes: [metadata](fixed_baseline_metadata/).",
                   "Method/source differences: [replication audit](../docs/replication_audit.md).", ""])
-    (ROOT / "results/first_real_data_baseline.md").write_text("\n".join(lines))
+    (ROOT / "results/first_real_data_baseline.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"Curated {len(rows)} measured metric rows")
 
 

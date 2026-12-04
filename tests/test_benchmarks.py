@@ -13,7 +13,7 @@ import benchmark_resources
 
 class GridTests(unittest.TestCase):
     def test_grid_cardinality_uniqueness_and_fixed_comparators(self):
-        protocol = json.loads((ROOT / "configs/experiment_protocol.json").read_text())
+        protocol = json.loads((ROOT / "configs/experiment_protocol.json").read_text(encoding="utf-8"))
         configs = list(run_sweep.make_configs(protocol))
         self.assertEqual(len(configs), 42)
         self.assertEqual(len({name for name, _ in configs}), 42)

@@ -23,7 +23,7 @@ class PreparationTests(unittest.TestCase):
                       "expected_counts": [2, None, 1], "paper_counts": [2, None, 1]}
             result = prepare.prepare_dataset(config, root, root / "processed")
             self.assertEqual(result["removed_duplicate_truth_rows"], 1)
-            text = (root / "processed/case/left.csv").read_text()
+            text = (root / "processed/case/left.csv").read_text(encoding="utf-8")
             self.assertNotIn("same", text)
             self.assertIn("Alpha", text)
 

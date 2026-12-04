@@ -27,9 +27,9 @@ def normalized(text):
 def main():
     pdf = HERE / "DSC5003-report.pdf"
     reader = PdfReader(pdf)
-    document = json.loads((HERE / "report.json").read_text())
-    ledger = json.loads((HERE / "evidence_registry.json").read_text())
-    layout = json.loads((HERE / "layout_validation.json").read_text())
+    document = json.loads((HERE / "report.json").read_text(encoding="utf-8"))
+    ledger = json.loads((HERE / "evidence_registry.json").read_text(encoding="utf-8"))
+    layout = json.loads((HERE / "layout_validation.json").read_text(encoding="utf-8"))
     pages = []
     for number, page in enumerate(reader.pages, start=1):
         text = page.extract_text() or ""
@@ -70,18 +70,18 @@ def main():
         measurements = list(csv.DictReader(stream))
     if len(sweep) != 1680 or len(measurements) != 75:
         raise AssertionError("Unexpected result coverage")
-    full = json.loads((ROOT / "results/full_reproduction_verification.json").read_text())
+    full = json.loads((ROOT / "results/full_reproduction_verification.json").read_text(encoding="utf-8"))
     if full["full_run"]["grid_rows_reproduced"] != 1680 or full["full_run"]["resource_measured_jobs_completed"] != 75:
         raise AssertionError("Full reproduction evidence is incomplete")
     for path, expected in full["source_sha256"].items():
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != expected:
             raise AssertionError(f"Reproduction evidence predates current source: {path}")
     for path in [ROOT / "README.md", HERE / "DSC5003-report.md", ROOT / "results/stage2_analysis.md"]:
-        for target in re.findall(r"\]\(([^)]+)\)", path.read_text()):
+        for target in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
             if "://" not in target and not target.startswith("#"):
                 if not (path.parent / target.split("#")[0]).exists():
                     raise AssertionError(f"Broken local link: {path} {target}")
-    metadata = json.loads((HERE / "team_metadata.json").read_text())
+    metadata = json.loads((HERE / "team_metadata.json").read_text(encoding="utf-8"))
     missing = []
     if not metadata["members"]: missing.append("Group members' names and undergraduate majors")
     if not metadata["contributions"]: missing.append("Actual individual contribution statement")

@@ -113,7 +113,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true", help="Download missing sources from the pinned commit")
     args = parser.parse_args()
-    manifest = json.loads((ROOT / "configs/benchmark_sources.json").read_text())
+    manifest = json.loads((ROOT / "configs/benchmark_sources.json").read_text(encoding="utf-8"))
     cache = ROOT / "data/raw/pyjedai"
     verify_sources(manifest, cache, args.download)
     configs = ROOT / "configs/benchmarks"

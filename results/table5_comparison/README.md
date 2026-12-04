@@ -11,6 +11,12 @@ We replay the authors' published Join configurations for EC, BFS, DFS, and Hybri
 
 The comparison covers three linkage datasets and four Join configurations. The exact Cora labels and historical dependency versions remain unverified. The closest pinned Cora mirror contains 1,879 records and 62,891 labeled pairs, compared with 1,878 and 62,892 in the paper. The run does not establish comparable performance across machines.
 
+## Relationship to the fixed baseline
+
+This directory replays the authors' published Join settings, which differ from the fixed baseline in `results/first_real_data_baseline.md` (3-gram cosine, right-side indexing, k=10). The contrast is largest on Restaurants: at `B = 89`, EC reaches `0.7416` recall here and `0.0112` in the fixed baseline. The baseline failure is therefore a property of that front-end; see the [ranking diagnostics](../ranking_diagnostics.md), where the budget-sized prefix is filled with near-identical non-matches. Neither run isolates the effect of an individual setting.
+
+`results/abt_buy_table5/` is the earlier single-dataset study that this directory extends. It contains the controlled shared-neighborhood variants for Abt–Buy; its bilateral Abt–Buy replay rows are identical to the D2 rows here.
+
 ## Reproduce
 
 Use Python 3.12, the dependency versions listed in the [original replay instructions](../abt_buy_table5/README.md), and an authenticated GitHub CLI. From the repository root:

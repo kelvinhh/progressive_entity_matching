@@ -263,6 +263,8 @@ The repository contains the replication code, configurations, result tables, and
 
 Replication repository: https://github.com/kelvinhh/progressive_entity_matching
 
+Video demonstration: https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing
+
 <!-- pagebreak -->
 
 ## Author information and contributions

@@ -4,7 +4,7 @@ A research paper replication project for **DSC-5003, Track 2**.
 
 This project studies how to prioritize candidate record pairs so that true matches are discovered early under a limited comparison budget.
 
-> **Status:** The focused replication includes a 42-setting sweep, 75 isolated resource measurements, a full clean-environment rerun, a [three-dataset Table 5 replay](results/table5_comparison/README.md), and an English technical report. Team information is filled in; the contribution wording, the 5–8 minute video, and final human review remain pending. Exact published-number reproduction is not claimed.
+> **Status:** The focused replication includes a 42-setting sweep, 75 isolated resource measurements, a full clean-environment rerun, a [three-dataset Table 5 replay](results/table5_comparison/README.md), a [video demonstration](https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing), and an English technical report. Team information and the video link are filled in; final confirmation of the contribution wording and human review remain pending. Exact published-number reproduction is not claimed.
 
 ## Paper
 
@@ -264,7 +264,7 @@ independent datasets or new evidence of matching effectiveness.
 - [x] Validate PDF text/tables, layout, figures, evidence hashes, reproduction artifacts, and local links; verify the repository URL through authenticated GitHub API read access.
 - [x] Supply group member names, undergraduate majors, and a drafted contribution statement in `report/team_metadata.json`.
 - [ ] Confirm the drafted contribution wording matches each member's actual work.
-- [ ] Video: the [7-minute presentation script](presentation/script.md) and [recording guide](docs/video_script.md) are ready. Record, upload to a file-sharing service, put the public link into `report/team_metadata.json` under `video_url`, then rebuild the report.
+- [x] Video: recorded and uploaded ([video demonstration link](https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing)), added to `report/team_metadata.json` under `video_url`, and rebuilt into the report.
 - [ ] Finish human scientific review and confirm the submission deadline / later course instructions. No commit, push, upload, or course submission is performed without the team's confirmation.
 
 ### Optional Extension — After the Baseline Experiments
@@ -288,15 +288,15 @@ Undergraduate majors and draft individual contributions are recorded in
 ## Course Deliverables
 
 - **Source code (30%):** Original core implementation, tests, evaluation code, data access instructions, and reproducible documentation.
-- **Video demonstration (20%):** A 5–8 minute explanation of the paper, implementation, and experimental results. The [recording guide](docs/video_script.md) follows the [7-minute presentation script](presentation/script.md), and the accessible video link will be included in the final report.
+- **Video demonstration (20%):** A 5–8 minute explanation of the paper, implementation, and experimental results ([watch video](https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing)), following the [7-minute presentation script](presentation/script.md) and [recording guide](docs/video_script.md), and included in the final report.
 - **Written report (50%):** Paper overview, implementation strategy, correctness validation, experimental setup and results, deviations, limitations, contribution statement, references, and deliverable links.
 
 The [technical report PDF](report/DSC5003-report.pdf) is available with
 [Markdown](report/DSC5003-report.md), [HTML](report/DSC5003-report.html), and
 [rebuild instructions](report/README.md). Its technical content is complete for
-this focused replication. Team information is filled in; the contribution
-wording, the video link, and human review remain pending. Group member names
-and student numbers appear on the report's first page.
+this focused replication. Team information and the video demonstration link are
+filled in; final confirmation of contribution wording and human review remain
+pending. Group member names and student numbers appear in the report.
 
 A [14-slide presentation deck](presentation/DSC5003-presentation.pptx) with
 speaker notes, its [build script](presentation/build_ppt.py), and the

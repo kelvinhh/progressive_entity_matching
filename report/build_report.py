@@ -67,11 +67,15 @@ def main():
         page()
 
     add("title", "Progressive Entity Matching:\nA Focused Replication")
-    add("subtitle", "DSC-5003 · Technical report")
     if team["members"]:
         byline = " · ".join(f"{m['name']} ({m['student_id']})" if m.get("student_id") else m["name"]
                             for m in team["members"])
         add("paragraph", byline, evidence=["E12"], role="byline")
+    artifact_links = [("Code repository", team["repository_url"])]
+    if team.get("video_url"):
+        artifact_links.append(("Video demonstration", team["video_url"]))
+    add("paragraph", " · ".join(label for label, _ in artifact_links),
+        evidence=["E12"], role="artifact_links", links=artifact_links)
     h("Abstract")
     p("We independently implement a subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025) to study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.", "E1", "E9")
     p("The controlled evaluation uses two linkage benchmarks and a Cora deduplication mirror. It includes a fixed baseline, a sensitivity analysis over 42 configurations, and 75 fresh-process resource trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.", "E3", "E4", "E5", "E14", "E19")
@@ -255,7 +259,7 @@ def main():
         add("paragraph", text, evidence=[evidence], reference=reference, url=url)
 
     document = {"title": "Progressive Entity Matching: A Focused Replication",
-                "subtitle": "DSC-5003 · Technical report", "status": "Focused replication",
+                "subtitle": "", "status": "Focused replication",
                 "blocks": blocks}
     (HERE / "report.json").write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     markdown, html_blocks = [], []
@@ -266,6 +270,13 @@ def main():
             text = block["text"].replace("\n", " ")
             markdown.append("#" * level + " " + text)
             html_blocks.append(f"<h{level}>{html.escape(text)}</h{level}>")
+        elif block.get("role") == "artifact_links":
+            markdown.append(" · ".join(f"**[{label}]({url})**" for label, url in block["links"]))
+            links = " · ".join(
+                f'<strong><a href="{html.escape(url, quote=True)}">{html.escape(label)}</a></strong>'
+                for label, url in block["links"]
+            )
+            html_blocks.append(f"<p>{links}</p>")
         elif reference := block.get("reference"):
             url = block["url"]
             markdown.append(reference + (f" <{url}>" if url else ""))

@@ -124,6 +124,12 @@ def render_front_matter(blocks):
         if block.get("role") == "byline":
             names = r"\quad ".join(rf"\mbox{{{tex(name)}}}" for name in block["text"].split(" · "))
             yield rf"\ReportAuthors{{{names}}}"
+        elif block.get("role") == "artifact_links":
+            links = r"\qquad ".join(
+                rf"\href{{{tex(url)}}}{{\textbf{{\underline{{{tex(label)}}}}}}}"
+                for label, url in block["links"]
+            )
+            yield rf"\ReportArtifactLinks{{{links}}}"
         else:
             yield render(block)
     yield rf"\begin{{ReportAbstract}}{{{tex(blocks[abstract]['text'])}}}"

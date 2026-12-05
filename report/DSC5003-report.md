@@ -1,8 +1,8 @@
 # Progressive Entity Matching: A Focused Replication
 
-DSC-5003 · Technical report
-
 PAN Haonian (60029039) · WANG Yashi (60926887) · LIN Zhijian (60506371) · LI Yihui (60451042) · SHEN Tao (60797526)
+
+**[Code repository](https://github.com/kelvinhh/progressive_entity_matching)** · **[Video demonstration](https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing)**
 
 ## Abstract
 

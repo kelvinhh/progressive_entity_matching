@@ -145,11 +145,19 @@
   },
   "claims": [
     {
-      "block": 2,
+      "block": 1,
       "evidence_ids": [
         "E12"
       ],
       "content_sha256": "ba0f556b1007291add448b768347dc09089c178e8b61e0a082ae529a7f2ae34e",
+      "human_review": "pending"
+    },
+    {
+      "block": 2,
+      "evidence_ids": [
+        "E12"
+      ],
+      "content_sha256": "a891577670c5b4866a61fe0f783eea9b39059fbb55dccb541fd41c5c909b8ead",
       "human_review": "pending"
     },
     {

@@ -1,10 +1,10 @@
 {
-  "checked_at_utc": "2026-12-03T09:06:11.662075+00:00",
+  "checked_at_utc": "2026-12-05T11:17:43.377840+00:00",
   "technical_checks_passed": true,
   "pdf_pages": 14,
-  "pdf_text_and_table_cells_checked": 348,
-  "pdf_sha256": "088d3f0a35ca0edf0695f6f49d9973ca234ae31b77f84e067debe2a34eb0060a",
-  "report_json_sha256": "aaf14bfdebd67966315342519c56327267faee19e58c2fb129346942286d0caf",
+  "pdf_text_and_table_cells_checked": 349,
+  "pdf_sha256": "1c44aa9a8983d6390b101ea45cb2bdd404cedc5244ea1c24d9171a8560abdfc6",
+  "report_json_sha256": "12af7d3ab442506458dfbe03d0654e10b8ccf5de1d38cc81c2ab9f55bcbe86e4",
   "layout_overflow_warnings": [],
   "evidence_hashes_match": true,
   "full_grid_rows_reproduced": 1680,
@@ -16,8 +16,7 @@
   "latest_local_changes_uploaded": null,
   "administrative_information_pending": [
     "Submission deadline and any later course instructions",
-    "Human review of scientific claims and authorship",
-    "Working video demonstration link (record the 8\u201310 minute screencast following docs/video_script.md, upload it, and add the public link)"
+    "Human review of scientific claims and authorship"
   ],
   "excluded_by_user": [],
   "submission_not_performed": true,

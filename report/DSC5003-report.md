@@ -1,7 +1,5 @@
 # Progressive Entity Matching: A Focused Replication
 
-DSC-5003 · Technical report
-
 PAN Haonian (60029039) · WANG Yashi (60926887) · LIN Zhijian (60506371) · LI Yihui (60451042) · SHEN Tao (60797526)
 
 ## Abstract
@@ -16,6 +14,10 @@ The controlled evaluation uses two linkage benchmarks and a Cora deduplication m
 | Sensitivity grid | 42 settings × 4 schedulers × 10 budgets = 1,680 rows |
 | Resource trials | 15 dataset/stage groups × 5 measured trials = 75 jobs |
 | Correctness and reproduction | 29 tests; 40 upstream AUC checks; complete grid reproduced |
+
+**Code repository** <https://github.com/kelvinhh/progressive_entity_matching>
+
+**Video demonstration** <https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing>
 
 <!-- pagebreak -->
 
@@ -125,9 +127,9 @@ Table 1. Fixed-baseline Recall@B at a budget equal to the number of unique true 
 
 Abt–Buy shows a clear ordering effect in this fixed configuration: BFS and Hybrid find 84.76% of the 1,076 matches by budget 1,076, compared with EC's 63.85% and DFS's 9.94%. Hybrid has higher fixed-budget PR than BFS at this first budget (0.4515 versus 0.4139). This does not establish a universal ranking or statistical significance.
 
-Restaurants retains all true pairs in the baseline candidate set, but its early ordering is poor. EC finds one true pair in its first 89 comparisons. Of those 89 pairs, 78 have cosine above 0.999999. Repeated sparse profiles therefore create highly ambiguous priorities. This diagnostic shows that high similarity need not imply identity; it does not separately identify a causal effect of preprocessing or tie-breaking.
+Restaurants retains all true pairs. EC finds 1 true pair in its first 89 comparisons. In that prefix, 87.6% of pairs score above 0.999999, and the highest-scoring true pair reaches 0.9367. The first true match ranks first in 100% of the 89 queries with a retained match. The median neighborhood-mean score is 0.2552 in matched queries and 0.3284 in the remaining queries. These measurements describe how candidate scores are distributed in the fixed baseline.
 
-Cora's candidate recall is 0.1609 with 13,079 retained pairs. Even the smallest configured budget, 62,891, exceeds that candidate count, so final recall is identical for every scheduler across the ten budgets. Fixed-budget PR still reflects how early retained positives appear, followed by the declared constant tail. This is principally a candidate-generation limitation, not evidence that ordering can recover discarded pairs.
+Cora's candidate recall is 0.1609 with 13,079 candidate pairs. The smallest configured budget (62,891) already exhausts that set, giving identical Recall@B across schedulers at all ten configured budgets. At a diagnostic budget of 6,540 comparisons (half the candidate set, rounded), EC reaches 0.0989 recall and BFS reaches 0.0894 on the same candidate graph. Fixed-budget PR also reflects the ordering of retained matches. Candidate recall sets the ceiling for all four strategies.
 
 <!-- pagebreak -->
 
@@ -260,10 +262,6 @@ python3 scripts/verify_reproduction.py --full
 ```
 
 The repository contains the replication code, configurations, result tables, and instructions for obtaining the pinned inputs and regenerating the figures. Result CSVs and input manifests record the measured outputs and their provenance.
-
-Replication repository: https://github.com/kelvinhh/progressive_entity_matching
-
-Video demonstration: https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing
 
 <!-- pagebreak -->
 

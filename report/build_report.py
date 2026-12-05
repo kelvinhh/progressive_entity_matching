@@ -28,6 +28,8 @@ def main():
     baseline = read_csv("results/fixed_baseline_metrics.csv")
     sweep = read_csv("results/sweep_metrics.csv")
     resources = read_csv("results/resource_summary.csv")
+    ranking = {row["dataset"]: row for row in
+               json.loads((ROOT / "results/ranking_diagnostics.json").read_text(encoding="utf-8"))}
     replay_summary = read_csv("results/table5_comparison/summary.csv")
     table5_alignment = read_csv("results/table5_comparison/alignment.csv")
     replay = read_csv("results/abt_buy_table5/metrics.csv")
@@ -65,7 +67,6 @@ def main():
         page()
 
     add("title", "Progressive Entity Matching:\nA Focused Replication")
-    add("subtitle", "DSC-5003 · Technical report")
     if team["members"]:
         byline = " · ".join(f"{m['name']} ({m['student_id']})" if m.get("student_id") else m["name"]
                             for m in team["members"])
@@ -74,6 +75,11 @@ def main():
     p("We independently implement a subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025) to study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.", "E1", "E9")
     p("The controlled evaluation uses two linkage benchmarks and a Cora deduplication mirror. It includes a fixed baseline, a sensitivity analysis over 42 configurations, and 75 fresh-process resource trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.", "E3", "E4", "E5", "E14", "E19")
     table([["Evaluation component", "Coverage"], ["Fixed baseline", "3 datasets × 4 schedulers × 10 budgets = 120 rows"], ["Sensitivity grid", "42 settings × 4 schedulers × 10 budgets = 1,680 rows"], ["Resource trials", "15 dataset/stage groups × 5 measured trials = 75 jobs"], ["Correctness and reproduction", f"{reproduction['tests_passed']} tests; {reference['verified_cases']} upstream AUC checks; complete grid reproduced"]], [1, 2.4], "E3", "E4", "E5", "E7", "E8")
+    artifact_links = [("Code repository", team["repository_url"])]
+    if team.get("video_url"):
+        artifact_links.append(("Video demonstration", team["video_url"]))
+    add("paragraph", "\n".join(f"{label} {url}" for label, url in artifact_links),
+        evidence=["E12"], role="artifact_links", links=artifact_links)
 
     page()
     h("1. Introduction")
@@ -128,8 +134,34 @@ def main():
     table(main_rows, [1.8, 0.7, 0.7, 0.7, 0.7], "E3")
     note("Table 1. Fixed-baseline Recall@B at a budget equal to the number of unique true pairs. All schedulers use identical candidates and weights within each dataset.", "E3")
     p("Abt–Buy shows a clear ordering effect in this fixed configuration: BFS and Hybrid find 84.76% of the 1,076 matches by budget 1,076, compared with EC's 63.85% and DFS's 9.94%. Hybrid has higher fixed-budget PR than BFS at this first budget (0.4515 versus 0.4139). This does not establish a universal ranking or statistical significance.", "E3")
-    p("Restaurants retains all true pairs in the baseline candidate set, but its early ordering is poor. EC finds one true pair in its first 89 comparisons. Of those 89 pairs, 78 have cosine above 0.999999. Repeated sparse profiles therefore create highly ambiguous priorities. This diagnostic shows that high similarity need not imply identity; it does not separately identify a causal effect of preprocessing or tie-breaking.", "E3", "E16")
-    p("Cora's candidate recall is 0.1609 with 13,079 retained pairs. Even the smallest configured budget, 62,891, exceeds that candidate count, so final recall is identical for every scheduler across the ten budgets. Fixed-budget PR still reflects how early retained positives appear, followed by the declared constant tail. This is principally a candidate-generation limitation, not evidence that ordering can recover discarded pairs.", "E3")
+    restaurant = ranking["d1_restaurants"]
+    prefix = restaurant["top_budget_composition"]
+    rank = restaurant["per_query_rank"]
+    node_scores = restaurant["query_profile"]
+    p(
+        f"Restaurants retains all true pairs. EC finds {prefix['true_pairs']} true pair in its first "
+        f"{prefix['budget']} comparisons. In that prefix, {prefix['saturated_at_one_fraction']:.1%} "
+        f"of pairs score above 0.999999, and the highest-scoring true pair reaches "
+        f"{restaurant['score_separation']['true_pairs']['max']:.4f}. "
+        f"The first true match ranks first in {rank['share_rank_one']:.0%} of the "
+        f"{rank['queries_with_true_match']} queries with a retained match. The median neighborhood-mean "
+        f"score is {node_scores['with_true_match']['median_node_mean']:.4f} in matched queries and "
+        f"{node_scores['without_true_match']['median_node_mean']:.4f} in the remaining queries. "
+        "These measurements describe how candidate scores are distributed in the fixed baseline.",
+        "E3", "E20",
+    )
+    cora = ranking["cora_large_variant"]
+    halfway = min(cora["budgets_scaled_to_candidates"], key=lambda row: abs(row["share_of_candidates"] - 0.5))
+    p(
+        f"Cora's candidate recall is {cora['candidate_recall']:.4f} with {cora['candidates']:,} candidate "
+        f"pairs. The smallest configured budget ({cora['ground_truth_pairs']:,}) already exhausts "
+        "that set, giving identical Recall@B across schedulers at all ten configured budgets. "
+        f"At a diagnostic budget of {halfway['budget']:,} comparisons (half the candidate set, rounded), "
+        f"EC reaches {halfway['EC']['recall']:.4f} recall and BFS reaches {halfway['BFS']['recall']:.4f} "
+        "on the same candidate graph. Fixed-budget PR also reflects the ordering of retained matches. "
+        "Candidate recall sets the ceiling for all four strategies.",
+        "E3", "E20",
+    )
     figure("baseline", "Figure 1. Fixed-baseline progression. Rows correspond to D1, D2, and the Cora mirror variant; columns show Recall@B and fixed-budget PR@B. Dashed gray lines in the recall panels mark the candidate-recall ceilings. Recall is held constant after candidates are exhausted. The budget axis is normalized by the number of all unique true pairs.", "E3", "E10")
 
     sh("5.2 Complete-grid sensitivity")
@@ -197,9 +229,6 @@ def main():
     p("The report figures were generated in a separate Python 3.12 environment with pinned plotting dependencies. Benchmark inputs are verified by file length, Git blob identifier, and SHA-256 before preparation.", "E11", "E14")
     code("python3 scripts/prepare_benchmarks.py --download\nPYTHONPATH=src python3 -m unittest discover -s tests -v\npython3 scripts/verify_reference.py\npython3 scripts/run_sweep.py\npython3 scripts/benchmark_resources.py\npython3 scripts/verify_reproduction.py --full", "E9")
     p("The repository contains the replication code, configurations, result tables, and instructions for obtaining the pinned inputs and regenerating the figures. Result CSVs and input manifests record the measured outputs and their provenance.", "E5", "E9", "E14", "E19")
-    add("paragraph", "Replication repository: " + team["repository_url"], evidence=["E12"], url=team["repository_url"])
-    if team.get("video_url"):
-        add("paragraph", "Video demonstration: " + team["video_url"], evidence=["E12"], url=team["video_url"])
 
     page()
     h("Author information and contributions")
@@ -227,7 +256,7 @@ def main():
         add("paragraph", text, evidence=[evidence], reference=reference, url=url)
 
     document = {"title": "Progressive Entity Matching: A Focused Replication",
-                "subtitle": "DSC-5003 · Technical report", "status": "Focused replication",
+                "subtitle": "", "status": "Focused replication",
                 "blocks": blocks}
     (HERE / "report.json").write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     markdown, html_blocks = [], []
@@ -238,6 +267,14 @@ def main():
             text = block["text"].replace("\n", " ")
             markdown.append("#" * level + " " + text)
             html_blocks.append(f"<h{level}>{html.escape(text)}</h{level}>")
+        elif block.get("role") == "artifact_links":
+            markdown.append("\n\n".join(f"**{label}** <{url}>" for label, url in block["links"]))
+            links = "<br>".join(
+                f'<strong>{html.escape(label)}</strong> '
+                f'<a href="{html.escape(url, quote=True)}">{html.escape(url)}</a>'
+                for label, url in block["links"]
+            )
+            html_blocks.append(f"<p>{links}</p>")
         elif reference := block.get("reference"):
             url = block["url"]
             markdown.append(reference + (f" <{url}>" if url else ""))
@@ -287,6 +324,7 @@ def main():
         "E12": ["report/team_metadata.json"],
         "E14": ["configs/benchmark_sources.json", "docs/replication_audit.md"],
         "E16": ["results/stage2_analysis.md"],
+        "E20": ["results/ranking_diagnostics.json", "scripts/diagnose_ranking.py"],
         "E19": [f"results/table5_comparison/{name}" for name in
                 ("manifest.json", "metrics.csv", "summary.csv", "alignment.csv", "summarize.py")],
         "E18": [f"results/abt_buy_table5/{name}" for name in

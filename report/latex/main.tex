@@ -22,7 +22,6 @@
 \renewcommand{\arraystretch}{1.2}
 \newlength{\ReportTableWidth}
 \newcommand{\ReportTitle}[2]{%
-  \vspace*{18pt}%
   {\centering
     {\fontsize{27}{32}\selectfont\bfseries #1\par}%
     \vspace{3pt}%
@@ -39,13 +38,22 @@
   \centering #1\par
   \end{minipage}\hfill\null\par
 }
+\newcommand{\ReportArtifactFootnote}[1]{%
+  \par\vfill
+  \noindent\begin{minipage}{\linewidth}%
+  \small\raggedright
+  \def\UrlBigBreaks{\do\/}%
+  \rule{0.18\linewidth}{0.35pt}\par\smallskip
+  #1\par
+  \end{minipage}\par
+}
 \newenvironment{ReportAbstract}[1]{%
   \par\vspace{25pt}%
-  \noindent\hfill\begin{minipage}{0.88\linewidth}%
+  \noindent\begin{minipage}{\linewidth}%
   \setlength{\parskip}{7pt}%
   {\large\bfseries #1\par}%
 }{%
-  \end{minipage}\hfill\null\par
+  \end{minipage}\par
 }
 \newcommand{\ReportNote}[1]{\par\smallskip{\small #1\par}\smallskip}
 \newcommand{\ReportReference}[1]{%

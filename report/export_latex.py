@@ -83,6 +83,12 @@ def render(block):
             rf"\addcontentsline{{toc}}{{{command}}}{{{title}}}",
         ])
     if kind == "paragraph":
+        if block.get("role") == "artifact_links":
+            rows = [
+                rf"\textbf{{{tex(label)}}} & \url{{{url}}} \\"
+                for label, url in block["links"]
+            ]
+            return "\n".join([r"\begin{ReportArtifactLinks}", *rows, r"\end{ReportArtifactLinks}"])
         if reference := block.get("reference"):
             parts = [tex(part) for part in reference.split("*")]
             entry = "".join(rf"\textit{{{part}}}" if i % 2 else part for i, part in enumerate(parts))
@@ -124,12 +130,6 @@ def render_front_matter(blocks):
         if block.get("role") == "byline":
             names = r"\quad ".join(rf"\mbox{{{tex(name)}}}" for name in block["text"].split(" · "))
             yield rf"\ReportAuthors{{{names}}}"
-        elif block.get("role") == "artifact_links":
-            links = r"\qquad ".join(
-                rf"\href{{{tex(url)}}}{{\textbf{{\underline{{{tex(label)}}}}}}}"
-                for label, url in block["links"]
-            )
-            yield rf"\ReportArtifactLinks{{{links}}}"
         else:
             yield render(block)
     yield rf"\begin{{ReportAbstract}}{{{tex(blocks[abstract]['text'])}}}"

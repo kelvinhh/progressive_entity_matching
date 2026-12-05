@@ -16,24 +16,6 @@
       ]
     },
     {
-      "type": "paragraph",
-      "role": "artifact_links",
-      "links": [
-        [
-          "Code repository",
-          "https://github.com/kelvinhh/progressive_entity_matching"
-        ],
-        [
-          "Video demonstration",
-          "https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing"
-        ]
-      ],
-      "text": "Code repository · Video demonstration",
-      "evidence": [
-        "E12"
-      ]
-    },
-    {
       "type": "heading",
       "text": "Abstract"
     },
@@ -1010,6 +992,24 @@
     },
     {
       "type": "paragraph",
+      "role": "artifact_links",
+      "links": [
+        [
+          "Code repository",
+          "https://github.com/kelvinhh/progressive_entity_matching"
+        ],
+        [
+          "Video demonstration",
+          "https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing"
+        ]
+      ],
+      "text": "Code repository https://github.com/kelvinhh/progressive_entity_matching\nVideo demonstration https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing",
+      "evidence": [
+        "E12"
+      ]
+    },
+    {
+      "type": "paragraph",
       "text": "An independent source tree and fresh virtual environment with no installed packages or pip passed 29 tests, re-prepared checksum-verified cached inputs, and reproduced all 120 fixed-baseline quality rows. The full check additionally reproduced 1,680 grid rows and completed 75 resource jobs with matching output signatures. The maximum grid quality difference was 0.0e+00. Timing and RSS values are not required to match across repetitions.",
       "evidence": [
         "E8"
@@ -1038,22 +1038,6 @@
         "E9",
         "E14",
         "E19"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "url": "https://github.com/kelvinhh/progressive_entity_matching",
-      "text": "Replication repository: https://github.com/kelvinhh/progressive_entity_matching",
-      "evidence": [
-        "E12"
-      ]
-    },
-    {
-      "type": "paragraph",
-      "url": "https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing",
-      "text": "Video demonstration: https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing",
-      "evidence": [
-        "E12"
       ]
     },
     {

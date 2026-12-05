@@ -71,11 +71,6 @@ def main():
         byline = " · ".join(f"{m['name']} ({m['student_id']})" if m.get("student_id") else m["name"]
                             for m in team["members"])
         add("paragraph", byline, evidence=["E12"], role="byline")
-    artifact_links = [("Code repository", team["repository_url"])]
-    if team.get("video_url"):
-        artifact_links.append(("Video demonstration", team["video_url"]))
-    add("paragraph", " · ".join(label for label, _ in artifact_links),
-        evidence=["E12"], role="artifact_links", links=artifact_links)
     h("Abstract")
     p("We independently implement a subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025) to study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.", "E1", "E9")
     p("The controlled evaluation uses two linkage benchmarks and a Cora deduplication mirror. It includes a fixed baseline, a sensitivity analysis over 42 configurations, and 75 fresh-process resource trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.", "E3", "E4", "E5", "E14", "E19")
@@ -224,14 +219,16 @@ def main():
     p("The three-dataset replay closely matches the published Join results on Abt–Buy and DBLP–ACM, while Restaurants shows larger differences. Reproducibility relies on versioned inputs, deterministic ordering, and explicit measurement boundaries. Repeated resource trials characterize execution variability for the tested configurations.", "E4", "E6", "E8", "E14", "E19")
 
     h("8. Reproducibility and artifact availability")
+    artifact_links = [("Code repository", team["repository_url"])]
+    if team.get("video_url"):
+        artifact_links.append(("Video demonstration", team["video_url"]))
+    add("paragraph", "\n".join(f"{label} {url}" for label, url in artifact_links),
+        evidence=["E12"], role="artifact_links", links=artifact_links)
     full = reproduction["full_run"]
     p(f"An independent source tree and fresh virtual environment with no installed packages or pip passed {reproduction['tests_passed']} tests, re-prepared checksum-verified cached inputs, and reproduced all 120 fixed-baseline quality rows. The full check additionally reproduced {full['grid_rows_reproduced']:,} grid rows and completed {full['resource_measured_jobs_completed']} resource jobs with matching output signatures. The maximum grid quality difference was {full['grid_maximum_absolute_error']:.1e}. Timing and RSS values are not required to match across repetitions.", "E8")
     p("The report figures were generated in a separate Python 3.12 environment with pinned plotting dependencies. Benchmark inputs are verified by file length, Git blob identifier, and SHA-256 before preparation.", "E11", "E14")
     code("python3 scripts/prepare_benchmarks.py --download\nPYTHONPATH=src python3 -m unittest discover -s tests -v\npython3 scripts/verify_reference.py\npython3 scripts/run_sweep.py\npython3 scripts/benchmark_resources.py\npython3 scripts/verify_reproduction.py --full", "E9")
     p("The repository contains the replication code, configurations, result tables, and instructions for obtaining the pinned inputs and regenerating the figures. Result CSVs and input manifests record the measured outputs and their provenance.", "E5", "E9", "E14", "E19")
-    add("paragraph", "Replication repository: " + team["repository_url"], evidence=["E12"], url=team["repository_url"])
-    if team.get("video_url"):
-        add("paragraph", "Video demonstration: " + team["video_url"], evidence=["E12"], url=team["video_url"])
 
     page()
     h("Author information and contributions")
@@ -271,9 +268,10 @@ def main():
             markdown.append("#" * level + " " + text)
             html_blocks.append(f"<h{level}>{html.escape(text)}</h{level}>")
         elif block.get("role") == "artifact_links":
-            markdown.append(" · ".join(f"**[{label}]({url})**" for label, url in block["links"]))
-            links = " · ".join(
-                f'<strong><a href="{html.escape(url, quote=True)}">{html.escape(label)}</a></strong>'
+            markdown.append("\n\n".join(f"**{label}** <{url}>" for label, url in block["links"]))
+            links = "<br>".join(
+                f'<strong>{html.escape(label)}</strong> '
+                f'<a href="{html.escape(url, quote=True)}">{html.escape(url)}</a>'
                 for label, url in block["links"]
             )
             html_blocks.append(f"<p>{links}</p>")

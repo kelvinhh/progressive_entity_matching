@@ -2,8 +2,6 @@
 
 PAN Haonian (60029039) · WANG Yashi (60926887) · LIN Zhijian (60506371) · LI Yihui (60451042) · SHEN Tao (60797526)
 
-**[Code repository](https://github.com/kelvinhh/progressive_entity_matching)** · **[Video demonstration](https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing)**
-
 ## Abstract
 
 We independently implement a subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025) to study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.
@@ -246,6 +244,10 @@ The three-dataset replay closely matches the published Join results on Abt–Buy
 
 ## 8. Reproducibility and artifact availability
 
+**Code repository** <https://github.com/kelvinhh/progressive_entity_matching>
+
+**Video demonstration** <https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing>
+
 An independent source tree and fresh virtual environment with no installed packages or pip passed 29 tests, re-prepared checksum-verified cached inputs, and reproduced all 120 fixed-baseline quality rows. The full check additionally reproduced 1,680 grid rows and completed 75 resource jobs with matching output signatures. The maximum grid quality difference was 0.0e+00. Timing and RSS values are not required to match across repetitions.
 
 The report figures were generated in a separate Python 3.12 environment with pinned plotting dependencies. Benchmark inputs are verified by file length, Git blob identifier, and SHA-256 before preparation.
@@ -260,10 +262,6 @@ python3 scripts/verify_reproduction.py --full
 ```
 
 The repository contains the replication code, configurations, result tables, and instructions for obtaining the pinned inputs and regenerating the figures. Result CSVs and input manifests record the measured outputs and their provenance.
-
-Replication repository: https://github.com/kelvinhh/progressive_entity_matching
-
-Video demonstration: https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing
 
 <!-- pagebreak -->
 

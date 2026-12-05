@@ -39,9 +39,11 @@
   \centering #1\par
   \end{minipage}\hfill\null\par
 }
-\newcommand{\ReportArtifactLinks}[1]{%
-  \par\vspace{10pt}%
-  {\centering #1\par}%
+\newenvironment{ReportArtifactLinks}{%
+  \par\smallskip\noindent
+  \begin{tabular}{@{}l@{\hspace{1em}}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}%
+}{%
+  \end{tabular}\par\medskip
 }
 \newenvironment{ReportAbstract}[1]{%
   \par\vspace{25pt}%

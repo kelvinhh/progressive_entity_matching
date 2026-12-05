@@ -13,7 +13,7 @@ The comparison covers three linkage datasets and four Join configurations. The e
 
 ## Relationship to the fixed baseline
 
-This directory replays the authors' published Join settings, which differ from the fixed baseline in `results/first_real_data_baseline.md` (3-gram cosine, right-side indexing, k=10). The contrast is largest on Restaurants: at `B = 89`, EC reaches `0.7416` recall here and `0.0112` in the fixed baseline. The baseline failure is therefore a property of that front-end; see the [ranking diagnostics](../ranking_diagnostics.md), where the budget-sized prefix is filled with near-identical non-matches. Neither run isolates the effect of an individual setting.
+The replay uses the authors' published Join settings. The fixed baseline uses 3-gram cosine, right-side indexing, and k=10. On Restaurants at B = 89, EC reaches 0.7416 recall in the replay and 0.0112 in the fixed baseline. The runs compare complete configurations. The [ranking diagnostics](../ranking_diagnostics.md) describe the distribution of scores in the fixed-baseline prefix.
 
 `results/abt_buy_table5/` is the earlier single-dataset study that this directory extends. It contains the controlled shared-neighborhood variants for Abt–Buy; its bilateral Abt–Buy replay rows are identical to the D2 rows here.
 

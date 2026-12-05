@@ -2,7 +2,7 @@
   "sources": {
     "E1": {
       "files": {
-        "references/papers/3709715.pdf": "985c6288b6d3e382dc5947ec27266ec2b60cc37a5417fca953c6d7e079debca1"
+        "references/papers/3709715.pdf": "67d1f4c05bbd50c8bd68870ea35e75446a56b98aef245e79eb5139af8d761a40"
       },
       "machine_status": "opened_or_checked_in_workspace",
       "human_review": "pending"
@@ -46,7 +46,7 @@
     },
     "E8": {
       "files": {
-        "results/full_reproduction_verification.json": "3131a1f53db7c6b31a8a43f74a74d0caea97333f55efcad06d448e270584839e"
+        "results/full_reproduction_verification.json": "f512bdb0aa82d8f30197cee5eb25642355d4cabb593e98e11c3df1f9b4e571b2"
       },
       "machine_status": "opened_or_checked_in_workspace",
       "human_review": "pending"
@@ -99,6 +99,14 @@
     "E16": {
       "files": {
         "results/stage2_analysis.md": "22d5fc40b54cf2e8970ae21b85476f4229c392f55c91fea7faadfd47857a8296"
+      },
+      "machine_status": "opened_or_checked_in_workspace",
+      "human_review": "pending"
+    },
+    "E20": {
+      "files": {
+        "results/ranking_diagnostics.json": "df7d1fb0d0c71b89f3f4c5ec197045ad0728dfbb6dbdd7ce35a3611c43028b40",
+        "scripts/diagnose_ranking.py": "de364228f6ce12b29fed17fa575bad50cf0de1d9fba48f36a07501cd443c348f"
       },
       "machine_status": "opened_or_checked_in_workspace",
       "human_review": "pending"
@@ -430,17 +438,18 @@
       "block": 44,
       "evidence_ids": [
         "E3",
-        "E16"
+        "E20"
       ],
-      "content_sha256": "f63c0cf8fefb86db9bce88240fc60a64bda2335463550a19ac00338331ea92d4",
+      "content_sha256": "66b66da51e3307b3ffad5d5074775236f9a68272b886bbf5b5e6c76d513433dc",
       "human_review": "pending"
     },
     {
       "block": 45,
       "evidence_ids": [
-        "E3"
+        "E3",
+        "E20"
       ],
-      "content_sha256": "17016d8fb3d7ac3e453c385c1ccd5ab2cb0e661948aedfea4d608ecf2cd6924e",
+      "content_sha256": "937cd129441d58694dd3e39b4c556b7394bad987fe85254117e8cd265c0fba02",
       "human_review": "pending"
     },
     {

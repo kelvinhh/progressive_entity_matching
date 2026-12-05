@@ -28,6 +28,8 @@ def main():
     baseline = read_csv("results/fixed_baseline_metrics.csv")
     sweep = read_csv("results/sweep_metrics.csv")
     resources = read_csv("results/resource_summary.csv")
+    ranking = {row["dataset"]: row for row in
+               json.loads((ROOT / "results/ranking_diagnostics.json").read_text(encoding="utf-8"))}
     replay_summary = read_csv("results/table5_comparison/summary.csv")
     table5_alignment = read_csv("results/table5_comparison/alignment.csv")
     replay = read_csv("results/abt_buy_table5/metrics.csv")
@@ -128,8 +130,34 @@ def main():
     table(main_rows, [1.8, 0.7, 0.7, 0.7, 0.7], "E3")
     note("Table 1. Fixed-baseline Recall@B at a budget equal to the number of unique true pairs. All schedulers use identical candidates and weights within each dataset.", "E3")
     p("Abt–Buy shows a clear ordering effect in this fixed configuration: BFS and Hybrid find 84.76% of the 1,076 matches by budget 1,076, compared with EC's 63.85% and DFS's 9.94%. Hybrid has higher fixed-budget PR than BFS at this first budget (0.4515 versus 0.4139). This does not establish a universal ranking or statistical significance.", "E3")
-    p("Restaurants retains all true pairs in the baseline candidate set, but its early ordering is poor. EC finds one true pair in its first 89 comparisons. Of those 89 pairs, 78 have cosine above 0.999999. Repeated sparse profiles therefore create highly ambiguous priorities. This diagnostic shows that high similarity need not imply identity; it does not separately identify a causal effect of preprocessing or tie-breaking.", "E3", "E16")
-    p("Cora's candidate recall is 0.1609 with 13,079 retained pairs. Even the smallest configured budget, 62,891, exceeds that candidate count, so final recall is identical for every scheduler across the ten budgets. Fixed-budget PR still reflects how early retained positives appear, followed by the declared constant tail. This is principally a candidate-generation limitation, not evidence that ordering can recover discarded pairs.", "E3")
+    restaurant = ranking["d1_restaurants"]
+    prefix = restaurant["top_budget_composition"]
+    rank = restaurant["per_query_rank"]
+    node_scores = restaurant["query_profile"]
+    p(
+        f"Restaurants retains all true pairs. EC finds {prefix['true_pairs']} true pair in its first "
+        f"{prefix['budget']} comparisons. In that prefix, {prefix['saturated_at_one_fraction']:.1%} "
+        f"of pairs score above 0.999999, and the highest-scoring true pair reaches "
+        f"{restaurant['score_separation']['true_pairs']['max']:.4f}. "
+        f"The first true match ranks first in {rank['share_rank_one']:.0%} of the "
+        f"{rank['queries_with_true_match']} queries with a retained match. The median neighborhood-mean "
+        f"score is {node_scores['with_true_match']['median_node_mean']:.4f} in matched queries and "
+        f"{node_scores['without_true_match']['median_node_mean']:.4f} in the remaining queries. "
+        "These measurements describe how candidate scores are distributed in the fixed baseline.",
+        "E3", "E20",
+    )
+    cora = ranking["cora_large_variant"]
+    halfway = min(cora["budgets_scaled_to_candidates"], key=lambda row: abs(row["share_of_candidates"] - 0.5))
+    p(
+        f"Cora's candidate recall is {cora['candidate_recall']:.4f} with {cora['candidates']:,} candidate "
+        f"pairs. The smallest configured budget ({cora['ground_truth_pairs']:,}) already exhausts "
+        "that set, giving identical Recall@B across schedulers at all ten configured budgets. "
+        f"At a diagnostic budget of {halfway['budget']:,} comparisons (half the candidate set, rounded), "
+        f"EC reaches {halfway['EC']['recall']:.4f} recall and BFS reaches {halfway['BFS']['recall']:.4f} "
+        "on the same candidate graph. Fixed-budget PR also reflects the ordering of retained matches. "
+        "Candidate recall sets the ceiling for all four strategies.",
+        "E3", "E20",
+    )
     figure("baseline", "Figure 1. Fixed-baseline progression. Rows correspond to D1, D2, and the Cora mirror variant; columns show Recall@B and fixed-budget PR@B. Dashed gray lines in the recall panels mark the candidate-recall ceilings. Recall is held constant after candidates are exhausted. The budget axis is normalized by the number of all unique true pairs.", "E3", "E10")
 
     sh("5.2 Complete-grid sensitivity")
@@ -287,6 +315,7 @@ def main():
         "E12": ["report/team_metadata.json"],
         "E14": ["configs/benchmark_sources.json", "docs/replication_audit.md"],
         "E16": ["results/stage2_analysis.md"],
+        "E20": ["results/ranking_diagnostics.json", "scripts/diagnose_ranking.py"],
         "E19": [f"results/table5_comparison/{name}" for name in
                 ("manifest.json", "metrics.csv", "summary.csv", "alignment.csv", "summarize.py")],
         "E18": [f"results/abt_buy_table5/{name}" for name in

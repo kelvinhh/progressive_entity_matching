@@ -15,6 +15,10 @@ The controlled evaluation uses two linkage benchmarks and a Cora deduplication m
 | Resource trials | 15 dataset/stage groups × 5 measured trials = 75 jobs |
 | Correctness and reproduction | 29 tests; 40 upstream AUC checks; complete grid reproduced |
 
+**Code repository** <https://github.com/kelvinhh/progressive_entity_matching>
+
+**Video demonstration** <https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing>
+
 <!-- pagebreak -->
 
 ## 1. Introduction
@@ -243,10 +247,6 @@ The source audit identifies two implementation details that affect comparability
 The three-dataset replay closely matches the published Join results on Abt–Buy and DBLP–ACM, while Restaurants shows larger differences. Reproducibility relies on versioned inputs, deterministic ordering, and explicit measurement boundaries. Repeated resource trials characterize execution variability for the tested configurations.
 
 ## 8. Reproducibility and artifact availability
-
-**Code repository** <https://github.com/kelvinhh/progressive_entity_matching>
-
-**Video demonstration** <https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing>
 
 An independent source tree and fresh virtual environment with no installed packages or pip passed 29 tests, re-prepared checksum-verified cached inputs, and reproduced all 120 fixed-baseline quality rows. The full check additionally reproduced 1,680 grid rows and completed 75 resource jobs with matching output signatures. The maximum grid quality difference was 0.0e+00. Timing and RSS values are not required to match across repetitions.
 

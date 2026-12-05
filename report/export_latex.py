@@ -85,10 +85,11 @@ def render(block):
     if kind == "paragraph":
         if block.get("role") == "artifact_links":
             rows = [
-                rf"\textbf{{{tex(label)}}} & \url{{{url}}} \\"
+                rf"\textbf{{{tex(label)}}}\enspace\url{{{url}}}"
                 for label, url in block["links"]
             ]
-            return "\n".join([r"\begin{ReportArtifactLinks}", *rows, r"\end{ReportArtifactLinks}"])
+            text = r"\par ".join(rows)
+            return rf"\ReportArtifactFootnote{{{text}}}"
         if reference := block.get("reference"):
             parts = [tex(part) for part in reference.split("*")]
             entry = "".join(rf"\textit{{{part}}}" if i % 2 else part for i, part in enumerate(parts))
@@ -133,12 +134,17 @@ def render_front_matter(blocks):
         else:
             yield render(block)
     yield rf"\begin{{ReportAbstract}}{{{tex(blocks[abstract]['text'])}}}"
+    links = None
     for block in blocks[abstract + 1:]:
         if block["type"] == "table":
             yield r"\medskip" + "\n" + table(block, compact=True, widths=(1, 2))
+        elif block.get("role") == "artifact_links":
+            links = block
         else:
             yield render(block)
     yield r"\end{ReportAbstract}"
+    if links:
+        yield render(links)
 
 
 def main():

@@ -75,6 +75,24 @@
       ]
     },
     {
+      "type": "paragraph",
+      "role": "artifact_links",
+      "links": [
+        [
+          "Code repository",
+          "https://github.com/kelvinhh/progressive_entity_matching"
+        ],
+        [
+          "Video demonstration",
+          "https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing"
+        ]
+      ],
+      "text": "Code repository https://github.com/kelvinhh/progressive_entity_matching\nVideo demonstration https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing",
+      "evidence": [
+        "E12"
+      ]
+    },
+    {
       "type": "pagebreak"
     },
     {
@@ -989,24 +1007,6 @@
     {
       "type": "heading",
       "text": "8. Reproducibility and artifact availability"
-    },
-    {
-      "type": "paragraph",
-      "role": "artifact_links",
-      "links": [
-        [
-          "Code repository",
-          "https://github.com/kelvinhh/progressive_entity_matching"
-        ],
-        [
-          "Video demonstration",
-          "https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing"
-        ]
-      ],
-      "text": "Code repository https://github.com/kelvinhh/progressive_entity_matching\nVideo demonstration https://drive.google.com/file/d/1jtI3nzO4PhPJo-Q5ZFhGp-7rdBebRZA9/view?usp=sharing",
-      "evidence": [
-        "E12"
-      ]
     },
     {
       "type": "paragraph",

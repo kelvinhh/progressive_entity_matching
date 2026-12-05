@@ -75,6 +75,11 @@ def main():
     p("We independently implement a subset of “Progressive Entity Matching: A Design Space Exploration” (Maciejewski et al., 2025) to study how candidate-pair ordering affects early match discovery under a comparison budget. A sparse character n-gram TF-IDF cosine join supplies candidates to four schedulers: EC, BFS, DFS, and Hybrid. All schedulers receive identical candidates and weights within each configuration. Ground-truth labels simulate a perfect verifier and are excluded from candidate scoring and scheduling.", "E1", "E9")
     p("The controlled evaluation uses two linkage benchmarks and a Cora deduplication mirror. It includes a fixed baseline, a sensitivity analysis over 42 configurations, and 75 fresh-process resource trials. On Abt–Buy at 1,076 comparisons, EC recalls 63.85% of true pairs while BFS and Hybrid recall 84.76%. Cora’s top-10 candidate recall is 16.09%, which limits every scheduler. A separate replay of the four published Join configurations closely matches the Abt–Buy and DBLP–ACM results and shows larger deviations on Restaurants.", "E3", "E4", "E5", "E14", "E19")
     table([["Evaluation component", "Coverage"], ["Fixed baseline", "3 datasets × 4 schedulers × 10 budgets = 120 rows"], ["Sensitivity grid", "42 settings × 4 schedulers × 10 budgets = 1,680 rows"], ["Resource trials", "15 dataset/stage groups × 5 measured trials = 75 jobs"], ["Correctness and reproduction", f"{reproduction['tests_passed']} tests; {reference['verified_cases']} upstream AUC checks; complete grid reproduced"]], [1, 2.4], "E3", "E4", "E5", "E7", "E8")
+    artifact_links = [("Code repository", team["repository_url"])]
+    if team.get("video_url"):
+        artifact_links.append(("Video demonstration", team["video_url"]))
+    add("paragraph", "\n".join(f"{label} {url}" for label, url in artifact_links),
+        evidence=["E12"], role="artifact_links", links=artifact_links)
 
     page()
     h("1. Introduction")
@@ -219,11 +224,6 @@ def main():
     p("The three-dataset replay closely matches the published Join results on Abt–Buy and DBLP–ACM, while Restaurants shows larger differences. Reproducibility relies on versioned inputs, deterministic ordering, and explicit measurement boundaries. Repeated resource trials characterize execution variability for the tested configurations.", "E4", "E6", "E8", "E14", "E19")
 
     h("8. Reproducibility and artifact availability")
-    artifact_links = [("Code repository", team["repository_url"])]
-    if team.get("video_url"):
-        artifact_links.append(("Video demonstration", team["video_url"]))
-    add("paragraph", "\n".join(f"{label} {url}" for label, url in artifact_links),
-        evidence=["E12"], role="artifact_links", links=artifact_links)
     full = reproduction["full_run"]
     p(f"An independent source tree and fresh virtual environment with no installed packages or pip passed {reproduction['tests_passed']} tests, re-prepared checksum-verified cached inputs, and reproduced all 120 fixed-baseline quality rows. The full check additionally reproduced {full['grid_rows_reproduced']:,} grid rows and completed {full['resource_measured_jobs_completed']} resource jobs with matching output signatures. The maximum grid quality difference was {full['grid_maximum_absolute_error']:.1e}. Timing and RSS values are not required to match across repetitions.", "E8")
     p("The report figures were generated in a separate Python 3.12 environment with pinned plotting dependencies. Benchmark inputs are verified by file length, Git blob identifier, and SHA-256 before preparation.", "E11", "E14")

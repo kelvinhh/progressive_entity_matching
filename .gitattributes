@@ -1,0 +1,11 @@
+# Checkouts must be byte-stable: source hashes in the evidence registry and the
+# reproduction records are computed over file contents. CRLF conversions would
+# invalidate them, so text is stored and checked out with LF on every platform.
+* text=auto eol=lf
+
+# Binary artefacts are never line-ending converted.
+*.pdf -text
+*.png -text
+*.jpg -text
+*.pptx -text
+*.docx -text

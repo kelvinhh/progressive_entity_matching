@@ -1,0 +1,7 @@
+dataset,strategy,candidate_count,identical_positions,different_truth_positions,first_different_rank
+D1,BFS,11967,11967,0,
+D1,Hybrid,11967,11628,154,1
+D2,BFS,7371,7371,0,
+D2,Hybrid,7371,6297,394,1
+D4,BFS,17061,17051,0,2611
+D4,Hybrid,17061,14443,256,1

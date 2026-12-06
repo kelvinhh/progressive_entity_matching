@@ -1,0 +1,62 @@
+{
+  "completed_at_utc": "2026-12-06T09:17:49.643605+00:00",
+  "runtime": {
+    "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
+    "distributions": []
+  },
+  "tests_passed": 29,
+  "metric_rows_reproduced": 120,
+  "compared_fields": [
+    "comparisons",
+    "matches",
+    "recall",
+    "progressive_recall",
+    "pyjedai_auc",
+    "candidate_count",
+    "candidate_recall"
+  ],
+  "maximum_absolute_error": 0.0,
+  "tolerance": 1e-12,
+  "script_sha256": "c0060f445a1710e7d3ddd8caac318fe6c98ba4242196fdb1f63b3c1d66bc7699",
+  "source_sha256": {
+    "src/pem/__init__.py": "cd5534709c2f8477774e1e9c528572e626a4b2ff90480cebef1aaaf216d19f60",
+    "src/pem/candidates.py": "ad7d7ca13c5160228947b60a8d99139a30147a4a0ab630cbc40211b75319586e",
+    "src/pem/data.py": "ce584dcb629e9e38a65f15e6f65ddfac1a7d6c6f73b55ba4e0e6c59d71534a84",
+    "src/pem/evaluation.py": "81f43f68ba588e19ed2cd8753357976712a5310240f050af947532218e60f80d",
+    "src/pem/provenance.py": "8f65f480d7201879dd459cd41163549b9d09dcb8589b247513d1b5f60695b24d",
+    "src/pem/scheduling.py": "00a0988b272339d16d5c6a91398b46dd319dd8823244f4116ca41dc7b8c90062",
+    "scripts/audit_reference.py": "8a035c312e8c2ee811a6ba59c9dc0edd50fa7c67a259685cb4fc77456fe92211",
+    "scripts/benchmark_resources.py": "145f70b6636f304de73b9cb0abb80b3ea6fb124782a609ce2b6a9eb7f1ec3a9f",
+    "scripts/diagnose_ranking.py": "de364228f6ce12b29fed17fa575bad50cf0de1d9fba48f36a07501cd443c348f",
+    "scripts/plot_results.py": "84d8c93d4fd9441226ca0fe5689e9e3eb2dff32fd134531dd6750a0a063aa0fe",
+    "scripts/prepare_benchmarks.py": "9f7cfe2e27f2d2f7ae80d9a2059b618c80c952404d9db6543083ece9d7982bfd",
+    "scripts/run_experiment.py": "d32b17891f494c3a1e3381f8fe9c26f41bc89d388ecaa9d0a30dc67ff4a9c018",
+    "scripts/run_sweep.py": "2d776442e5147da7bf51216e476cfa6edf639074f8740bb14397ce4efe78591f",
+    "scripts/summarize_benchmarks.py": "26dc06817d4efb2616b544ed8cad37b9e689cdb440d9439ecb9f9dc6bba3e953",
+    "scripts/summarize_stage2.py": "e0c36b15ba26a08ca8a5b96605eb9ddd5f51600a1b50177193a24be14dbba5b2",
+    "scripts/verify_reference.py": "bda2b1c48e77aef3911b50507de92c432aeed4befb8c08743fafbe5ba92d2bfe",
+    "scripts/verify_reproduction.py": "c0060f445a1710e7d3ddd8caac318fe6c98ba4242196fdb1f63b3c1d66bc7699",
+    "configs/benchmark_sources.json": "803e2a3b001b8b8321d5bad09aea273fc452f999d64d90836c6abf680b0f9a6b",
+    "configs/benchmarks/cora_large_variant.json": "507fbe26caedcdbd710602d70dff164db60b935f4869969c251320d4adb62716",
+    "configs/benchmarks/d1_restaurants.json": "e6025061d60a08d0a68f7d23432cda6a454d9b4331dd4ab7c1edefe53f83f1b8",
+    "configs/benchmarks/d2_abt_buy.json": "a82c63f96bb681cd88fff62f616f1079f82dc153978362cbc11c22f1612c9ed9",
+    "configs/demo_deduplication.json": "6f7c349a0498b9a5f2a63ecf0571958cb3235c845a5839f2462b69281f99ae43",
+    "configs/demo_linkage.json": "171313ca21ecd751d981b5256b574ad303d03cad83aff66a95651bf84b3cbfad",
+    "configs/experiment_protocol.json": "cc06fdc25e02e6bcbb5e08a47264629ff077edb788e3e77b207cb0f528ec4471",
+    "tests/test_benchmarks.py": "f6c73b1dfd9b63aab43ad0daca5fbb223fd2a998d15eb78d643d7ce210d53eaf",
+    "tests/test_core.py": "c615fca2ac057b8e2c6ed22186913fab8fab2fb3d2953181e262edc821a412bc",
+    "tests/test_preparation.py": "0534db8ca8b7903611d1522ff71b1974f9ca929b7a596696088b5d84248a8e77",
+    "tests/test_provenance.py": "c059f9f22dbc3109cd813de347bf98d51901ee3aba31723a40278b553013d2e0",
+    "tests/test_runner.py": "05cbe179aafe8ff2d85459a2e2509647031ab54c2413aca9f5b07cfa18e81e00"
+  },
+  "reference_commit": "eb446095f921af3207bbefd570cc65e818194419",
+  "full_run": {
+    "grid_rows_reproduced": 1680,
+    "grid_maximum_absolute_error": 0.0,
+    "resource_measured_jobs_completed": 75,
+    "resource_output_signatures_match": true,
+    "timing_values_compared": false,
+    "rss_values_compared": false
+  },
+  "scope": "Fresh copied source tree and venv with no installed distributions or pip; pinned cached source files are verified and normalized from scratch; all 120 fixed-baseline quality rows reproduced. Timing values are not compared. Cold network downloads and plotting-package installation are not covered. The optional full_run field records whether the entire grid and resource jobs were also repeated; timing/RSS values are never expected to match exactly."
+}

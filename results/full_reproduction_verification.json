@@ -1,5 +1,5 @@
 {
-  "completed_at_utc": "2026-12-05T11:16:13.459573+00:00",
+  "completed_at_utc": "2026-12-06T09:17:49.643605+00:00",
   "runtime": {
     "python": "3.9.6 (default, Oct 19 2026, 19:18:13) \n[Clang 21.0.0 (clang-2100.4.1.1)]",
     "distributions": []
@@ -30,11 +30,10 @@
     "scripts/diagnose_ranking.py": "de364228f6ce12b29fed17fa575bad50cf0de1d9fba48f36a07501cd443c348f",
     "scripts/plot_results.py": "84d8c93d4fd9441226ca0fe5689e9e3eb2dff32fd134531dd6750a0a063aa0fe",
     "scripts/prepare_benchmarks.py": "9f7cfe2e27f2d2f7ae80d9a2059b618c80c952404d9db6543083ece9d7982bfd",
-    "scripts/report_figures.py": "1f17ca04545932f99c210e03d9877623fea423396b08c1ab1963e4cf8e3e164a",
     "scripts/run_experiment.py": "d32b17891f494c3a1e3381f8fe9c26f41bc89d388ecaa9d0a30dc67ff4a9c018",
     "scripts/run_sweep.py": "2d776442e5147da7bf51216e476cfa6edf639074f8740bb14397ce4efe78591f",
     "scripts/summarize_benchmarks.py": "26dc06817d4efb2616b544ed8cad37b9e689cdb440d9439ecb9f9dc6bba3e953",
-    "scripts/summarize_stage2.py": "ccc0d67c64e15a36e379b6dfca0b3465731dc7f1d0397438532384ed499b7302",
+    "scripts/summarize_stage2.py": "e0c36b15ba26a08ca8a5b96605eb9ddd5f51600a1b50177193a24be14dbba5b2",
     "scripts/verify_reference.py": "bda2b1c48e77aef3911b50507de92c432aeed4befb8c08743fafbe5ba92d2bfe",
     "scripts/verify_reproduction.py": "c0060f445a1710e7d3ddd8caac318fe6c98ba4242196fdb1f63b3c1d66bc7699",
     "configs/benchmark_sources.json": "803e2a3b001b8b8321d5bad09aea273fc452f999d64d90836c6abf680b0f9a6b",

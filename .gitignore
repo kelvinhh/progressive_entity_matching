@@ -13,7 +13,6 @@ dist/
 # Virtual environments
 .venv/
 .venv_plot/
-.venv_report/
 venv/
 env/
 
@@ -77,11 +76,3 @@ temp/
 # Imported reference archives remain local; fetch upstream from its cited URL.
 references/upstream/
 references/papers/*.pdf
-
-# LaTeX local build products. The submitted PDF lives in report/.
-report/latex/main.pdf
-report/latex/*.aux
-report/latex/*.log
-report/latex/*.out
-report/latex/*.toc
-report/latex/*.synctex.gz

@@ -139,7 +139,6 @@ def main():
         "## Remaining work", "",
         "- Resolve original dataset/software provenance and dataset-specific terms where possible.",
         "- If pursuing direct published-number reproduction, add matched weighting/similarity and exact reference settings before making that claim.",
-        "- Finish clean-environment validation, team contribution information, final report, and video.",
         "- Treat automatic strategy selection or budget-aware scheduling as optional future work with a separate evaluation protocol.", "",
         "## Reproduce this stage", "", "```bash",
         "python3 scripts/run_sweep.py", "python3 scripts/benchmark_resources.py",
